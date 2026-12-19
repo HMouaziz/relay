@@ -2,6 +2,12 @@
 
 Initial open-source repository release under the MIT licence. Installation currently uses Chromium’s Load unpacked control; an Omarchy installer and Web Store distribution remain possible future improvements.
 
+## 1.3.0 platform candidate — unpublished
+
+Browser-native Windows/macOS appearance, live system light/dark and forced colours, optional Omarchy bridge with timeout/reset, Firefox API/manifest compatibility and deterministic per-browser archives. Firefox native-host registration is supported separately. Runtime browser permissions are unchanged for Chromium; Firefox omits declarativeContent and declares direct YouTube data transmission for AMO. Minimum versions are Chrome/Chromium 111 and Firefox 140.
+
+Platform fixtures and real Firefox intercepted-response integration pass. Windows/macOS hardware testing, store submission, Omarchy marketplace companion and native mobile apps remain incomplete. See PLATFORM-TESTING.md. These are development results, not a published cross-platform release.
+
 ## 1.2.0 candidate — availability and progress
 
 YouTube-only scope. Language metadata is shown before text retrieval; the selected track is prefetched and receiving progress is shown without a transcript preview. Downloads can be queued but require full response validation. Format changes reuse the completed result. Language changes cancel old requests and stale results are ignored. Unavailability and retrieval errors have distinct messages, including provider reasons when supplied. The compact popup uses theme-relative spacing and retains theme-controlled fonts and colours. Permission and theme boundaries are unchanged.

@@ -1,0 +1,50 @@
+// Optional real Firefox smoke test. Test-only host grant replaces a toolbar click.
+import {fileURLToPath} from 'node:url';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {spawn,execFileSync} from 'node:child_process';
+import {mkdtemp,writeFile,readFile} from 'node:fs/promises';
+const root=fileURLToPath(new URL('..',import.meta.url));
+const profile=await mkdtemp(join(tmpdir(),'transcript-firefox-'));
+execFileSync('python3',['-B',join(root,'scripts/package.py'),'--browser','firefox','--output',profile]);
+execFileSync('python3',['-B','-c',`
+import sys,zipfile,json
+from pathlib import Path
+p=next(Path(sys.argv[1]).glob('*.zip'))
+with zipfile.ZipFile(p) as z: d={n:z.read(n) for n in z.namelist()}
+m=json.loads(d['manifest.json']);m['host_permissions']=['https://www.youtube.com/*'];m['background']['scripts'].append('test-open.js');d['manifest.json']=json.dumps(m).encode()
+d['test-open.js']=b"setTimeout(()=>browser.tabs.create({url:browser.runtime.getURL('popup.html')}),500);"
+with zipfile.ZipFile(Path(sys.argv[1])/'fixture.zip','w') as z:
+ for n,v in d.items(): z.writestr(n,v)
+`,profile]);
+await writeFile(profile+'/user.js','user_pref("extensions.webextensions.uuids", "{\"transcript-download@hmouaziz.github.io\":\"a2496000-0000-4000-8000-000000000001\"}");');
+const process=spawn('/usr/bin/firefox',['--headless','--remote-allow-system-access','--no-remote','--profile',profile,'--remote-debugging-port','19321','about:blank'],{stdio:['ignore','ignore','pipe']});
+let ws;let log='';process.stderr.on('data',d=>{log+=d;});
+try{
+ for(let i=0;i<60;i++){try{ws=new WebSocket('ws://127.0.0.1:19321/session');await new Promise((r,j)=>{ws.onopen=r;ws.onerror=j;});break;}catch{ws=null;await new Promise(r=>setTimeout(r,200));}}
+ if(!ws)throw Error(log.slice(-1000));
+ let onEvent=()=>{};let id=0;const pending=new Map();ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.id){const p=pending.get(m.id);pending.delete(m.id);m.type==='error'?p.reject(Error(JSON.stringify(m))):p.resolve(m.result);}else onEvent(m);};
+ const send=(method,params={})=>new Promise((resolve,reject)=>{const n=++id;pending.set(n,{resolve,reject});ws.send(JSON.stringify({id:n,method,params}));});
+ const session=await send('session.new',{capabilities:{}});console.log('Firefox',session.capabilities.browserVersion);
+
+ await send('session.subscribe',{events:['network.beforeRequestSent']});
+ await send('network.addIntercept',{phases:['beforeRequestSent'],urlPatterns:[{type:'pattern',hostname:'www.youtube.com'}]});
+ const player={videoDetails:{videoId:'fixture0001',title:'Firefox integration fixture'},playabilityStatus:{status:'OK'},captions:{playerCaptionsTracklistRenderer:{captionTracks:[{baseUrl:'https://www.youtube.com/api/timedtext?v=fixture0001',languageCode:'en',name:{simpleText:'English'}}]}}};
+ const html='<div id="movie_player"></div><script>document.getElementById("movie_player").getPlayerResponse=()=>('+JSON.stringify(player)+');<\/script>';
+ onEvent=m=>{if(m.method==='network.beforeRequestSent'&&m.params.isBlocked){const caption=m.params.request.url.includes('/api/timedtext');void send('network.provideResponse',{request:m.params.request.request,statusCode:200,headers:[{name:'content-type',value:{type:'string',value:caption?'application/json':'text/html'}}],body:{type:'string',value:caption?JSON.stringify({events:[{tStartMs:0,dDurationMs:1000,segs:[{utf8:'Firefox caption fixture.'}]}]}):html}}).catch(e=>console.error(e.message));}};
+ console.log('install',JSON.stringify(await send('webExtension.install',{extensionData:{type:'path',path:join(profile,'fixture.zip')}})));
+ await new Promise(r=>setTimeout(r,1000));
+ const context=(await send('browsingContext.getTree',{})).contexts.find(c=>c.url.startsWith('moz-extension://')).context;
+ const evaluate=async expression=>{const r=await send('script.evaluate',{expression,target:{context},awaitPromise:true});if(r.type==='exception')throw Error(JSON.stringify(r));return r.result.value;};
+ await new Promise(r=>setTimeout(r,500));
+ console.log('popup',await evaluate(`JSON.stringify({text:document.body.innerText,source:document.documentElement.dataset.themeSource,width:document.body.getBoundingClientRect().width})`));
+ console.log('toolbar',await evaluate(`(async()=>{const tabs=await browser.tabs.query({});return JSON.stringify(await Promise.all(tabs.map(async t=>({url:t.url,enabled:await browser.action.isEnabled({tabId:t.id})}))));})()`));
+
+ await evaluate(`browser.tabs.create({url:'https://www.youtube.com/watch?v=fixture0001',active:true}).then(t=>t.id)`);
+ await new Promise(r=>setTimeout(r,700));
+ await evaluate('location.reload();true');await new Promise(r=>setTimeout(r,1500));
+ const status=await evaluate(`document.querySelector('#status').textContent`);
+ if(!status.includes('Transcript ready'))throw Error('Firefox extraction failed: '+status);
+ console.log('PASS: Firefox MAIN metadata injection, ISOLATED caption fetch, message/result routing and popup ready state with network-intercepted fixture. Test-only host grant replaces user activeTab click.');
+ await writeFile(join(profile,'browser.log'),log);
+}finally{ws?.close();process.kill();}

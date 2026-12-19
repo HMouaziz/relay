@@ -1,3 +1,4 @@
+import {browserApi} from './api.js';
 export function isSupported(url) {
   try {
     const parsed = new URL(url);
@@ -11,15 +12,15 @@ export function refreshTab(tabId) {
   const previous = updates.get(tabId) || Promise.resolve();
   const next = previous.catch(() => {}).then(async () => {
     try {
-      const tab = await chrome.tabs.get(tabId);
+      const tab = await browserApi.tabs.get(tabId);
       const supported = isSupported(tab.pendingUrl || tab.url);
-      await chrome.action.disable(tabId);
-      await chrome.action.setIcon({tabId, path: supported
+      await browserApi.action.disable(tabId);
+      await browserApi.action.setIcon({tabId, path: supported
         ? {16:'icons/icon-16.png', 32:'icons/icon-32.png'}
         : {16:'icons/disabled-16.png', 32:'icons/disabled-32.png'}});
-      await chrome.action.setPopup({tabId, popup: supported ? 'popup.html' : ''});
-      await chrome.action.setTitle({tabId, title: supported ? 'Download YouTube transcript' : 'Available on YouTube only'});
-      if (supported) await chrome.action.enable(tabId);
+      await browserApi.action.setPopup({tabId, popup: supported ? 'popup.html' : ''});
+      await browserApi.action.setTitle({tabId, title: supported ? 'Download YouTube transcript' : 'Available on YouTube only'});
+      if (supported) await browserApi.action.enable(tabId);
     } catch (error) { console.warn('Toolbar update failed:', error.message); }
   });
   updates.set(tabId, next);
@@ -28,17 +29,19 @@ export function refreshTab(tabId) {
 }
 
 async function initialize() {
-  await chrome.action.disable();
+  await browserApi.action.disable();
   // Remove persisted rules from v1.1.2; they must not override explicit states.
-  await new Promise(resolve => chrome.declarativeContent.onPageChanged.removeRules(undefined, resolve));
-  const tabs = await chrome.tabs.query({});
+  if (browserApi.declarativeContent?.onPageChanged) {
+    await new Promise(resolve => browserApi.declarativeContent.onPageChanged.removeRules(undefined, resolve));
+  }
+  const tabs = await browserApi.tabs.query({});
   await Promise.all(tabs.map(tab => refreshTab(tab.id)));
 }
-chrome.runtime.onInstalled.addListener(initialize);
-chrome.runtime.onStartup.addListener(initialize);
-chrome.tabs.onUpdated.addListener((tabId, change) => {
+browserApi.runtime.onInstalled.addListener(initialize);
+browserApi.runtime.onStartup.addListener(initialize);
+browserApi.tabs.onUpdated.addListener((tabId, change) => {
   if (change.url !== undefined || change.status) return refreshTab(tabId);
 });
-chrome.tabs.onActivated.addListener(({tabId}) => refreshTab(tabId));
-chrome.tabs.onCreated.addListener(tab => refreshTab(tab.id));
-chrome.tabs.onReplaced.addListener(tabId => refreshTab(tabId));
+browserApi.tabs.onActivated.addListener(({tabId}) => refreshTab(tabId));
+browserApi.tabs.onCreated.addListener(tab => refreshTab(tab.id));
+browserApi.tabs.onReplaced?.addListener(tabId => refreshTab(tabId));

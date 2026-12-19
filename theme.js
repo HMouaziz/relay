@@ -1,47 +1,53 @@
+import {browserApi} from './api.js';
+
+const properties = ['--background','--foreground','--accent','--selection','--font','--font-size'];
+export function resetTheme(root = document.documentElement) {
+  for (const key of properties) root.style.removeProperty(key);
+  root.style.removeProperty('color-scheme');
+  delete root.dataset.theme;
+  root.dataset.themeSource = 'system';
+}
 export function applyTheme(theme, root = document.documentElement) {
-  for (const key of ['background', 'foreground', 'accent', 'selection']) {
-    if (!/^#[\da-f]{6}$/i.test(theme[key] || '')) return false;
-  }
-  for (const key of ['background', 'foreground', 'accent', 'selection']) root.style.setProperty(`--${key}`, theme[key]);
-  const rgb = theme.foreground.match(/[\da-f]{2}/gi).map(n => parseInt(n, 16)).join(' ');
-  root.style.setProperty('--foreground-rgb', rgb);
+  if (!theme || !['background','foreground','accent','selection'].every(key => /^#[\da-f]{6}$/i.test(theme[key] || ''))) return false;
+  resetTheme(root);
+  for (const key of ['background','foreground','accent','selection']) root.style.setProperty(`--${key}`, theme[key]);
   root.style.colorScheme = theme.mode === 'light' ? 'light' : 'dark';
-  if (typeof theme.font === 'string') root.style.setProperty('--font', `${JSON.stringify(theme.font)}, monospace`);
-  if (Number.isFinite(theme.fontSize)) root.style.setProperty('--font-size', `${Math.max(10, Math.min(24, theme.fontSize))}px`);
+  root.style.setProperty('--font', typeof theme.font === 'string' ? `${JSON.stringify(theme.font)}, monospace` : 'monospace');
+  root.style.setProperty('--font-size', Number.isFinite(theme.fontSize) ? `${Math.max(10,Math.min(24,theme.fontSize))}px` : '1rem');
+  root.dataset.themeSource = 'omarchy';
+  root.dataset.theme = String(theme.name || 'omarchy');
   return true;
 }
 
-export function followSystemTheme() {
-  const indicator = document.getElementById('theme-status');
-  let port, timer, pending = false;
+export async function followSystemTheme({api=browserApi,root=document.documentElement,indicator=document.getElementById('theme-status'),events=window,clock=globalThis} = {}) {
+  let port, interval, deadline, disposed=false;
+  const clear = () => {clock.clearInterval(interval);clock.clearTimeout(deadline);interval=deadline=undefined;};
+  const fallback = () => {
+    clear();resetTheme(root);
+    indicator.hidden=false;
+    indicator.textContent='Using system appearance. Omarchy theme bridge unavailable.';
+  };
+  const dispose = () => {disposed=true;clear();port?.disconnect();};
+  events.addEventListener('pagehide',dispose,{once:true});
+  resetTheme(root);indicator.hidden=true;
+  let platform;
+  try {platform=await api.runtime.getPlatformInfo();} catch {return dispose;}
+  if (disposed || platform.os !== 'linux') return dispose;
   try {
-    port = chrome.runtime.connectNative('local.omarchy.youtube_theme');
+    port=api.runtime.connectNative('local.omarchy.youtube_theme');
     const request = () => {
-      if (!pending) { pending = true; port.postMessage({ type: 'get-theme' }); }
+      if(disposed || deadline!==undefined)return;
+      deadline=clock.setTimeout(()=>{fallback();port.disconnect();},3000);
+      try {port.postMessage({type:'get-theme'});} catch {fallback();port.disconnect();}
     };
-    port.onMessage.addListener(message => {
-      pending = false;
-      if (message.theme && applyTheme(message.theme)) {
-        indicator.hidden = true;
-        document.documentElement.dataset.theme = message.theme.name;
-      } else {
-        indicator.hidden = false;
-        indicator.textContent = 'System theme temporarily unavailable.';
-      }
+    port.onMessage.addListener(message=>{
+      if(disposed)return;
+      clock.clearTimeout(deadline);deadline=undefined;
+      if(applyTheme(message?.theme,root))indicator.hidden=true;
+      else {resetTheme(root);indicator.hidden=false;indicator.textContent='Using system appearance. Omarchy theme temporarily unavailable.';}
     });
-    port.onDisconnect.addListener(() => {
-      const error = chrome.runtime.lastError;
-      clearInterval(timer);
-      indicator.hidden = false;
-      indicator.textContent = 'System theme sync unavailable. See extension setup instructions.';
-      indicator.title = error?.message || 'Theme bridge disconnected';
-    });
-    request();
-    timer = setInterval(request, 2000);
-    window.addEventListener('pagehide', () => { clearInterval(timer); port.disconnect(); }, { once: true });
-  } catch {
-    clearInterval(timer);
-    indicator.hidden = false;
-    indicator.textContent = 'System theme sync unavailable. See extension setup instructions.';
-  }
+    port.onDisconnect.addListener(()=>{void api.runtime.lastError;if(!disposed)fallback();});
+    interval=clock.setInterval(request,2000);request();
+  } catch {fallback();}
+  return dispose;
 }

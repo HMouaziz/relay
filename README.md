@@ -1,6 +1,6 @@
-# YouTube Transcript Download for Chromium
+# YouTube Transcript Download
 
-A small, MIT-licensed Chromium extension that saves YouTube captions as TXT, JSON, SRT, or VTT, with optional automatic Omarchy theme matching. Independent community project; not affiliated with YouTube or Omarchy.
+A small, MIT-licensed Chrome/Chromium and Firefox desktop extension that saves YouTube captions as TXT, JSON, SRT, or VTT, with optional automatic Omarchy theme matching. Independent community project; not affiliated with YouTube or Omarchy.
 
 ## Install
 
@@ -18,19 +18,27 @@ The pinned icon is coloured and enabled on HTTPS YouTube pages (`youtube.com`, `
 
 No server, API key, or build step. The extension only accesses the current tab when invoked. It uses Chromium's download dialog and retrieves existing captions directly from YouTube. It does not send data to another service.
 
-## Follow the Omarchy theme
+## Appearance on Windows, macOS and Omarchy
+
+Windows and macOS use browser-provided system colours, the system menu font and live light/dark changes without a helper. Windows forced-colour settings are respected. Exact OS accent colours may be limited by the browser. Only Omarchy receives Linux-specific integration; other Linux desktops are not supported release targets.
+
+Build per-browser archives with `python3 scripts/package.py`. Firefox 140+ uses the Firefox archive; Chrome/Chromium requires 111+. See [platform installation and testing](PLATFORM-TESTING.md) for temporary Firefox installation and the pending Windows/macOS validation.
+
+### Follow the Omarchy theme
 
 Register the local theme bridge once using system Python 3.11 or later:
 
 ```bash
-python3 native/install.py
+python3 native/install.py --browser chromium
+# Or, for Firefox:
+python3 native/install.py --browser firefox
 ```
 
 Reload the extension in `chrome://extensions` after updating it. The popup reads the active Omarchy palette, fontconfig monospace family, and shell font size on opening and every two seconds while open. Light and dark themes are supported. The bridge exits when the popup closes; no daemon, hook, network service, or system-theme edits are needed.
 
 The installer writes `~/.config/chromium/NativeMessagingHosts/local.omarchy.youtube_theme.json`. The bridge accepts only a fixed `get-theme` request and returns selected appearance values; it cannot execute requested commands or read requested paths. Access is restricted to this unpacked extension's ID. If you move the extension directory, update the registration for its new ID after inspecting the old manifest. A custom Chromium user-data directory can be specified with `--user-data-dir PATH`.
 
-Without the bridge, the popup uses browser system colours and shows a setup notice; downloads still work. Native messaging requires the additional `nativeMessaging` permission. To remove the integration, remove its single native-host registration file.
+On Omarchy, a missing or disconnected bridge restores browser system colours and shows a non-blocking notice; downloads still work. Windows/macOS never attempt the bridge or show this notice. Native messaging requires the additional `nativeMessaging` permission. To remove the integration, remove its single native-host registration file.
 
 Opening the popup immediately reads available languages and starts fetching the selected track. The popup shows receiving progress as YouTube sends captions, without displaying transcript text. **Download when ready** queues a save after the full response is validated; partial text is never downloaded. Format changes reuse the loaded transcript. Changing language cancels the previous request; closing the popup discards its cache and attempts to cancel loading. Requests time out after 30 seconds.
 
@@ -50,6 +58,7 @@ node tests/failures.mjs
 node tests/toolbar.mjs
 node tests/progress.mjs
 node tests/popup.mjs
+node tests/platform.mjs
 python3 tests/theme_test.py
 ```
 

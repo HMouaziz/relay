@@ -9,3 +9,7 @@ Transcripts are processed locally and saved only to the location you select thro
 Optional Omarchy theme integration reads selected local appearance settings: theme name, colours, monospace font and shell font size. These values pass through a local native-messaging connection to the popup and are not sent to YouTube or the developer. The bridge runs only while the popup is open.
 
 YouTube receives the requests needed to retrieve captions and handles them under its own privacy policy. Chromium manages download history and permissions under your browser settings. Removing the extension does not delete previously downloaded files; the optional native-host registration can be removed separately as described in the README.
+
+Windows and macOS appearance follows browser system preferences without a native connection. On Linux, the extension attempts the optional Omarchy bridge. OS identity is read locally using the extension platform API and is not sent to the developer.
+
+The Firefox package declares browsing-activity and website-content transmission because fetching captions sends the selected video identifier and caption request data to YouTube, potentially with the current YouTube session. This does not introduce telemetry or transmission to a developer-operated service. The Firefox package omits the Chromium-only declarativeContent migration permission.

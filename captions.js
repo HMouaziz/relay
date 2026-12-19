@@ -8,11 +8,12 @@ export async function readCaptions(trackIndex = null, expectedVideo = null, opti
   let lastSent = 0;
   let hadPreview = false;
   function report(update) {
-    if (!requestId || typeof chrome === 'undefined' || !chrome.runtime?.sendMessage) return;
+    const api = globalThis.browser || globalThis.chrome;
+    if (!requestId || !api?.runtime?.sendMessage) return;
     const now = Date.now();
     if (update.phase === phase && now - lastSent < 100 && (hadPreview || !update.preview?.length)) return;
     phase = update.phase; lastSent = now; hadPreview ||= !!update.preview?.length;
-    chrome.runtime.sendMessage({type:'transcript-progress', requestId, videoId:id, ...update}).catch(() => {});
+    api.runtime.sendMessage({type:'transcript-progress', requestId, videoId:id, ...update}).catch(() => {});
   }
   try {
     const url = new URL(location.href);

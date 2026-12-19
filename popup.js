@@ -1,3 +1,4 @@
+import {browserApi} from './api.js';
 import {readCaptions,cancelCaptionRequest} from './captions.js';
 import {formatTranscript,filename} from './format.js';
 import {followSystemTheme} from './theme.js';
@@ -6,13 +7,13 @@ followSystemTheme();
 const $=id=>document.getElementById(id);
 let tabId, renderedMetadata;
 async function inject(func,args,world='ISOLATED') {
-  const [injection]=await chrome.scripting.executeScript({target:{tabId},world,func,args});
+  const [injection]=await browserApi.scripting.executeScript({target:{tabId},world,func,args});
   return injection?.result || {error:'Cannot read this tab. Open a YouTube video.',code:'NOT_VIDEO'};
 }
 const controller=createPopupController({
   async readMetadata(){
-    if(!tabId){const [tab]=await chrome.tabs.query({active:true,currentWindow:true});tabId=tab.id;}
-    const tab=await chrome.tabs.get(tabId);
+    if(!tabId){const [tab]=await browserApi.tabs.query({active:true,currentWindow:true});tabId=tab.id;}
+    const tab=await browserApi.tabs.get(tabId);
     if(!/^https:\/\/(www\.|m\.)?youtube\.com\//.test(tab.url||''))return {code:'NOT_VIDEO',error:'Open a YouTube video, then click this extension.'};
     return inject(readCaptions,[],'MAIN');
   },
@@ -23,7 +24,7 @@ const controller=createPopupController({
     const current=await inject(readCaptions,[],'MAIN');
     if(current.error||current.id!==data.id)throw Error('The video changed. Use Check again before downloading.');
     const objectUrl=URL.createObjectURL(new Blob([formatTranscript(data.segments,format)],{type:'text/plain;charset=utf-8'}));
-    try {await chrome.downloads.download({url:objectUrl,filename:filename(data.title,data.id,data.language,format),saveAs:true,conflictAction:'uniquify'});}
+    try {await browserApi.downloads.download({url:objectUrl,filename:filename(data.title,data.id,data.language,format),saveAs:true,conflictAction:'uniquify'});}
     finally{setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);}
   },
   render(state){
@@ -49,8 +50,8 @@ const controller=createPopupController({
     $('retry').textContent=state.error?.retryable?'Try again':'Check again';
   }
 });
-chrome.runtime.onMessage.addListener((message,sender)=>{
-  if(sender.id===chrome.runtime.id&&sender.tab?.id===tabId&&message?.type==='transcript-progress')controller.progress(message);
+browserApi.runtime.onMessage.addListener((message,sender)=>{
+  if(sender.id===browserApi.runtime.id&&sender.tab?.id===tabId&&message?.type==='transcript-progress')controller.progress(message);
 });
 $('download').addEventListener('click',()=>controller.download());
 $('retry').addEventListener('click',()=>controller.retry());
