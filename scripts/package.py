@@ -7,7 +7,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 FIREFOX_ID = 'transcript-download@hmouaziz.github.io'
-FILES = ('api.js','background-v2.js','captions.js','format.js','popup-state.js','popup.js','popup.html','popup.css','theme.js','LICENSE','PRIVACY.md')
+FILES = ('api.js','download.js','download-jobs.js','save.js','save.html','save.css','languages.js','background-v2.js','captions.js','format.js','popup-state.js','popup.js','popup.html','popup.css','theme.js','LICENSE','PRIVACY.md')
 
 def browser_manifest(browser):
     manifest = json.loads((ROOT/'manifest.json').read_text())

@@ -2,6 +2,8 @@
 :root {
   /* Avoid viewport-relative caps: Chromium sizes action popups from this document. */
   width: 30rem;
+  /* Firefox may retain its initial viewport when the native font shrinks. Fill it. */
+  min-width: 100vw;
   color-scheme: light dark;
   --background: Canvas;
   --foreground: CanvasText;

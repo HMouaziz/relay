@@ -1,3 +1,4 @@
+import {registerDownloadJobs} from './download-jobs.js';
 import {browserApi} from './api.js';
 export function isSupported(url) {
   try {
@@ -45,3 +46,5 @@ browserApi.tabs.onUpdated.addListener((tabId, change) => {
 browserApi.tabs.onActivated.addListener(({tabId}) => refreshTab(tabId));
 browserApi.tabs.onCreated.addListener(tab => refreshTab(tab.id));
 browserApi.tabs.onReplaced?.addListener(tabId => refreshTab(tabId));
+
+registerDownloadJobs(browserApi);

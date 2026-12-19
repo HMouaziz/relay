@@ -6,7 +6,7 @@ const states = new Map();
 const state = id => {if(!states.has(id))states.set(id,{});return states.get(id);};
 let cleared = false;
 globalThis.chrome = {
- runtime:{onInstalled:event('installed'),onStartup:event('startup')},
+ runtime:{onMessage:event('message'),onInstalled:event('installed'),onStartup:event('startup')},
  tabs:{get:async id=>{if(!tabs.has(id))throw Error('closed');return tabs.get(id);},query:async()=>[...tabs.values()],onUpdated:event('updated'),onActivated:event('activated'),onCreated:event('created'),onReplaced:event('replaced')},
  action:{disable:async id=>state(id).enabled=false,enable:async id=>state(id).enabled=true,
  setIcon:async ({tabId,path})=>state(tabId).path=path,setPopup:async ({tabId,popup})=>state(tabId).popup=popup,setTitle:async ({tabId,title})=>state(tabId).title=title},

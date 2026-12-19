@@ -25,3 +25,8 @@ assert.equal(current().stage,'error');assert(!current().queued);assert.equal(sav
 assert.notEqual(availabilityMessage({code:'EMPTY_RESPONSE'}).title,availabilityMessage({code:'NO_CAPTIONS'}).title);
 await controller.retry();controller.dispose();requests[3].resolve({id:'video',segments:[{text:'closed'}]});await new Promise(r=>setTimeout(r,0));assert.equal(saved.length,2);assert(cancelled.includes('4'));
 console.log('PASS: metadata before completion, speculative fetch, live preview, queued complete-only save, language cancellation, stale results, cached format exports, retry and disposal.');
+
+const chosen=[];
+const preferenceController=createPopupController({languages:['en-GB'],readMetadata:async()=>({id:'x',tracks:[{language:'ar',kind:'asr'},{language:'en',kind:'asr'},{language:'en',kind:''}]}),fetchTrack:async i=>{chosen.push(i);return {segments:[{text:'English'}]};},cancel:()=>{},save:()=>{},render:()=>{}});
+await preferenceController.load();assert.deepEqual(chosen,[2]);preferenceController.dispose();
+console.log('PASS: initial prefetch uses the browser-language selection rather than track zero.');

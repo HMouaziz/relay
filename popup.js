@@ -1,6 +1,6 @@
 import {browserApi} from './api.js';
 import {readCaptions,cancelCaptionRequest} from './captions.js';
-import {formatTranscript,filename} from './format.js';
+import {saveTranscript} from './download.js';
 import {followSystemTheme} from './theme.js';
 import {createPopupController} from './popup-state.js';
 followSystemTheme();
@@ -11,6 +11,7 @@ async function inject(func,args,world='ISOLATED') {
   return injection?.result || {error:'Cannot read this tab. Open a YouTube video.',code:'NOT_VIDEO'};
 }
 const controller=createPopupController({
+  languages:navigator.languages,
   async readMetadata(){
     if(!tabId){const [tab]=await browserApi.tabs.query({active:true,currentWindow:true});tabId=tab.id;}
     const tab=await browserApi.tabs.get(tabId);
@@ -23,9 +24,7 @@ const controller=createPopupController({
     // Recheck the video before exporting a cached result after navigation.
     const current=await inject(readCaptions,[],'MAIN');
     if(current.error||current.id!==data.id)throw Error('The video changed. Use Check again before downloading.');
-    const objectUrl=URL.createObjectURL(new Blob([formatTranscript(data.segments,format)],{type:'text/plain;charset=utf-8'}));
-    try {await browserApi.downloads.download({url:objectUrl,filename:filename(data.title,data.id,data.language,format),saveAs:true,conflictAction:'uniquify'});}
-    finally{setTimeout(()=>URL.revokeObjectURL(objectUrl),60000);}
+    await saveTranscript(data,format);
   },
   render(state){
     if(state.metadata!==renderedMetadata){
@@ -43,7 +42,7 @@ const controller=createPopupController({
     const messages={metadata:'Checking available caption languages…',connecting:'Requesting captions…',
       receiving:`Receiving captions · ${(state.bytes/1024).toFixed(1)} KB${state.received?` · ${state.received} ${state.received===1?'segment':'segments'}`:''}`,
       fallback:'YouTube returned an empty response. Trying its alternate caption endpoint…',parsing:'Checking the complete transcript…',
-      ready:`Transcript ready · ${state.received} ${state.received===1?'segment':'segments'}`,saving:'Opening the save dialog…',saved:'Download started.'};
+      ready:`Transcript ready · ${state.received} ${state.received===1?'segment':'segments'}`,saving:'Opening the save dialog…',saved:'Save opened in a separate tab.'};
     $('status').textContent=state.error?`${state.error.title}. ${state.error.detail}`:(messages[state.stage]||'');
     if(state.queued)$('status').textContent+=' Keep this popup open to save when ready.';
     $('retry').hidden=state.stage!=='error' && !state.error;

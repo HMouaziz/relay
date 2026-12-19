@@ -2,6 +2,12 @@
 
 Initial open-source repository release under the MIT licence. Installation currently uses Chromium’s Load unpacked control; an Omarchy installer and Web Store distribution remain possible future improvements.
 
+## 1.3.1 Firefox test fixes — unpublished
+
+A temporary extension tab now owns download bytes through completion, avoiding Firefox invalidating popup Blob URLs when its save dialog opens. It closes after success and offers retry after failure. Real Firefox tests saved all four formats with exact Unicode contents after closing the creating pages; the native picker is bypassed only in automation. Tests also cover completion/interruption resource cleanup and sender-bound one-time handoff.
+
+Initial language selection follows browser preferences and favours manual captions within a match. Popup content fills the retained viewport after a smaller Omarchy font arrives. No permissions were added.
+
 ## 1.3.0 platform candidate — unpublished
 
 Browser-native Windows/macOS appearance, live system light/dark and forced colours, optional Omarchy bridge with timeout/reset, Firefox API/manifest compatibility and deterministic per-browser archives. Firefox native-host registration is supported separately. Runtime browser permissions are unchanged for Chromium; Firefox omits declarativeContent and declares direct YouTube data transmission for AMO. Minimum versions are Chrome/Chromium 111 and Firefox 140.

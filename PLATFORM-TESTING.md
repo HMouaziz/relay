@@ -1,4 +1,4 @@
-# Browser test candidate 1.3.0
+# Browser test candidate 1.3.1
 
 Supported design targets: Windows, macOS and Omarchy, on Chromium/Chrome and Firefox desktop. Other Linux desktops and Firefox for Android are not release targets. Android and iOS native apps remain separate unfinished work.
 
@@ -18,7 +18,7 @@ Use a clean profile and record OS/browser versions. No private browsing screensh
 1. Open the popup on a video you may use. Check language names, full title wrapping, format controls and keyboard focus at normal and enlarged browser text/zoom settings.
 2. Change the OS appearance light → dark → light with the popup open. It should follow the browser-exposed preference without reinstallation. No Omarchy setup warning should appear.
 3. On Windows, check Contrast Themes/high-contrast mode. Controls, focus and disabled states must remain distinguishable. Browser preferences may override OS light/dark; record that configuration.
-4. Download TXT, JSON, SRT and VTT from the same track; compare text and timings. Confirm the real save dialog opens and cancellation is harmless.
+4. Download TXT, JSON, SRT and VTT from the same track; compare text and timings. Confirm the save tab and real save dialog open. The tab must close after success; cancellation should leave a clear retry option.
 5. Queue a download while loading; select another language before completion. Old data must not be saved. Try navigation to another video while loading.
 6. Visit a page with no captions and a non-YouTube site. Confirm transparent errors and grey/disabled toolbar state respectively. Navigate back to YouTube and confirm restoration.
 7. Reload the extension/restart the browser; repeat a download. For Firefox, remember temporary installations disappear on restart.
@@ -29,7 +29,7 @@ Report pass/fail per item, exact error text, and a screenshot only if it contain
 
 Run the README test commands. `node tests/platform.mjs` verifies platform routing, bridge changes/reset, timeout/closure, package reproducibility and native-registration dry runs. `node tests/firefox-browser.mjs` optionally launches installed Firefox in a disposable profile; it uses local intercepted responses and a test-only host grant in a temporary copy. The release archive never receives that grant. No personal profile is used. It reserves local port 19321; close conflicting test processes first. Requires Firefox, Node and Python, and local subprocess/network permission.
 
-Observed during development: real Firefox 158 accepted the archive; metadata injection, isolated caption extraction and ready-state routing passed with intercepted fixtures. System light/dark and forced-colour rendering were exercised in Chromium 155 on Linux. These do not replace real Windows/macOS checks or prove live YouTube availability. Browser automation could not capture the privileged Firefox popup screenshot; DOM/runtime assertions were used instead.
+Observed during development: real Firefox 158 accepted the archive; metadata injection, isolated caption extraction and ready-state routing passed with intercepted fixtures. System light/dark and forced-colour rendering were exercised in Chromium 155 on Linux. These do not replace real Windows/macOS checks or prove live YouTube availability. Browser automation could not capture the privileged Firefox popup screenshot; DOM/runtime assertions were used instead. The 1.3.1 regression also verifies all four actual downloaded files after their creating pages close; a temporary save tab retains the Blob until completion.
 
 ## Remaining release work
 

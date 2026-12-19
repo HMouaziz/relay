@@ -17,7 +17,9 @@ d['test-open.js']=b"setTimeout(()=>browser.tabs.create({url:browser.runtime.getU
 with zipfile.ZipFile(Path(sys.argv[1])/'fixture.zip','w') as z:
  for n,v in d.items(): z.writestr(n,v)
 `,profile]);
-await writeFile(profile+'/user.js','user_pref("extensions.webextensions.uuids", "{\"transcript-download@hmouaziz.github.io\":\"a2496000-0000-4000-8000-000000000001\"}");');
+await writeFile(profile+'/user.js',`user_pref("browser.download.folderList",2);
+user_pref("browser.download.dir",${JSON.stringify(profile)});
+user_pref("browser.download.useDownloadDir",true);`);
 const process=spawn('/usr/bin/firefox',['--headless','--remote-allow-system-access','--no-remote','--profile',profile,'--remote-debugging-port','19321','about:blank'],{stdio:['ignore','ignore','pipe']});
 let ws;let log='';process.stderr.on('data',d=>{log+=d;});
 try{
@@ -46,5 +48,27 @@ try{
  const status=await evaluate(`document.querySelector('#status').textContent`);
  if(!status.includes('Transcript ready'))throw Error('Firefox extraction failed: '+status);
  console.log('PASS: Firefox MAIN metadata injection, ISOLATED caption fetch, message/result routing and popup ready state with network-intercepted fixture. Test-only host grant replaces user activeTab click.');
+
+ const {formatTranscript,filename}=await import('../format.js');
+ const data={title:'Firefox download fixture',id:'fixture0001',language:'en',segments:[{text:'Hello 🌍 — مرحبا & <tag>',start:.125,duration:1.75}]};
+ for(const format of ['txt','json','srt','vtt']){
+   await evaluate(`browser.tabs.create({url:browser.runtime.getURL('popup.html'),active:false}).then(t=>t.id)`);
+   await new Promise(r=>setTimeout(r,250));
+   const sender=(await send('browsingContext.getTree',{})).contexts.find(c=>c.context!==context&&c.url.startsWith('moz-extension://'));
+   if(!sender)throw Error('Missing download sender');
+   await send('script.evaluate',{target:{context:sender.context},awaitPromise:false,expression:`void(async()=>{const tab=await browser.tabs.getCurrent();const {saveTranscript}=await import('./download.js');try{await saveTranscript(${JSON.stringify(data)},${JSON.stringify(format)},{saveAs:false});}catch(error){document.body.textContent='SAVE ERROR: '+error.message;return;}await browser.tabs.remove(tab.id);})()`});
+   const expectedName=filename(data.title,data.id,data.language,format);
+   let entry;
+   for(let attempt=0;attempt<50;attempt++){
+     await new Promise(r=>setTimeout(r,100));
+     const items=JSON.parse(await evaluate(`browser.downloads.search({}).then(items=>JSON.stringify(items.map(({filename,state,error})=>({filename,state,error}))))`));
+     entry=items.find(i=>i.filename.endsWith(expectedName));
+     if(entry?.state==='interrupted')throw Error('Download interrupted: '+entry.error);
+     if(entry?.state==='complete')break;
+   }
+   if(entry?.state!=='complete'){const debug=await send('script.evaluate',{target:{context:sender.context},awaitPromise:true,expression:'document.body.innerText'}).catch(e=>({error:e.message}));throw Error('Download did not complete: '+format+' '+JSON.stringify(debug));}
+   if(await readFile(entry.filename,'utf8')!==formatTranscript(data.segments,format))throw Error('Downloaded bytes differ: '+format);
+ }
+ console.log('PASS: all four real Firefox downloads completed with matching Unicode bytes after their creating extension pages closed. File chooser bypassed only in this isolated automated test.');
  await writeFile(join(profile,'browser.log'),log);
 }finally{ws?.close();process.kill();}

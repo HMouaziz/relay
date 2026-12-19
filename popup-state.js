@@ -1,3 +1,4 @@
+import {preferredTrack} from './languages.js';
 export function availabilityMessage(result) {
   const titles = {
     SAVE_FAILED: "Couldn't save the transcript", NO_CAPTIONS:'No transcript available', ACCESS_RESTRICTED:'Transcript access restricted',
@@ -11,7 +12,7 @@ export function availabilityMessage(result) {
     retryable:result.retryable===true, code:result.code || 'UNKNOWN'};
 }
 
-export function createPopupController({readMetadata,fetchTrack,cancel,save,render,newId=()=>crypto.randomUUID()}) {
+export function createPopupController({readMetadata,fetchTrack,cancel,save,render,languages=[],newId=()=>crypto.randomUUID()}) {
   const state={stage:'metadata',metadata:null,selection:0,format:'txt',preview:[],bytes:0,received:0,data:null,error:null,queued:false,requestId:null};
   let generation=0, disposed=false;
   const emit=()=>{if(!disposed)render({...state});};
@@ -19,7 +20,7 @@ export function createPopupController({readMetadata,fetchTrack,cancel,save,rende
   function failure(result){state.stage='error';state.error=availabilityMessage(result);state.queued=false;state.data=null;state.preview=[];emit();}
   async function write() {
     if(!state.data || disposed || state.stage==='saving')return;
-    const version=generation;state.stage='saving';state.queued=false;emit();
+    const version=generation;state.stage='saving';state.queued=false;state.error=null;emit();
     try {await save(state.data,state.format);if(version===generation&&!disposed){state.stage='saved';emit();}}
     catch(error){if(version===generation&&!disposed){state.stage='ready';state.error=availabilityMessage({code:'SAVE_FAILED',error:error.message});emit();}}
   }
@@ -44,8 +45,8 @@ export function createPopupController({readMetadata,fetchTrack,cancel,save,rende
     try{result=await readMetadata();}catch(error){result={code:'UNKNOWN',error:error.message,retryable:true};}
     if(version!==generation||disposed)return;
     if(result.error){failure(result);return;}
-    state.metadata=result;state.selection=0;emit();
-    void select(0);
+    state.metadata=result;state.selection=preferredTrack(result.tracks,languages);emit();
+    void select(state.selection);
   }
   function progress(message) {
     if(disposed||message.requestId!==state.requestId||message.videoId!==state.metadata?.id)return;

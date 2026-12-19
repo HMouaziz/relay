@@ -53,3 +53,47 @@ assert '.mozilla/native-messaging-hosts/' in preview['destination']
 `,folder]);
 }finally{rmSync(folder,{recursive:true,force:true});}
 console.log('PASS: platform routing, dynamic bridge theme/reset, timeout and lifecycle, reproducible browser manifests/packages, Firefox native registration dry run.');
+
+const {preferredTrack}=await import('../languages.js');
+const tracks=[{language:'ar',kind:'asr'},{language:'en',kind:'asr'},{language:'fr',kind:''},{language:'en',kind:''}];
+assert.equal(preferredTrack(tracks,['en-GB','fr']),3);
+assert.equal(preferredTrack(tracks,['ar','en']),0);
+assert.equal(preferredTrack(tracks,['fr-CA']),2);
+assert.equal(preferredTrack(tracks,['de']),2);
+assert.equal(preferredTrack([{language:'en-GB',kind:'asr'},{language:'en-US',kind:''}],['en-GB']),0);
+const {downloadPayload}=await import('../download.js');
+const {formatTranscript}=await import('../format.js');
+const data={title:'A sample',id:'fixture0001',language:'en',segments:[{text:'Hello 🌍 — مرحبا & <tag>',start:.125,duration:1.75}]};
+for(const format of ['txt','json','srt','vtt']){
+ const options=downloadPayload(data,format);
+ assert(options.saveAs);
+ assert.equal(options.text,formatTranscript(data.segments,format));
+}
+assert.doesNotThrow(()=>downloadPayload({...data,segments:[{text:'unpaired \ud800',start:0,duration:1}]},'txt'));
+console.log('PASS: preferred browser languages, manual-track tie break, Unicode export payloads for persistent save tabs.');
+
+const {downloadBlob,registerDownloadJobs}=await import('../download-jobs.js');
+for(const state of ['complete','interrupted']){
+ let listener,revoked=false,removed=false,resolveSearch;
+ const mock={downloads:{onChanged:{addListener:f=>listener=f,removeListener:()=>removed=true},download:async()=>7,search:()=>new Promise(r=>resolveSearch=r)}};
+ const promise=downloadBlob({text:'Hello',mime:'text/plain',filename:'test.txt',saveAs:true},mock,{createObjectURL:()=> 'blob:fixture',revokeObjectURL:()=>revoked=true});
+ await new Promise(r=>setTimeout(r,0));assert(!revoked);
+ resolveSearch([{id:7,state:'in_progress'}]);await new Promise(r=>setTimeout(r,0));assert(!revoked);
+ listener({id:9,state:{current:'complete'}});assert(!revoked);
+ listener({id:7,state:{current:state},error:state==='interrupted'?{current:'USER_CANCELED'}:undefined});
+ if(state==='complete')assert.equal(await promise,7);else await assert.rejects(promise,/USER_CANCELED/);
+ assert(revoked);assert(removed);
+}
+let handler,created;
+const api={runtime:{id:'own',getURL:p=>'moz-extension://own/'+p,onMessage:{addListener:f=>handler=f}},tabs:{create:async options=>{created=options;}}};
+registerDownloadJobs(api);
+const payload={text:'Hello',mime:'text/plain',filename:'test.txt',saveAs:true};
+let reply;
+handler({type:'start-transcript-download',payload},{id:'foreign',url:api.runtime.getURL('popup.html')},r=>reply=r);assert.equal(created,undefined);
+handler({type:'start-transcript-download',payload:{...payload,filename:'../bad'}},{id:'own',url:api.runtime.getURL('popup.html')},r=>reply=r);assert(reply.error);assert.equal(created,undefined);
+handler({type:'start-transcript-download',payload},{id:'own',url:api.runtime.getURL('popup.html')},r=>reply=r);
+await new Promise(r=>setTimeout(r,0));assert(reply.started);assert(created.active);
+const token=created.url.split('#')[1];
+handler({type:'take-transcript-download',token},{id:'own',url:created.url},r=>reply=r);assert.equal(reply.text,'Hello');
+handler({type:'take-transcript-download',token},{id:'own',url:created.url},r=>reply=r);assert(reply.error);
+console.log('PASS: Blob survives until terminal download state; cancellation cleanup and one-time sender-bound save handoff.');
