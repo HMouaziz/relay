@@ -2,6 +2,10 @@
 
 Initial open-source repository release under the MIT licence. Installation currently uses Chromium’s Load unpacked control; an Omarchy installer and Web Store distribution remain possible future improvements.
 
+## 1.3.2 Firefox layout fix — Windows test candidate
+
+Firefox no longer forces a viewport-width minimum that includes reserved scrollbar space. The root fits the usable width, including when a smaller Omarchy font arrives; Chromium sizing is unchanged. A real Gecko layout fixture verifies no horizontal overflow at 320, 420 and 480 CSS-pixel viewports, with a reserved scrollbar gutter, long labels and system/Omarchy fonts. Native Windows confirmation of this fix remains pending. The owner reported 1.3.1 functional success in Windows Firefox and Chrome; macOS testing remains pending.
+
 ## 1.3.1 Firefox test fixes — unpublished
 
 A temporary extension tab now owns download bytes through completion, avoiding Firefox invalidating popup Blob URLs when its save dialog opens. It closes after success and offers retry after failure. Real Firefox tests saved all four formats with exact Unicode contents after closing the creating pages; the native picker is bypassed only in automation. Tests also cover completion/interruption resource cleanup and sender-bound one-time handoff.

@@ -1,4 +1,4 @@
-# Browser test candidate 1.3.1
+# Browser test candidate 1.3.2
 
 Supported design targets: Windows, macOS and Omarchy, on Chromium/Chrome and Firefox desktop. Other Linux desktops and Firefox for Android are not release targets. Android and iOS native apps remain separate unfinished work.
 
@@ -34,3 +34,5 @@ Observed during development: real Firefox 158 accepted the archive; metadata inj
 ## Remaining release work
 
 Windows and Mac owner testing, real user-click permission/save-dialog flows, store accounts/signing/listing review, live YouTube compatibility checks, Omarchy marketplace companion, mobile caption-acquisition feasibility and Android/iOS apps. Audio transcription remains deferred. Do not update the portfolio to imply these are complete.
+
+For the Windows Firefox horizontal-scrollbar regression, run `node tests/firefox-layout.mjs`. It launches a clean Firefox profile and checks constrained viewports with a reserved vertical scrollbar gutter, long labels and both system and Omarchy font modes. This is Gecko layout coverage on Linux, not Windows-native validation.
