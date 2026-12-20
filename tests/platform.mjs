@@ -66,7 +66,7 @@ const {formatTranscript}=await import('../format.js');
 const data={title:'A sample',id:'fixture0001',language:'en',segments:[{text:'Hello 🌍 — مرحبا & <tag>',start:.125,duration:1.75}]};
 for(const format of ['txt','json','srt','vtt']){
  const options=downloadPayload(data,format);
- assert(options.saveAs);
+ assert(!Object.hasOwn(options,'saveAs'));
  assert.equal(options.text,formatTranscript(data.segments,format));
 }
 assert.doesNotThrow(()=>downloadPayload({...data,segments:[{text:'unpaired \ud800',start:0,duration:1}]},'txt'));
@@ -75,7 +75,7 @@ console.log('PASS: preferred browser languages, manual-track tie break, Unicode 
 const {downloadBlob,registerDownloadJobs}=await import('../download-jobs.js');
 for(const state of ['complete','interrupted']){
  let listener,revoked=false,removed=false,resolveSearch;
- const mock={downloads:{onChanged:{addListener:f=>listener=f,removeListener:()=>removed=true},download:async()=>7,search:()=>new Promise(r=>resolveSearch=r)}};
+ const mock={downloads:{onChanged:{addListener:f=>listener=f,removeListener:()=>removed=true},download:async options=>{assert(!Object.hasOwn(options,'saveAs'));return 7;},search:()=>new Promise(r=>resolveSearch=r)}};
  const promise=downloadBlob({text:'Hello',mime:'text/plain',filename:'test.txt',saveAs:true},mock,{createObjectURL:()=> 'blob:fixture',revokeObjectURL:()=>revoked=true});
  await new Promise(r=>setTimeout(r,0));assert(!revoked);
  resolveSearch([{id:7,state:'in_progress'}]);await new Promise(r=>setTimeout(r,0));assert(!revoked);

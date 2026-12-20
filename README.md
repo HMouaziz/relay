@@ -16,7 +16,7 @@ cd youtube-transcripts-chromium
 
 The pinned icon is coloured and enabled on HTTPS YouTube pages (`youtube.com`, `www.youtube.com`, and `m.youtube.com`). Elsewhere the extension explicitly uses a grey icon and disables its action; clicking the disabled icon opens Chromium's extension menu. Pinning remains under your control. After updating, reload the extension in `chrome://extensions`.
 
-No server, API key, or build step. The extension only accesses the current tab when invoked. It uses the browser's download dialog and retrieves existing captions directly from YouTube. It does not send data to another service.
+No server, API key, or build step. The extension only accesses the current tab when invoked. It uses the browser’s configured download folder (or prompts if your browser is set to ask) and retrieves existing captions directly from YouTube. It does not send data to another service.
 
 ## Appearance on Windows, macOS and Omarchy
 
@@ -40,7 +40,7 @@ The installer writes `~/.config/chromium/NativeMessagingHosts/local.omarchy.yout
 
 On Omarchy, a missing or disconnected bridge restores browser system colours and shows a non-blocking notice; downloads still work. Windows/macOS never attempt the bridge or show this notice. Native messaging requires the additional `nativeMessaging` permission. To remove the integration, remove its single native-host registration file.
 
-Opening the popup immediately reads available languages and starts fetching the selected track. The default matches your browser’s preferred languages (including regional variants), preferring manual captions within a matching language. Without a match, it uses the first manual track, or the first available track. The popup shows receiving progress as YouTube sends captions, without displaying transcript text. **Download when ready** queues a save after the full response is validated; partial text is never downloaded. A temporary extension tab owns the file while the save dialog is open and closes automatically after the download completes. Keep that save tab open; cancelling or failing the save leaves a retry option there. Format changes reuse the loaded transcript. Changing language cancels the previous request; closing the popup discards its cache and attempts to cancel loading. Requests time out after 30 seconds.
+Opening the popup immediately reads available languages and starts fetching the selected track. The default matches your browser’s preferred languages (including regional variants), preferring manual captions within a matching language. Without a match, it uses the first manual track, or the first available track. The popup shows receiving progress as YouTube sends captions, without displaying transcript text. **Download when ready** queues a save after the full response is validated; partial text is never downloaded. A temporary extension tab owns the file until the download finishes and closes automatically after the download completes. Keep that save tab open; cancelling or failing the save leaves a retry option there. Format changes reuse the loaded transcript. Changing language cancels the previous request; closing the popup discards its cache and attempts to cancel loading. Requests time out after 30 seconds.
 
 The popup distinguishes no caption tracks from access restrictions, rate limits, connection problems and unreadable or empty responses. When YouTube does not explain a failure, it says so. This retrieves existing YouTube captions only; it does not generate transcripts.
 

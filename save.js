@@ -6,7 +6,7 @@ const status=document.getElementById('save-status');
 const retry=document.getElementById('save-retry');
 let payload;
 async function save() {
-  retry.hidden=true;status.textContent='Choose where to save your transcript…';
+  retry.hidden=true;status.textContent='Downloading your transcript…';
   try {
     await downloadBlob(payload,browserApi);
     status.textContent='Transcript saved.';

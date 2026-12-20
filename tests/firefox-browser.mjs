@@ -56,7 +56,7 @@ try{
    await new Promise(r=>setTimeout(r,250));
    const sender=(await send('browsingContext.getTree',{})).contexts.find(c=>c.context!==context&&c.url.startsWith('moz-extension://'));
    if(!sender)throw Error('Missing download sender');
-   await send('script.evaluate',{target:{context:sender.context},awaitPromise:false,expression:`void(async()=>{const tab=await browser.tabs.getCurrent();const {saveTranscript}=await import('./download.js');try{await saveTranscript(${JSON.stringify(data)},${JSON.stringify(format)},{saveAs:false});}catch(error){document.body.textContent='SAVE ERROR: '+error.message;return;}await browser.tabs.remove(tab.id);})()`});
+   await send('script.evaluate',{target:{context:sender.context},awaitPromise:false,expression:`void(async()=>{const tab=await browser.tabs.getCurrent();const {saveTranscript}=await import('./download.js');try{await saveTranscript(${JSON.stringify(data)},${JSON.stringify(format)});}catch(error){document.body.textContent='SAVE ERROR: '+error.message;return;}await browser.tabs.remove(tab.id);})()`});
    const expectedName=filename(data.title,data.id,data.language,format);
    let entry;
    for(let attempt=0;attempt<50;attempt++){
@@ -69,7 +69,7 @@ try{
    if(entry?.state!=='complete'){const debug=await send('script.evaluate',{target:{context:sender.context},awaitPromise:true,expression:'document.body.innerText'}).catch(e=>({error:e.message}));throw Error('Download did not complete: '+format+' '+JSON.stringify(debug));}
    if(await readFile(entry.filename,'utf8')!==formatTranscript(data.segments,format))throw Error('Downloaded bytes differ: '+format);
  }
- console.log('PASS: all four real Firefox downloads completed with matching Unicode bytes after their creating extension pages closed. File chooser bypassed only in this isolated automated test.');
+ console.log('PASS: all four real Firefox downloads completed with matching Unicode bytes after their creating extension pages closed. Production defaults respected the isolated browser’s configured download folder.');
  // Exercise the real Firefox theme API without changing the user's profile.
  await evaluate(`(async()=>{window.dispatchEvent(new Event('pagehide'));const {followBrowserTheme}=await import('./theme.js');window.stopTestTheme=followBrowserTheme({api:browser,root:document.documentElement,events:window});await browser.theme.update({colors:{popup:'#123456',popup_text:'#eeeeee'}});return true;})()`);
  await new Promise(r=>setTimeout(r,200));

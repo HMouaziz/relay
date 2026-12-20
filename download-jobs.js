@@ -10,7 +10,7 @@ export function registerDownloadJobs(api) {
       }
       const token=crypto.randomUUID();
       const timer=setTimeout(()=>jobs.delete(token),60000);
-      jobs.set(token,{payload:{...p,saveAs:p.saveAs!==false},timer});
+      jobs.set(token,{payload:{text:p.text,mime:p.mime,filename:p.filename},timer});
       api.tabs.create({url:api.runtime.getURL('save.html')+'#'+token,active:true}).then(()=>reply({started:true}),error=>{
         clearTimeout(timer);jobs.delete(token);reply({error:error.message});
       });
@@ -35,7 +35,7 @@ export async function downloadBlob(payload,api,urls=URL) {
   const listener=delta=>{if(delta.id===id)check({state:delta.state?.current,error:delta.error?.current});};
   api.downloads.onChanged.addListener(listener);
   try {
-    id=await api.downloads.download({url,filename:payload.filename,saveAs:payload.saveAs,conflictAction:'uniquify'});
+    id=await api.downloads.download({url,filename:payload.filename,conflictAction:'uniquify'});
     // Covers completion that raced with the download() promise resolving.
     const [item]=await api.downloads.search({id});check(item);
     const error=await terminal;if(error)throw Error(error);

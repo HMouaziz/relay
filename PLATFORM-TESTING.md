@@ -18,7 +18,7 @@ Use a clean profile and record OS/browser versions. No private browsing screensh
 1. Open the popup on a video you may use. Check language names, full title wrapping, format controls and keyboard focus at normal and enlarged browser text/zoom settings.
 2. Change the OS appearance light → dark → light with the popup open. It should follow the browser-exposed preference without reinstallation. No Omarchy setup warning should appear.
 3. On Windows, check Contrast Themes/high-contrast mode. Controls, focus and disabled states must remain distinguishable. Browser preferences may override OS light/dark; record that configuration.
-4. Download TXT, JSON, SRT and VTT from the same track; compare text and timings. Confirm the save tab and real save dialog open. The tab must close after success; cancellation should leave a clear retry option.
+4. Download TXT, JSON, SRT and VTT from the same track; compare text and timings. Confirm files appear in the browser’s default download folder without a forced location prompt, and the temporary save tab closes after success. With the browser’s ask-where-to-save setting enabled, confirm the chooser appears and cancellation leaves a clear retry option.
 5. Queue a download while loading; select another language before completion. Old data must not be saved. Try navigation to another video while loading.
 6. Visit a page with no captions and a non-YouTube site. Confirm transparent errors and grey/disabled toolbar state respectively. Navigate back to YouTube and confirm restoration.
 7. Reload the extension/restart the browser; repeat a download. For Firefox, remember temporary installations disappear on restart.
