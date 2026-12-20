@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Transcript Download Lab",
+    "slug": "transcript-download-lab",
+    "version": "0.0.1",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {}
+  }
+}
