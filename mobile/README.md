@@ -21,7 +21,7 @@ YouTube's official captions.download method requires permission to edit the vide
 
 `app/` is a visible, temporary YouTube WebView with a pasted-link field and a Check captions button. It reads exposed player data, then requests one existing caption track in that page's own session. It sends only a bounded outcome/count back to the app, not transcript text or signed URLs. It does not run a developer backend, persist transcript history, export files, transcribe audio, or alter a user's external browser session. Incognito mode is requested; native privacy behaviour still needs device validation.
 
-Network requests are made directly to YouTube, which sees normal request/session information. Navigate and complete any normal YouTube consent yourself. Login/age restrictions, empty responses, missing player data, timeouts and request refusals are test outcomes, not reasons to bypass restrictions. The test view blocks external navigation.
+Network requests are made directly to YouTube, which sees normal request/session information. Navigate and complete any normal YouTube consent yourself. Login/age restrictions, empty responses, missing player data, timeouts and request refusals are test outcomes, not reasons to bypass restrictions. The test view blocks external navigation. Android Expo Go initially showed invisible text/input on the owner device; the prototype now follows the system light/dark selection with an explicit contrasting Android palette instead of host-theme colour attributes. iOS retains semantic colours. Native Android palette matching remains pending standalone-device verification.
 
 To start on Hestia:
 
@@ -31,7 +31,7 @@ npm ci
 npm start -- --lan --port 8087
 ```
 
-Use current Expo Go on Android, on the same network as Hestia, and scan the terminal QR. No paid app-store account is needed for this Expo Go experiment. A standalone APK and real share-target registration require a development/native build. Do not equate an Expo Go pass with store approval.
+Use current Expo Go on Android, on the same network as Hestia, and scan the terminal QR. If LAN access is blocked, `npx expo start --tunnel ngrok --port 8088` uses the project-local development-only tunnel helper. Its URL is temporary and exposes the development server through ngrok; stop it when testing ends. No paid app-store account is needed for this Expo Go experiment. A standalone APK and real share-target registration require a development/native build. Do not equate an Expo Go pass with store approval.
 
 1. Paste a public video link with known captions; Open video.
 2. Let the visible page finish loading, then Check captions. If needed play briefly and retry once.
