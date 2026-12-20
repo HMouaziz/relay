@@ -76,4 +76,5 @@ progress { display: block; width: 100%; height: .25rem; margin-top: .65rem; acce
 main[data-loading="true"] #status, #progress:not([hidden]) {
   animation: reveal-loading 0s .18s both;
 }
+#progress:not([hidden]) { animation-delay: .5s; }
 @keyframes reveal-loading { from { opacity: 0; } to { opacity: 1; } }
