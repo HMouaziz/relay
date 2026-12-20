@@ -16,7 +16,7 @@ try{
  await send('session.new',{capabilities:{}});
  const context=(await send('browsingContext.create',{type:'tab'})).context;
  const evaluate=async expression=>{const r=await send('script.evaluate',{expression,target:{context},awaitPromise:true});if(r.type==='exception')throw Error(JSON.stringify(r));return JSON.parse(r.result.value);};
- for(const width of [320,420,480]){
+ for(const width of [320,420,480,720]){
   await send('browsingContext.setViewport',{context,viewport:{width,height:420}});
   for(const theme of ['system','omarchy']){
    const html=`<!doctype html><html data-theme-source="${theme}"><meta charset="utf-8"><style>${css}\nhtml{scrollbar-gutter:stable;overflow-y:scroll;--font:monospace;--font-size:12px} main{min-height:150vh}</style><main><header><span class="badge">CC ↓</span><h1>YouTube transcript</h1></header><p id="video">A long video title with words that should wrap naturally</p><label>Caption language</label><select><option>English (United Kingdom) — automatic captions with a long label</option></select><button>Download transcript</button></main></html>`;
@@ -25,7 +25,7 @@ try{
    assert(metrics.client<metrics.viewport,'Fixture must reserve a vertical scrollbar gutter');
    assert(metrics.scroll<=metrics.client,JSON.stringify({width,theme,...metrics}));
    assert(metrics.right<=metrics.client+.1,JSON.stringify(metrics));
-   if(theme==='omarchy')assert(Math.abs(metrics.right-metrics.client)<1,'Native theme must fill retained width');
+   assert(Math.abs(metrics.right-metrics.client)<1,'Every theme must fill retained width: '+JSON.stringify({width,theme,...metrics}));
    console.log('PASS',JSON.stringify({width,theme,...metrics}));
   }
  }
