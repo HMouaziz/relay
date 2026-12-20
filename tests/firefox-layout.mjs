@@ -29,4 +29,14 @@ try{
    console.log('PASS',JSON.stringify({width,theme,...metrics}));
   }
  }
+ // Actual popup markup: initial loading and a long-title ready state share geometry.
+ const popup=await readFile(new URL('../popup.html',import.meta.url),'utf8');
+ const fixture=popup.replace('<link rel="stylesheet" href="popup.css">','<style>'+css+'</style>').replace(/<script[^>]*>[\s\S]*?<\/script>/g,'');
+ await send('browsingContext.setViewport',{context,viewport:{width:480,height:600}});
+ await send('browsingContext.navigate',{context,url:'data:text/html;charset=utf-8,'+encodeURIComponent(fixture),wait:'complete'});
+ const geometry=()=>evaluate(`JSON.stringify({height:document.querySelector('main').getBoundingClientRect().height,button:document.querySelector('#download').getBoundingClientRect().top,footer:document.querySelector('small').getBoundingClientRect().top})`);
+ const loading=await geometry();
+ await evaluate(`(()=>{document.querySelector('#video').textContent='Long title '.repeat(40);document.querySelector('#progress').hidden=true;document.querySelector('#status').textContent='Transcript ready · 500 segments';document.querySelector('main').dataset.loading='false';return JSON.stringify(true);})()`);
+ assert.deepEqual(await geometry(),loading,'Metadata and ready transitions must preserve popup geometry');
+ console.log('PASS: actual Firefox popup loading/long-title/ready geometry stays stable.');
 }finally{ws?.close();child.kill();}

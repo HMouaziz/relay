@@ -32,17 +32,19 @@ const controller=createPopupController({
       state.metadata?.tracks.forEach((t,i)=>$('language').add(new Option(t.name,i)));
     }
     $('video').textContent=state.metadata?.title || (state.stage==='metadata'?'Reading video details…':'YouTube transcript');
+    $('video').title=state.metadata?.title || '';
     $('language').value=String(state.selection);
     $('language').disabled=!state.metadata||state.stage==='saving';
     $('format').disabled=state.stage==='saving';
     const loading=['metadata','connecting','receiving','fallback','parsing'].includes(state.stage);
     $('progress').hidden=!loading;
+    document.querySelector('main').dataset.loading=String(loading && !state.queued);
     $('download').disabled=!state.metadata||state.stage==='error'||state.queued||state.stage==='saving';
     $('download').textContent=state.stage==='saving'?'Saving…':state.queued?'Download queued':state.data?'Download transcript':'Download when ready';
     const messages={metadata:'Checking available caption languages…',connecting:'Requesting captions…',
       receiving:`Receiving captions · ${(state.bytes/1024).toFixed(1)} KB${state.received?` · ${state.received} ${state.received===1?'segment':'segments'}`:''}`,
       fallback:'YouTube returned an empty response. Trying its alternate caption endpoint…',parsing:'Checking the complete transcript…',
-      ready:`Transcript ready · ${state.received} ${state.received===1?'segment':'segments'}`,saving:'Opening the save dialog…',saved:'Save opened in a separate tab.'};
+      ready:`Transcript ready · ${state.received} ${state.received===1?'segment':'segments'}`,saving:'Starting download…',saved:'Save opened in a separate tab.'};
     $('status').textContent=state.error?`${state.error.title}. ${state.error.detail}`:(messages[state.stage]||'');
     if(state.queued)$('status').textContent+=' Keep this popup open to save when ready.';
     $('retry').hidden=state.stage!=='error' && !state.error;
