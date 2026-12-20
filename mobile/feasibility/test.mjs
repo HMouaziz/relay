@@ -22,10 +22,10 @@ console.log('PASS: supported mobile links, unsafe-link rejection, bounded data p
 
 const {runInNewContext}=await import('node:vm');
 const {probeScript}=await import('../app/probe-script.ts');
-async function inPage({status='OK',tracks=true,body,video=id,url='https://www.youtube.com/watch?v='+id}={}){
+async function inPage({baseUrl='https://www.youtube.com/api/timedtext?v='+id,status='OK',tracks=true,body,video=id,url='https://www.youtube.com/watch?v='+id}={}){
  let requests=0,resolve;
  const received=new Promise(r=>resolve=r);
- const player={videoDetails:{videoId:video},playabilityStatus:{status},captions:{playerCaptionsTracklistRenderer:{captionTracks:tracks?[{languageCode:'en',baseUrl:'https://www.youtube.com/api/timedtext?v='+id}]:[]}}};
+ const player={videoDetails:{videoId:video},playabilityStatus:{status},captions:{playerCaptionsTracklistRenderer:{captionTracks:tracks?[{languageCode:'en',baseUrl}]:[]}}};
  const context={URL,AbortController,TextDecoder,setTimeout,clearTimeout,location:{href:url},document:{getElementById:()=>({getPlayerResponse:()=>player})},window:{ReactNativeWebView:{postMessage:data=>resolve(JSON.parse(data))}},fetch:async(address,options)=>{requests++;assert.equal(options.credentials,'include');assert.equal(options.redirect,'error');return new Response(body??JSON.stringify({events:[{segs:[{utf8:'Authored fixture'}]}]}));}};
  runInNewContext(probeScript(id,7),context);
  const result=await received;assert.equal(result.requestId,7);return {result,requests};
@@ -37,3 +37,10 @@ assert.equal((await inPage({status:'LOGIN_REQUIRED'})).requests,0);
 assert.equal((await inPage({url:'https://example.com/watch?v='+id})).requests,0);
 assert.equal((await inPage({video:'different01'})).requests,0);
 console.log('PASS: injected device probe reports readable/empty/unavailable captions and refuses changed videos or off-site pages without fetching.');
+
+assert.equal((await inPage({baseUrl:'/api/timedtext?v='+id,url:'https://m.youtube.com/watch?v='+id})).result.segments,1);
+assert.equal((await inPage({baseUrl:'//www.youtube.com/api/timedtext?v='+id})).result.segments,1);
+for(const baseUrl of [null,'',{},'https://[broken','https://evil.test/api/timedtext','javascript:alert(1)','https://youtube.com@evil.test/api/timedtext','https://www.youtube.com:8443/api/timedtext','/not-captions']) {
+ const result=await inPage({baseUrl});assert.equal(result.requests,0);assert.equal(result.result.ok,false);assert(!result.result.message.includes('Failed to construct'));
+}
+console.log('PASS: mobile relative caption links resolve safely; missing, malformed and off-site URLs produce readable errors without network requests.');

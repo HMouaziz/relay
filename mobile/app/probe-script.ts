@@ -6,7 +6,8 @@ export function probeScript(videoId: string, requestId: number) {
     const abort = new AbortController();
     const timer = setTimeout(() => abort.abort(), 15000);
     try {
-      const page = new URL(location.href);
+      let page;
+      try { page = new URL(location.href); } catch { throw Error('The video page address is not ready. Reopen the video and try again.'); }
       if (!['www.youtube.com','m.youtube.com','youtube.com'].includes(page.hostname)) throw Error('Open the YouTube video first.');
       const id = page.searchParams.get('v') || page.pathname.match(/^\\/(?:shorts|live)\\/([\\w-]{11})/)?.[1];
       if (id !== ${JSON.stringify(videoId)}) throw Error('The video changed. Paste its link and open it again.');
@@ -16,8 +17,10 @@ export function probeScript(videoId: string, requestId: number) {
       const tracks = player.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
       if (!tracks.length) { send({ok:false, message:'YouTube exposes no caption tracks for this video in this session.'}); return; }
       const track = tracks.find(t => t.languageCode === 'en' && t.kind !== 'asr') || tracks.find(t => t.languageCode === 'en') || tracks[0];
-      const url = new URL(track.baseUrl);
-      if (url.protocol !== 'https:' || url.username || url.password || url.port || !['www.youtube.com','youtube.com'].includes(url.hostname) || url.pathname !== '/api/timedtext') throw Error('Unsupported caption endpoint.');
+      if (typeof track.baseUrl !== 'string' || !track.baseUrl.trim()) throw Error('YouTube lists captions but does not expose a caption download URL in this mobile session.');
+      let url;
+      try { url = new URL(track.baseUrl, page.origin); } catch { throw Error('YouTube returned a malformed caption URL. This mobile response is not supported yet.'); }
+      if (url.protocol !== 'https:' || url.username || url.password || url.port || !['www.youtube.com','m.youtube.com','youtube.com'].includes(url.hostname) || url.pathname !== '/api/timedtext') throw Error('Unsupported caption endpoint.');
       url.searchParams.set('fmt','json3');
       const response = await fetch(url.href,{credentials:'include',redirect:'error',signal:abort.signal});
       if (!response.ok) throw Error('YouTube refused the caption request (HTTP '+response.status+').');
