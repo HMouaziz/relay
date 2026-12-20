@@ -22,11 +22,20 @@ console.log('PASS: supported mobile links, unsafe-link rejection, bounded data p
 
 const {runInNewContext}=await import('node:vm');
 const {probeScript}=await import('../app/probe-script.ts');
-async function inPage({baseUrl='https://www.youtube.com/api/timedtext?v='+id,status='OK',tracks=true,body,video=id,url='https://www.youtube.com/watch?v='+id}={}){
+async function inPage({primaryStatus=200,alternateStatus=200,alternatePlayability='OK',alternateVideo=id,alternateLanguage='en',alternateKind='',alternateUrl='https://www.youtube.com/api/timedtext?v='+id,alternateBody,baseUrl='https://www.youtube.com/api/timedtext?v='+id,status='OK',tracks=true,body,video=id,url='https://www.youtube.com/watch?v='+id}={}){
  let requests=0,resolve;
  const received=new Promise(r=>resolve=r);
  const player={videoDetails:{videoId:video},playabilityStatus:{status},captions:{playerCaptionsTracklistRenderer:{captionTracks:tracks?[{languageCode:'en',baseUrl}]:[]}}};
- const context={URL,AbortController,TextDecoder,setTimeout,clearTimeout,location:{href:url},document:{getElementById:()=>({getPlayerResponse:()=>player})},window:{ReactNativeWebView:{postMessage:data=>resolve(JSON.parse(data))}},fetch:async(address,options)=>{requests++;assert.equal(options.credentials,'include');assert.equal(options.redirect,'error');return new Response(body??JSON.stringify({events:[{segs:[{utf8:'Authored fixture'}]}]}));}};
+ const context={URL,AbortController,TextDecoder,setTimeout,clearTimeout,location:{href:url},document:{getElementById:()=>({getPlayerResponse:()=>player})},window:{ReactNativeWebView:{postMessage:data=>resolve(JSON.parse(data))}},fetch:async(address,options)=>{
+   requests++;assert.equal(options.redirect,'error');
+   const success=JSON.stringify({events:[{segs:[{utf8:'Authored fixture'}]}]});
+   if(address.includes('/youtubei/v1/player')){
+     assert.equal(options.credentials,'omit');assert.equal(options.method,'POST');assert.equal(JSON.parse(options.body).videoId,id);
+     return new Response(JSON.stringify({playabilityStatus:{status:alternatePlayability},videoDetails:{videoId:alternateVideo},captions:{playerCaptionsTracklistRenderer:{captionTracks:[{baseUrl:alternateUrl,languageCode:alternateLanguage,kind:alternateKind}]}}}),{status:alternateStatus});
+   }
+   assert.equal(options.credentials,requests===1?'include':'omit');
+   return new Response(requests===1?(body??success):(alternateBody??body??success),{status:requests===1?primaryStatus:200});
+ }};
  runInNewContext(probeScript(id,7),context);
  const result=await received;assert.equal(result.requestId,7);return {result,requests};
 }
@@ -44,3 +53,12 @@ for(const baseUrl of [null,'',{},'https://[broken','https://evil.test/api/timedt
  const result=await inPage({baseUrl});assert.equal(result.requests,0);assert.equal(result.result.ok,false);assert(!result.result.message.includes('Failed to construct'));
 }
 console.log('PASS: mobile relative caption links resolve safely; missing, malformed and off-site URLs produce readable errors without network requests.');
+
+const fallbackSuccess=await inPage({body:'',alternateBody:JSON.stringify({events:[{segs:[{utf8:'Fallback fixture'}]}]})});
+assert.equal(fallbackSuccess.result.segments,1);assert.equal(fallbackSuccess.requests,3);
+for(const primaryStatus of [401,403,429,500])assert.equal((await inPage({primaryStatus})).requests,1);
+for(const options of [{alternateStatus:429},{alternatePlayability:'LOGIN_REQUIRED'},{alternateVideo:'different01'},{alternateLanguage:'fr'},{alternateKind:'asr'},{alternateUrl:'https://evil.test/api/timedtext'}]) {
+ const outcome=await inPage({body:'',...options});assert.equal(outcome.result.ok,false);assert.equal(outcome.requests,2);
+}
+assert.equal((await inPage({body:'not JSON'})).requests,1);
+console.log('PASS: one-shot empty-response fallback matches video/language/type, omits credentials, rejects unsafe endpoints and stops on refusals/rate limits.');
