@@ -9,6 +9,7 @@
   --foreground: CanvasText;
   --accent: LinkText;
   --selection: Highlight;
+  --selection-text: HighlightText;
   font: 1rem/1.5 system-ui, sans-serif;
   font: menu;
   line-height: 1.5;
@@ -17,22 +18,27 @@
 }
 * { box-sizing: border-box; }
 body { width: 100%; margin: 0; font: inherit; }
-main { padding: 1rem; border: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent); }
+main { padding: 1rem; }
+:root[data-theme-source="omarchy"] main { border: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent); }
 header { display: flex; align-items: center; gap: .6rem; padding-bottom: .65rem; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); }
 h1 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; margin: 0; }
 .badge { flex-shrink: 0; padding: .15em .4em; border: 1px solid var(--accent); color: var(--accent); font-size: .85rem; font-weight: 600; }
 #video { font-size: .93rem; margin: .7rem 0; overflow-wrap: anywhere; }
 label { display: block; margin: .65rem 0 .3rem; font-size: .86rem; }
-select, button { width: 100%; min-height: 2.3em; padding: .4em .65em; border-radius: .35em; font: inherit; font-size: .93rem; }
-select { background: color-mix(in srgb, var(--foreground) 4%, transparent); border: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent); color: var(--foreground); }
-option { background: var(--background); color: var(--foreground); }
-select:hover:not(:disabled) { background: color-mix(in srgb, var(--foreground) 8%, transparent); }
-button { margin-top: .85rem; background: color-mix(in srgb, var(--foreground) 8%, transparent); color: var(--foreground); border: 1px solid var(--accent); font-weight: 600; cursor: pointer; }
-button:hover:not(:disabled) { background: color-mix(in srgb, var(--foreground) 18%, transparent); }
-button:active:not(:disabled) { background: color-mix(in srgb, var(--foreground) 22%, transparent); }
-button:disabled, select:disabled { opacity: .5; cursor: default; }
+select, button { width: 100%; min-height: 2.3em; padding: .4em .65em; font: inherit; font-size: .93rem; }
+/* Leave platform controls to the browser, including corners and interaction states. */
+select, button { appearance: auto; }
+button { margin-top: .85rem; cursor: pointer; }
+button:disabled, select:disabled { cursor: default; }
+/* Only Omarchy needs custom-painted controls to match its native palette. */
+:root[data-theme-source="omarchy"] select { background: color-mix(in srgb, var(--foreground) 4%, var(--background)); border: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent); color: var(--foreground); }
+:root[data-theme-source="omarchy"] option { background: var(--background); color: var(--foreground); }
+:root[data-theme-source="omarchy"] button { background: color-mix(in srgb, var(--foreground) 8%, var(--background)); color: var(--foreground); border: 1px solid var(--accent); font-weight: 600; }
+:root[data-theme-source="omarchy"] :is(select, button):hover:not(:disabled) { background: color-mix(in srgb, var(--foreground) 15%, var(--background)); }
+:root[data-theme-source="omarchy"] button:active:not(:disabled) { background: color-mix(in srgb, var(--foreground) 22%, var(--background)); }
+:root[data-theme-source="omarchy"] :is(button, select):disabled { opacity: .5; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-::selection { background: var(--selection); color: var(--foreground); }
+::selection { background: var(--selection); color: var(--selection-text); }
 #status, #theme-status { font-size: .86rem; line-height: 1.5; margin: .65rem 0; overflow-wrap: anywhere; }
 small { display: block; border-top: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); padding-top: .65rem; font-size: .79rem; line-height: 1.6; opacity: .8; }
 
@@ -46,10 +52,10 @@ progress { display: block; width: 100%; height: .25rem; margin-top: .65rem; acce
 :root[data-theme-source="omarchy"] { font-family: var(--font); font-size: var(--font-size); }
 @supports (color: AccentColor) { :root { --accent: AccentColor; } }
 @media (forced-colors: active) {
-  :root { --background: Canvas !important; --foreground: CanvasText !important; --accent: Highlight !important; --selection: Highlight !important; }
+  :root { --background: Canvas !important; --foreground: CanvasText !important; --accent: Highlight !important; --selection: Highlight !important; --selection-text: HighlightText !important; }
   main, header, small, select { border-color: CanvasText; }
-  select, button { background: ButtonFace; color: ButtonText; }
-  button:disabled, select:disabled { opacity: 1; color: GrayText; border-color: GrayText; }
+  :root :is(select, button) { background: ButtonFace !important; color: ButtonText !important; border-color: ButtonText !important; }
+  :root :is(button, select):disabled { opacity: 1 !important; color: GrayText !important; border-color: GrayText !important; }
 }
 
 :root[data-theme-source="omarchy"] :is(select, button) { border-radius: 0; }

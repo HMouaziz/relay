@@ -41,7 +41,7 @@ for browser in ['chromium','firefox']:
   assert not m.get('host_permissions') and not m.get('content_scripts') and not m.get('optional_permissions')
   if browser=='firefox':
    assert 'service_worker' not in m['background']
-   assert set(m['permissions'])==set(base['permissions'])-{'declarativeContent'}
+   assert set(m['permissions'])==(set(base['permissions'])-{'declarativeContent'})|{'theme'}
    assert m['browser_specific_settings']['gecko']['strict_min_version']=='140.0'
   else: assert m==base
  subprocess.run([sys.executable,'-B','scripts/package.py','--browser',browser,'--output',str(folder)],check=True,capture_output=True)
@@ -97,3 +97,32 @@ const token=created.url.split('#')[1];
 handler({type:'take-transcript-download',token},{id:'own',url:created.url},r=>reply=r);assert.equal(reply.text,'Hello');
 handler({type:'take-transcript-download',token},{id:'own',url:created.url},r=>reply=r);assert(reply.error);
 console.log('PASS: Blob survives until terminal download state; cancellation cleanup and one-time sender-bound save handoff.');
+
+const {applyBrowserTheme,followBrowserTheme}=await import('../theme.js');
+const themed=fixture('mac');
+const browserPalette={colors:{popup:'#123',popup_text:'rgb(240, 241, 242)',popup_highlight:[20,80,130],popup_highlight_text:'#ffffff'}};
+assert(applyBrowserTheme(browserPalette,themed.root));
+assert.equal(themed.styles.get('--background'),'rgb(17, 34, 51)');
+assert.equal(themed.root.style.colorScheme,'dark');
+assert.equal(themed.root.dataset.themeSource,'browser');
+assert(applyBrowserTheme({colors:{popup:'#fff',popup_text:'#111'}},themed.root));
+assert.equal(themed.root.style.colorScheme,'light');
+assert(!themed.styles.has('--selection'));
+for(const palette of [{},{colors:{popup:'#123'}},{colors:{popup:'var(--untrusted)',popup_text:'#fff'}},{colors:{popup:[999,0,0],popup_text:'#fff'}}]){
+ assert(!applyBrowserTheme(palette,themed.root));assert.equal(themed.root.dataset.themeSource,'system');assert(!themed.styles.has('--background'));
+}
+let listener,removed=false,mediaListener,mediaRemoved=false;
+const requests=[];
+themed.api.windows={getCurrent:async()=>({id:7})};
+themed.api.theme={getCurrent:id=>{assert.equal(id,7);return new Promise((resolve,reject)=>requests.push({resolve,reject}));},onUpdated:{addListener:f=>listener=f,removeListener:f=>{assert.equal(f,listener);removed=true;}}};
+themed.events.matchMedia=()=>({addEventListener:(_,f)=>mediaListener=f,removeEventListener:(_,f)=>{assert.equal(f,mediaListener);mediaRemoved=true;}});
+const stopTheme=followBrowserTheme(themed);
+await new Promise(r=>setTimeout(r,0));assert.equal(requests.length,1);
+listener({windowId:8});assert.equal(requests.length,1);
+listener({windowId:7});assert.equal(requests.length,2);
+requests[1].resolve(browserPalette);await new Promise(r=>setTimeout(r,0));
+requests[0].resolve({});await new Promise(r=>setTimeout(r,0));assert.equal(themed.root.dataset.themeSource,'browser');
+listener({});requests[2].resolve({});await new Promise(r=>setTimeout(r,0));assert.equal(themed.root.dataset.themeSource,'system');
+mediaListener();requests[3].reject(Error('unavailable'));await new Promise(r=>setTimeout(r,0));assert.equal(themed.root.dataset.themeSource,'system');
+listener({});stopTheme();requests[4].resolve(browserPalette);await new Promise(r=>setTimeout(r,0));assert.equal(themed.root.dataset.themeSource,'system');assert(removed && mediaRemoved);
+console.log('PASS: browser palette validation, live changes, per-window routing, stale responses, removal, failure and cleanup.');

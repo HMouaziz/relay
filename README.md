@@ -20,9 +20,9 @@ No server, API key, or build step. The extension only accesses the current tab w
 
 ## Appearance on Windows, macOS and Omarchy
 
-Windows and macOS use browser-provided system colours, the system menu font and live light/dark changes without a helper. Windows forced-colour settings are respected. Exact OS accent colours may be limited by the browser. Only Omarchy receives Linux-specific integration; other Linux desktops are not supported release targets.
+Windows and macOS use browser-provided system colours, the system menu font and live light/dark changes without a helper. Windows forced-colour settings are respected. Controls retain the browser’s native corners, borders and interaction states; the browser owns the outer popup shape. Firefox additionally follows exposed browser popup colours and live theme changes, falling back to system colours when no complete palette is available. Chromium has no equivalent public theme-palette API. Exact OS accent colours may be limited by the browser; no Windows/macOS helper is installed. Only Omarchy receives Linux-specific integration; other Linux desktops are not supported release targets.
 
-Build per-browser archives with `python3 scripts/package.py`. Firefox 140+ uses the Firefox archive; Chrome/Chromium requires 111+. See [platform installation and testing](PLATFORM-TESTING.md) for temporary Firefox installation and the pending Windows/macOS validation.
+Build per-browser archives with `python3 scripts/package.py`. Firefox 140+ uses the Firefox archive; Chrome/Chromium requires 111+. See [platform installation and testing](PLATFORM-TESTING.md) for temporary Firefox installation and the platform test checklist.
 
 ### Follow the Omarchy theme
 
@@ -46,7 +46,7 @@ The popup distinguishes no caption tracks from access restrictions, rate limits,
 
 Prefetching reduces the wait after clicking Download, but cannot make YouTube respond faster. Some responses arrive in one chunk, so receiving progress may be brief. Captions must be available on the video. YouTube may block timed-caption requests; errors are shown in the popup. YouTube's internal player interface can change, so this extension may need updates. Keep the popup open while fetching.
 
-Permissions: `activeTab` for the selected video, `scripting` to read its caption metadata, `downloads` to save a file, `nativeMessaging` for the local read-only theme bridge, `tabs` to check the hostname on navigation and tab switching, and `declarativeContent` to remove the old toolbar rules during upgrades. Tab URLs are checked locally and are not stored or sent to the developer. No persistent site access.
+Permissions: `activeTab` for the selected video, `scripting` to read its caption metadata, `downloads` to save a file, `nativeMessaging` for the local read-only theme bridge, `tabs` to check the hostname on navigation and tab switching, and `declarativeContent` to remove the old toolbar rules during upgrades. Tab URLs are checked locally and are not stored or sent to the developer. No persistent site access. The Firefox package additionally uses `theme` to read its browser palette and listen for changes; it never changes the browser theme.
 
 ## Tests
 

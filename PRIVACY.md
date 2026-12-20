@@ -12,6 +12,6 @@ YouTube receives the requests needed to retrieve captions and handles them under
 
 Windows and macOS appearance follows browser system preferences without a native connection. On Linux, the extension attempts the optional Omarchy bridge. OS identity is read locally using the extension platform API and is not sent to the developer.
 
-The Firefox package declares browsing-activity and website-content transmission because fetching captions sends the selected video identifier and caption request data to YouTube, potentially with the current YouTube session. This does not introduce telemetry or transmission to a developer-operated service. The Firefox package omits the Chromium-only declarativeContent migration permission.
+The Firefox package declares browsing-activity and website-content transmission because fetching captions sends the selected video identifier and caption request data to YouTube, potentially with the current YouTube session. This does not introduce telemetry or transmission to a developer-operated service. The Firefox package omits the Chromium-only declarativeContent migration permission and adds `theme` to read the current browser popup palette and follow theme changes. Appearance values remain local and are neither stored nor transmitted. The extension never changes the browser theme.
 
 Browser language preferences are read locally to choose the initial caption track. They are not stored by the extension or sent to the developer. Only the selected caption request goes to YouTube.

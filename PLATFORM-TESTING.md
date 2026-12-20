@@ -36,3 +36,9 @@ Observed during development: real Firefox 158 accepted the archive; metadata inj
 Windows and Mac owner testing, real user-click permission/save-dialog flows, store accounts/signing/listing review, live YouTube compatibility checks, Omarchy marketplace companion, mobile caption-acquisition feasibility and Android/iOS apps. Audio transcription remains deferred. Do not update the portfolio to imply these are complete.
 
 For the Windows Firefox horizontal-scrollbar regression, run `node tests/firefox-layout.mjs`. It launches a clean Firefox profile and checks constrained viewports with a reserved vertical scrollbar gutter, long labels and both system and Omarchy font modes. This is Gecko layout coverage on Linux, not Windows-native validation.
+
+## Appearance regression (1.3.4)
+
+On Windows and macOS, switch system light/dark mode while the popup or save page is open, with the browser configured to follow the system. Check readable native buttons and selects, keyboard focus, disabled controls and no horizontal scrolling. The browser owns outer popup corners; there is no fixed Windows/macOS corner radius in the extension. In Firefox, also apply/remove a custom browser theme with popup colours; verify the popup follows it and returns to system appearance after removal. Windows forced-colour/high-contrast mode must remain readable. Omarchy should still use its live palette and square controls.
+
+Browser settings can override the OS light/dark preference. CSS system accents may be privacy-restricted. Firefox exposes browser-theme colours, not arbitrary OS palettes; Chrome has no matching public palette API. Native Windows/macOS visual confirmation remains a manual check.

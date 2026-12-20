@@ -15,6 +15,7 @@ def browser_manifest(browser):
         manifest.pop('minimum_chrome_version',None)
         manifest['background'] = {'scripts':['background-v2.js'],'type':'module'}
         manifest['permissions'].remove('declarativeContent')
+        manifest['permissions'].append('theme')
         manifest['browser_specific_settings'] = {'gecko':{
             'id':FIREFOX_ID,'strict_min_version':'140.0',
             # Caption requests transmit video URLs and session-bound request data to YouTube.

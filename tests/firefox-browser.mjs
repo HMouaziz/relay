@@ -70,5 +70,15 @@ try{
    if(await readFile(entry.filename,'utf8')!==formatTranscript(data.segments,format))throw Error('Downloaded bytes differ: '+format);
  }
  console.log('PASS: all four real Firefox downloads completed with matching Unicode bytes after their creating extension pages closed. File chooser bypassed only in this isolated automated test.');
+ // Exercise the real Firefox theme API without changing the user's profile.
+ await evaluate(`(async()=>{window.dispatchEvent(new Event('pagehide'));const {followBrowserTheme}=await import('./theme.js');window.stopTestTheme=followBrowserTheme({api:browser,root:document.documentElement,events:window});await browser.theme.update({colors:{popup:'#123456',popup_text:'#eeeeee'}});return true;})()`);
+ await new Promise(r=>setTimeout(r,200));
+ const themeResult=JSON.parse(await evaluate(`JSON.stringify({source:document.documentElement.dataset.themeSource,background:getComputedStyle(document.documentElement).backgroundColor,scheme:getComputedStyle(document.documentElement).colorScheme,appearance:getComputedStyle(document.querySelector('button')).appearance})`));
+ if(themeResult.source!=='browser'||themeResult.background!=='rgb(18, 52, 86)'||themeResult.scheme!=='dark'||themeResult.appearance!=='auto')throw Error('Theme integration failed: '+JSON.stringify(themeResult));
+ await evaluate(`browser.theme.reset().then(()=>true)`);
+ await new Promise(r=>setTimeout(r,200));
+ if(await evaluate(`document.documentElement.dataset.themeSource`)!=='system')throw Error('Theme removal did not restore system appearance');
+ await evaluate('window.stopTestTheme();true');
+ console.log('PASS: real Firefox theme permission/API, live palette application and reset, native control appearance in isolated Linux profile.');
  await writeFile(join(profile,'browser.log'),log);
 }finally{ws?.close();process.kill();}
