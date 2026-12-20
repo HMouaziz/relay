@@ -22,10 +22,10 @@ console.log('PASS: supported mobile links, unsafe-link rejection, bounded data p
 
 const {runInNewContext}=await import('node:vm');
 const {probeScript}=await import('../app/probe-script.ts');
-async function inPage({primaryStatus=200,alternateStatus=200,alternatePlayability='OK',alternateVideo=id,alternateLanguage='en',alternateKind='',alternateUrl='https://www.youtube.com/api/timedtext?v='+id,alternateBody,baseUrl='https://www.youtube.com/api/timedtext?v='+id,status='OK',tracks=true,body,video=id,url='https://www.youtube.com/watch?v='+id}={}){
+async function inPage({selectedIndex=-1,preferredLanguage='en',captionTracks,primaryStatus=200,alternateStatus=200,alternatePlayability='OK',alternateVideo=id,alternateLanguage='en',alternateKind='',alternateUrl='https://www.youtube.com/api/timedtext?v='+id,alternateBody,baseUrl='https://www.youtube.com/api/timedtext?v='+id,status='OK',tracks=true,body,video=id,url='https://www.youtube.com/watch?v='+id}={}){
  let requests=0,resolve;
  const received=new Promise(r=>resolve=r);
- const player={videoDetails:{videoId:video},playabilityStatus:{status},captions:{playerCaptionsTracklistRenderer:{captionTracks:tracks?[{languageCode:'en',baseUrl}]:[]}}};
+ const player={videoDetails:{videoId:video},playabilityStatus:{status},captions:{playerCaptionsTracklistRenderer:{captionTracks:tracks?(captionTracks||[{languageCode:'en',baseUrl}]):[]}}};
  const context={URL,AbortController,TextDecoder,setTimeout,clearTimeout,location:{href:url},document:{getElementById:()=>({getPlayerResponse:()=>player})},window:{ReactNativeWebView:{postMessage:data=>resolve(JSON.parse(data))}},fetch:async(address,options)=>{
    requests++;assert.equal(options.redirect,'error');
    const success=JSON.stringify({events:[{segs:[{utf8:'Authored fixture'}]}]});
@@ -36,7 +36,7 @@ async function inPage({primaryStatus=200,alternateStatus=200,alternatePlayabilit
    assert.equal(options.credentials,requests===1?'include':'omit');
    return new Response(requests===1?(body??success):(alternateBody??body??success),{status:requests===1?primaryStatus:200});
  }};
- runInNewContext(probeScript(id,7),context);
+ runInNewContext(probeScript(id,7,selectedIndex,preferredLanguage),context);
  const result=await received;assert.equal(result.requestId,7);return {result,requests};
 }
 assert.equal((await inPage()).result.segments,1);
@@ -62,3 +62,30 @@ for(const options of [{alternateStatus:429},{alternatePlayability:'LOGIN_REQUIRE
 }
 assert.equal((await inPage({body:'not JSON'})).requests,1);
 console.log('PASS: one-shot empty-response fallback matches video/language/type, omits credentials, rejects unsafe endpoints and stops on refusals/rate limits.');
+
+const {sharedVideo,validTranscript,exportText,exportName}=await import('../app/transcript.ts');
+assert.equal(sharedVideo(`Video title\nhttps://youtu.be/${id}?si=ignored`).id,id);
+assert.throws(()=>sharedVideo(`https://youtu.be/${id}\nhttps://youtu.be/abcdefghijk`));
+assert.throws(()=>sharedVideo('https://youtube.com.evil.test/watch?v='+id));
+const complete=(await inPage()).result;
+assert(validTranscript(complete,id));
+assert(!validTranscript(complete,'abcdefghijk'));
+assert(!validTranscript({...complete,cues:[{text:'x',start:Infinity,duration:0}]}));
+assert(!validTranscript({...complete,selectedIndex:999}));
+assert(exportText(complete).includes('https://www.youtube.com/watch?v='+id));
+assert(exportText(complete).includes('Authored fixture'));
+assert(exportText(complete,'txt',true).includes('[00:00:00.000]'));
+assert(exportText(complete,'vtt').startsWith('WEBVTT'));
+assert.equal(JSON.parse(exportText(complete,'json'))[0].text,'Authored fixture');
+assert(exportName(complete,'txt').endsWith('.en.txt'));
+assert(!JSON.stringify(complete).includes('baseUrl'));
+assert(!JSON.stringify(complete).includes('/api/timedtext'));
+console.log('PASS: full mobile transcript validation, shared-link parsing, source headers, timestamps, export formats and exclusion of signed caption URLs.');
+
+const choices=[{languageCode:'fr',baseUrl:'/api/timedtext',kind:'asr'}, {languageCode:'en',baseUrl:'/api/timedtext',kind:'asr'}, {languageCode:'en',baseUrl:'/api/timedtext'}];
+assert.equal((await inPage({captionTracks:choices,preferredLanguage:'en-GB'})).result.selectedIndex,2);
+assert.equal((await inPage({captionTracks:choices,selectedIndex:1})).result.selectedIndex,1);
+assert.equal((await inPage({captionTracks:choices,preferredLanguage:'fr'})).result.selectedIndex,0);
+const timed=await inPage({body:JSON.stringify({events:[{tStartMs:1250,dDurationMs:2500,segs:[{utf8:'Hello '},{utf8:'world'}]},{segs:[{utf8:'  '}]}]})});
+assert.deepEqual(timed.result.cues,[{text:'Hello world',start:1.25,duration:2.5}]);
+console.log('PASS: regional language preference, manual-caption preference, explicit automatic-track selection and complete cue timing.');

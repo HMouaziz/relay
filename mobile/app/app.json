@@ -1,13 +1,34 @@
 {
   "expo": {
-    "name": "Transcript Download Lab",
+    "name": "Transcript Download",
     "slug": "transcript-download-lab",
-    "version": "0.0.1",
+    "version": "0.1.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hmouaziz.transcriptdownload"
     },
-    "android": {}
+    "android": {
+      "package": "com.hmouaziz.transcriptdownload"
+    },
+    "plugins": [
+      [
+        "expo-sharing",
+        {
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": [
+              "text/plain"
+            ],
+            "multipleShareMimeTypes": []
+          },
+          "ios": {
+            "enabled": false
+          }
+        }
+      ]
+    ],
+    "scheme": "transcriptdownload"
   }
 }
