@@ -22,7 +22,7 @@ main { padding: 1rem; }
 :root[data-theme-source="omarchy"] main { border: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent); }
 header { display: flex; align-items: center; gap: .6rem; padding-bottom: .65rem; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); }
 h1 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; margin: 0; }
-.badge { flex-shrink: 0; padding: .15em .4em; border: 1px solid var(--accent); color: var(--accent); font-size: .85rem; font-weight: 600; }
+.app-icon { flex-shrink: 0; width: 1.6em; height: 1.6em; object-fit: contain; }
 #video { font-size: .93rem; margin: .7rem 0; overflow-wrap: anywhere; }
 label { display: block; margin: .65rem 0 .3rem; font-size: .86rem; }
 select, button { width: 100%; min-height: 2.3em; padding: .4em .65em; font: inherit; font-size: .93rem; }

@@ -19,7 +19,7 @@ try{
  for(const width of [320,420,480,720]){
   await send('browsingContext.setViewport',{context,viewport:{width,height:420}});
   for(const theme of ['system','omarchy']){
-   const html=`<!doctype html><html data-theme-source="${theme}"><meta charset="utf-8"><style>${css}\nhtml{scrollbar-gutter:stable;overflow-y:scroll;--font:monospace;--font-size:12px} main{min-height:150vh}</style><main><header><span class="badge">CC ↓</span><h1>YouTube transcript</h1></header><p id="video">A long video title with words that should wrap naturally</p><label>Caption language</label><select><option>English (United Kingdom) — automatic captions with a long label</option></select><button>Download transcript</button></main></html>`;
+   const html=`<!doctype html><html data-theme-source="${theme}"><meta charset="utf-8"><style>${css}\nhtml{scrollbar-gutter:stable;overflow-y:scroll;--font:monospace;--font-size:12px} main{min-height:150vh}</style><main><header><img class="app-icon" alt=""><h1>YouTube transcript</h1></header><p id="video">A long video title with words that should wrap naturally</p><label>Caption language</label><select><option>English (United Kingdom) — automatic captions with a long label</option></select><button>Download transcript</button></main></html>`;
    await send('browsingContext.navigate',{context,url:'data:text/html;charset=utf-8,'+encodeURIComponent(html),wait:'complete'});
    const metrics=await evaluate(`JSON.stringify({client:document.documentElement.clientWidth,scroll:document.documentElement.scrollWidth,viewport:innerWidth,right:document.querySelector('main').getBoundingClientRect().right})`);
    assert(metrics.client<metrics.viewport,'Fixture must reserve a vertical scrollbar gutter');
