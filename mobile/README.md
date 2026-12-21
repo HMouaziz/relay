@@ -6,7 +6,7 @@ Shared React Native / Expo SDK 58 app, isolated on `feature/mobile-feasibility`.
 
 Paste a YouTube URL → Get transcript → preview → Copy, Download or Share. In a native Android build, sharing a supported link to Relay automatically starts retrieval. The application retrieves existing captions, not audio transcription. Its logo is reused from the browser extension.
 
-The main screen keeps export actions visible. Settings persist the default format, timestamps, preferred language, destination, appearance and accent. TXT, JSON, CSV, SRT and VTT are supported; Copy and Share use the selected format. Transcripts stay in memory only, without history. Explicit Copy and file attachment are useful for existing AI conversations; the OS share sheet does not promise selection of an existing chat.
+The main screen keeps export actions visible. Settings persist the default format, timestamps, preferred language, destination, appearance. The accent is fixed sage. TXT, JSON, CSV, SRT and VTT are supported; Copy and Share use the selected format. Transcripts stay in memory only, without history. Clearing the URL returns to the centred empty state; restoring or resubmitting the same video reuses the last successful in-memory result. Explicit Copy and file attachment are useful for existing AI conversations; the OS share sheet does not promise selection of an existing chat.
 
 Native Android saves default to Downloads/Relay without a picker, using a local MediaStore module. Settings can select a different SAF directory and retain permission. Filenames use unique suffixes. Expo Go cannot load this native module: choose a folder once in Settings to test downloads. iOS currently saves through the system file-sharing sheet.
 
@@ -25,6 +25,7 @@ node mobile/feasibility/test.mjs
 cd mobile/app
 npm run typecheck
 npm run lint
+node ../tests/native-text.cjs
 npx expo export --platform android --platform ios
 npx expo config --type introspect
 npx expo-modules-autolinking resolve --platform android --json

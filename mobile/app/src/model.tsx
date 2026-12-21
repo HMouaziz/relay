@@ -18,6 +18,9 @@ function useModel(){
   const [phase,setPhase]=useState<Phase>('empty'),[message,setMessage]=useState(''),[working,setWorking]=useState(false);
   const [format,setFormat]=useState<Format>('txt');
   const [video,setVideo]=useState<{id:string;url:string;session:number;index:number}|null>(null);
+  const [canRestore,setCanRestore]=useState(false);
+  const cached=useRef<{result:Transcript;format:Format;language:string}|null>(null);
+  useEffect(()=>{if(result&&phase==='success')cached.current={result,format,language:cached.current?.result===result?cached.current.language:prefs.language};},[result,phase,format,prefs.language]);
   const web=useRef<WebView<object>>(null),generation=useRef(0),pending=useRef(false),started=useRef(false),locked=useRef(false);
   const timer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
   const preferenceWrites=useRef<Promise<unknown>>(Promise.resolve());
@@ -37,14 +40,19 @@ function useModel(){
   const cancel=useCallback(()=>{generation.current++;pending.current=false;clearTimeout(timer.current);web.current?.injectJavaScript('window.__transcriptAbort?.abort(); true;');setVideo(null);setPhase('empty');setMessage('');},[]);
   const open=useCallback((text:string,index=-1)=>{
     if(!ready||locked.current)return;
-    cancel();setInput(text);setResult(null);
+    cancel();setInput(text);
     try{
       const next=sharedVideo(text);
+      const previous=cached.current;
+      if(previous&&previous.result.videoId===next.id&&(index===previous.result.selectedIndex||(index===-1&&previous.language===prefs.language))){
+        setInput(next.url);setResult(previous.result);setFormat(previous.format);setPhase('success');setMessage('');Keyboard.dismiss();return;
+      }
+      setResult(null);
       if(Platform.OS==='web'){setPhase('error');setMessage('Caption retrieval runs in the Android or iOS app.');return;}
       started.current=false;setInput(next.url);if(index===-1)setFormat(prefs.format);setVideo({...next,session:generation.current,index});setPhase('loading');setMessage('');Keyboard.dismiss();
       timer.current=setTimeout(()=>{pending.current=false;generation.current++;setVideo(null);setPhase('error');setMessage('YouTube took too long to respond. Check your connection and try again.');},25000);
     }catch{setPhase('error');setMessage('Paste one supported YouTube video URL, then try again.');}
-  },[cancel,ready,prefs.format]);
+  },[cancel,ready,prefs.format,prefs.language]);
   useEffect(()=>{
     if(!ready||Platform.OS!=='android')return;
     const receive=()=>{try{
@@ -68,7 +76,9 @@ function useModel(){
     try{await task();}catch(error){setMessage(error instanceof ExportError?error.message:'The action could not be completed. Please try again.');}
     finally{locked.current=false;setWorking(false);}
   }
-  const paste=()=>action(async()=>{const text=await Clipboard.getStringAsync();setInput(text);setMessage(text?'':'The clipboard is empty.');});
+  const editInput=(text:string)=>{setInput(text);if(!text.trim()){setCanRestore(!!cached.current);cancel();}};
+  const restorePrevious=()=>{const previous=cached.current;if(previous)open(`https://www.youtube.com/watch?v=${previous.result.videoId}`,previous.result.selectedIndex);};
+  const paste=()=>action(async()=>{const text=await Clipboard.getStringAsync();editInput(text);setMessage(text?'':'The clipboard is empty.');});
   const copy=()=>action(async()=>{if(!result)return;await Clipboard.setStringAsync(exportText(result,format,prefs.timestamps));setMessage(`Copied ${format.toUpperCase()} to clipboard.`);});
   const download=()=>action(async()=>{if(!result)return;const name=await saveFile(result,format,prefs.timestamps,prefs.folder);if(name)setMessage(`Saved ${name}`);});
   const share=(method:'text'|'file')=>action(async()=>{
@@ -94,11 +104,11 @@ function useModel(){
           pending.current=false;clearTimeout(timer.current);setVideo(null);
           if(!data.ok){setPhase('error');setMessage(data.message.slice(0,250));return;}
           setResult({videoId:data.videoId,title:data.title,language:data.language,selectedIndex:data.selectedIndex,captionTracks:data.captionTracks,cues:data.cues});
-          setPhase('success');setMessage('');
+          setCanRestore(true);setPhase('success');setMessage('');
         }catch{cancel();setPhase('error');setMessage('The caption response could not be read. Please try again.');}
       }}/>
   </View>:null;
-  return {prefs,updatePrefs,ready,input,setInput,result,phase,message,working,format,setFormat,open,cancel,paste,copy,download,share,changeFolder,chooseTrack,engine};
+  return {prefs,updatePrefs,ready,input,setInput:editInput,canRestore,restorePrevious,result,phase,message,working,format,setFormat,open,cancel,paste,copy,download,share,changeFolder,chooseTrack,engine};
 }
 type Model=ReturnType<typeof useModel>;
 const Context=createContext<Model|null>(null);

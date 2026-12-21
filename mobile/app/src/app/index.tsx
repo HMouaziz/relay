@@ -2,6 +2,7 @@ import {useEffect,useMemo,useState} from 'react';
 import {ActivityIndicator,FlatList,Image,KeyboardAvoidingView,Platform,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {router} from 'expo-router';
+import {Entrance} from '../components/motion';
 import {useRelay,privacy} from '../model';
 import {Button,ChoiceSheet,Icon,IconButton,usePalette} from '../components/ui';
 import {formats} from '../../preferences';
@@ -9,22 +10,26 @@ import {previewCue,type Format} from '../../transcript';
 function DelayedSpinner({color}:{color:string}){const [visible,setVisible]=useState(false);useEffect(()=>{const timer=setTimeout(()=>setVisible(true),500);return()=>clearTimeout(timer);},[]);return visible?<ActivityIndicator color={color}/>:null;}
 export default function Main(){
   const m=useRelay(),p=usePalette();const [menu,setMenu]=useState<'format'|'language'|'share'|null>(null);
+  const neutral=!m.input.trim()&&m.phase==='empty';
   const loading=m.phase==='loading',success=m.phase==='success'&&!!m.result;
   const preview=useMemo(()=>{if(!m.result)return [];const chunks:string[]=[];for(let i=0;i<m.result.cues.length;i+=12)chunks.push(m.result.cues.slice(i,i+12).map(s=>previewCue(s,m.prefs.timestamps)).join('\n\n'));return chunks;},[m.result,m.prefs.timestamps]);
   const track=m.result?.captionTracks.find(t=>t.index===m.result?.selectedIndex);
   const disabled=loading||m.working||!m.ready;
   return <SafeAreaView style={[s.screen,{backgroundColor:p.bg}]}><KeyboardAvoidingView style={s.screen} behavior={Platform.OS==='ios'?'padding':undefined}>
     <View style={s.header}><Image source={require('../../assets/relay-logo.png')} style={s.logo} accessibilityLabel="Relay logo"/><Text accessibilityRole="header" style={[s.heading,{color:p.fg}]}>Relay</Text><IconButton name="settings" label="Settings" onPress={()=>router.push('/settings')}/></View>
-    <ScrollView style={success?s.topSuccess:s.topEmpty} contentContainerStyle={s.topContent} keyboardShouldPersistTaps="handled">
-      <View style={[s.inputRow,{borderColor:p.border}]}><Icon name="link" color={p.muted}/><TextInput accessibilityLabel="Video URL" style={[s.input,{color:p.fg}]} value={m.input} onChangeText={m.setInput} placeholder="Paste a video URL" placeholderTextColor={p.muted} autoCapitalize="none" autoCorrect={false} keyboardType="url" editable={!disabled}/><IconButton name="clipboard" label="Paste from clipboard" disabled={disabled} onPress={()=>void m.paste()}/>{!!m.input&&<IconButton name="x" label="Clear URL" disabled={disabled} onPress={()=>m.setInput('')}/>}</View>
+    <ScrollView style={success?s.topSuccess:s.topEmpty} contentContainerStyle={[s.topContent,neutral&&s.centred]} keyboardShouldPersistTaps="handled">
+      <Entrance changeKey={neutral?'neutral':m.phase} style={{gap:12}}>
+      <View style={[s.inputRow,{borderColor:p.border}]}><Icon name="link" color={p.muted}/><TextInput accessibilityLabel="Video URL" style={[s.input,{color:p.fg}]} value={m.input} onChangeText={m.setInput} placeholder="Paste a video URL" placeholderTextColor={p.muted} autoCapitalize="none" autoCorrect={false} keyboardType="url" editable={!disabled}/><IconButton name="clipboard" label="Paste from clipboard" disabled={disabled} onPress={()=>void m.paste()}/>{!!m.input&&<IconButton name="x" label="Clear URL" disabled={m.working||!m.ready} onPress={()=>m.setInput('')}/>}</View>
       <Button label="Get transcript" primary disabled={disabled||!m.input.trim()} onPress={()=>{m.open(m.input);}}/>
       {loading&&<View style={s.loading}><DelayedSpinner color={p.accent}/><Text style={{color:p.muted,flex:1}}>Retrieving transcript…</Text><IconButton name="x" label="Cancel retrieval" onPress={m.cancel}/></View>}
       {!!m.message&&!success&&<Text accessibilityLiveRegion="polite" style={[s.message,{color:m.phase==='error'?p.error:p.muted}]}>{m.message}</Text>}
+      {neutral&&m.canRestore&&<Button label="Restore previous transcript" icon="rotate-ccw" onPress={m.restorePrevious}/>}
       {m.phase==='empty'&&!m.message&&<Text style={[s.message,{color:p.muted}]}>Paste a video URL to retrieve its existing captions.</Text>}
       {success&&m.result&&<View style={[s.metadata,{borderColor:p.border}]}>
         {!!m.result.title&&<Text selectable style={[s.title,{color:p.fg}]}>{m.result.title}</Text>}
         <View style={s.metaRow}><Text style={{color:p.muted,fontSize:15,flex:1}}>{m.result.cues.length} segments</Text><Button endIcon="chevron-down" label={`${track?.label||m.result.language}${track?.automatic&&!/auto/i.test(track.label)?' · automatic':''}`} disabled={m.working} onPress={()=>setMenu('language')} style={{borderWidth:0,flexShrink:1}}/></View>
       </View>}
+      </Entrance>
     </ScrollView>
     {success&&<>
       <FlatList style={[s.preview,{backgroundColor:p.panel}]} contentContainerStyle={{padding:12}} data={preview} keyExtractor={(_,i)=>String(i)} initialNumToRender={5} maxToRenderPerBatch={5} renderItem={({item})=><Text selectable style={{fontSize:16,lineHeight:24,color:p.fg,marginBottom:20}}>{item}</Text>} accessibilityLabel="Transcript preview"/>
@@ -37,4 +42,4 @@ export default function Main(){
     {menu&&<ChoiceSheet title={menu==='format'?'Export format':menu==='language'?'Caption language':'Share transcript'} value={menu==='format'?m.format:menu==='language'?String(m.result?.selectedIndex):undefined} choices={menu==='format'?formats:menu==='language'?(m.result?.captionTracks.map(t=>({value:String(t.index),label:t.label+(t.automatic&&!/auto/i.test(t.label)?' · automatic':'')}))||[]):[{value:'text',label:'Share as text'},{value:'file',label:'Share as file'}]} onClose={()=>setMenu(null)} onSelect={value=>{if(menu==='format')m.setFormat(value as Format);else if(menu==='language'){m.chooseTrack(Number(value));}else void m.share(value as 'text'|'file');}}/>}
   </KeyboardAvoidingView></SafeAreaView>;
 }
-const s=StyleSheet.create({screen:{flex:1,minHeight:0},header:{flexDirection:'row',alignItems:'center',paddingHorizontal:16,minHeight:56,gap:10},heading:{fontSize:20,fontWeight:'600',flex:1},logo:{width:28,height:28},topSuccess:{flexGrow:0,flexShrink:1,maxHeight:'43%'},topEmpty:{flex:1},topContent:{paddingHorizontal:16,gap:12,paddingTop:8},inputRow:{flexDirection:'row',alignItems:'center',borderWidth:1,borderRadius:8,paddingLeft:12,gap:8,minHeight:56},input:{flex:1,fontSize:16,minHeight:48,minWidth:40},message:{fontSize:14,lineHeight:20},loading:{flexDirection:'row',alignItems:'center',gap:8},metadata:{borderTopWidth:1,paddingTop:16,gap:6,marginTop:4},title:{fontSize:18,lineHeight:25},metaRow:{flexDirection:'row',alignItems:'center',gap:8},preview:{flex:1,minHeight:60,marginHorizontal:16,borderRadius:8},footer:{paddingHorizontal:16,paddingTop:8,gap:8},exports:{flexDirection:'row',gap:8},export:{flex:1,minHeight:76,paddingHorizontal:4},privacy:{fontSize:12,lineHeight:17,textAlign:'center',paddingHorizontal:16,paddingVertical:12}});
+const s=StyleSheet.create({screen:{flex:1,minHeight:0},header:{flexDirection:'row',alignItems:'center',paddingHorizontal:16,minHeight:56,gap:10},heading:{fontSize:20,fontWeight:'600',flex:1},logo:{width:28,height:28},topSuccess:{flexGrow:0,flexShrink:1,maxHeight:'43%'},topEmpty:{flex:1},centred:{flexGrow:1,justifyContent:'center',paddingBottom:24},topContent:{paddingHorizontal:16,gap:12,paddingTop:8},inputRow:{flexDirection:'row',alignItems:'center',borderWidth:1,borderRadius:8,paddingLeft:12,gap:8,minHeight:56},input:{flex:1,fontSize:16,minHeight:48,minWidth:40},message:{fontSize:14,lineHeight:20},loading:{flexDirection:'row',alignItems:'center',gap:8},metadata:{borderTopWidth:1,paddingTop:16,gap:6,marginTop:4},title:{fontSize:18,lineHeight:25},metaRow:{flexDirection:'row',alignItems:'center',gap:8},preview:{flex:1,minHeight:60,marginHorizontal:16,borderRadius:8},footer:{paddingHorizontal:16,paddingTop:8,gap:8},exports:{flexDirection:'row',gap:8},export:{flex:1,minHeight:76,paddingHorizontal:4},privacy:{fontSize:12,lineHeight:17,textAlign:'center',paddingHorizontal:16,paddingVertical:12}});

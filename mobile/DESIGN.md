@@ -6,9 +6,9 @@ Owner design accepted 2026-12-21. The mockup uses the previous name “Transcrip
 
 A utility for existing captions, not a transcript library, editor, audio transcription service or AI client. Two Expo Router screens: main and Settings. Menus use lightweight modal sheets. There is no bottom navigation, onboarding or in-app video player.
 
-Main: existing logo + Relay + Settings; editable URL with explicit clipboard paste and clear; Get transcript; actual title/segment count/available language; selectable human-readable virtualized preview; current export format; fixed Copy, Download, Share actions. 16 dp horizontal padding, system typography, 8 dp corners, subtle borders, minimum 48 dp controls. Neutral default accent, configurable in Settings. Empty/loading/error states omit unusable export controls. Progress appears only after 500 ms.
+Main: existing logo + Relay + Settings; editable URL with explicit clipboard paste and clear; Get transcript; actual title/segment count/available language; selectable human-readable virtualized preview; current export format; fixed Copy, Download, Share actions. 16 dp horizontal padding, system typography, 8 dp corners, subtle borders, minimum 48 dp controls. Fixed sage accent derived from the existing logo, with contrasting light/dark variants. Empty/loading/error states omit unusable export controls. Progress appears only after 500 ms.
 
-Settings: default format; optional text/CSV timestamps; preferred language (Automatic or language code); persistent custom directory or default Downloads/Relay; System/Light/Dark; accent; app version, Halim Mouaziz attribution and privacy notice.
+Settings: default format; optional text/CSV timestamps; preferred language (Automatic or language code); persistent custom directory or default Downloads/Relay; System/Light/Dark; app version, Halim Mouaziz attribution and privacy notice.
 
 ## Behaviour
 
@@ -35,3 +35,12 @@ Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets ar
 - Rendered web UI with synthetic captions: dark/light screens, phone 390×844 and 320×568, landscape 844×390, fixed export actions, readable preview while CSV is selected, actual CSV clipboard output, persisted theme/default format, safe invalid-URL message and no transcript restored after restart.
 - Web rendering is UI evidence only. It does not establish native WebView behaviour, clipboard behaviour on phones, APK compilation, launcher/share icon rendering, Android cold/warm share intents or persistent SAF permissions.
 - APK/device acceptance is still required: retrieval with the non-interactive WebView, all file formats, duplicate names, folder access revocation, low disk space, app restart, native theme changes and large OS font sizes. iOS incoming sharing remains intentionally disabled pending a supported Share Extension design.
+
+## Owner feedback — 2026-12-21
+
+- Empty URL entry is vertically centred for reachability. Clearing (including deleting all text) returns to this neutral state and cancels any pending request.
+- One successful result is cached in memory. Restore previous transcript and submitting the same video reuse it without fetching. Different selected tracks and changed language preferences do not reuse mismatched results. Cache disappears on app restart.
+- Accent selection is removed; old saved accent choices are ignored. Timestamp switch thumb uses sage, with a muted sage track.
+- Settings explanatory/privacy text lives under an initially collapsed Privacy and help row. Important export failures remain visible when an action fails.
+- Language-menu bare whitespace was a native-only error; a JSX text-child regression check now covers all UI files.
+- Screen fades, state entrance and menu slides use short approximately 150 ms transitions and honour Reduce Motion.
