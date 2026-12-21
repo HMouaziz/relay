@@ -34,14 +34,14 @@ export default function Settings(){
        <SageSwitch value={m.prefs.timestamps} onChange={timestamps=>m.updatePrefs({timestamps})}/>
      </Row>
      <Row label="Preferred caption language" value={languageLabel} onPress={()=>setMenu('language')}/>
-     <View style={[s.row,{borderColor:p.border,flexDirection:'column',alignItems:'stretch'}]}>
+     {Platform.OS==='android'&&<View style={[s.row,{borderColor:p.border,flexDirection:'column',alignItems:'stretch'}]}>
        <Text style={[s.label,{color:p.fg}]}>Download location</Text>
-       <Text style={[s.value,{color:p.muted}]}>{Platform.OS==='ios'?'Choose Save to Files when exporting':folderLabel(m.prefs.folder)}</Text>
+       <Text style={[s.value,{color:p.muted}]}>{folderLabel(m.prefs.folder)}</Text>
        {Platform.OS==='android'&&<View style={{gap:8}}>
          <Button label="Change location" icon="folder" disabled={m.working} onPress={()=>void m.changeFolder()}/>
          {m.prefs.folder&&<Button label="Use default Downloads/Relay" onPress={()=>m.updatePrefs({folder:null})}/>}
        </View>}
-     </View>
+     </View>}
      <Text style={[s.section,{color:p.muted}]}>Appearance</Text>
      <Row label="Theme" value={themes.find(t=>t.value===m.prefs.appearance)!.label} onPress={()=>setMenu('appearance')}/>
      <Text style={[s.section,{color:p.muted}]}>About</Text>

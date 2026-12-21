@@ -5,12 +5,13 @@ import * as Clipboard from 'expo-clipboard';
 import * as Sharing from 'expo-sharing';
 import {WebView} from 'react-native-webview';
 import {router} from 'expo-router';
+import {allowedNavigation as allowed} from '../navigation-policy';
 import {probeScript} from '../probe-script';
 import {sharedVideo,validTranscript,exportText,type Transcript,type Format} from '../transcript';
 import {chooseFolder,removeLegacyTranscript,saveFile,shareFile,ExportError} from '../storage';
 import {defaults,readPreferences,type Preferences} from '../preferences';
 type Phase='empty'|'loading'|'success'|'error';
-function allowed(address:string){try{const u=new URL(address);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['youtube.com','www.youtube.com','m.youtube.com','consent.youtube.com'].includes(u.hostname);}catch{return false;}}
+
 function useModel(){
   const [prefs,setPrefs]=useState(defaults),[ready,setReady]=useState(false);
   const [input,setInput]=useState(''),[result,setResult]=useState<Transcript|null>(null);
@@ -101,7 +102,10 @@ function useModel(){
   const engine=video&&Platform.OS!=='web'?<View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{position:'absolute',width:'100%',height:600,opacity:0,zIndex:-1,overflow:'hidden'}}>
     <WebView<object> key={video.session} ref={web} source={{uri:video.url}} incognito sharedCookiesEnabled={false} thirdPartyCookiesEnabled={false} mediaPlaybackRequiresUserAction allowsFullscreenVideo={false} setSupportMultipleWindows={false}
       injectedJavaScriptBeforeContentLoaded={"document.addEventListener('play',event=>{event.target.pause?.();},true); true;"}
-      originWhitelist={['https://youtube.com','https://*.youtube.com']}
+      // Route every navigation through our strict allowlist: WebView's originWhitelist
+      // otherwise delegates rejected URLs to Linking.openURL before our callback.
+      originWhitelist={['*']}
+      onOpenWindow={()=>{ /* Caption retrieval never opens a new window. */ }}
       onShouldStartLoadWithRequest={e=>allowed(e.url)} onLoadEnd={check}
       onError={()=>{if(video.session!==generation.current)return;cancel();setPhase('error');setMessage('Could not connect to YouTube. Check your connection and try again.');}}
       onMessage={e=>{

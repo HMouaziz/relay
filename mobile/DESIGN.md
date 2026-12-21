@@ -52,3 +52,5 @@ Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets ar
 - Copy has no persistent success notice; failures still show actionable feedback. The preview displays the selected export format (TXT, JSON, CSV, SRT or VTT), resets to its start on format changes, and does not refetch captions.
 
 - Retrieval errors centre the URL form with its error message, preserving the URL for correction or retry.
+
+- iOS QA follow-up: strict WebView navigation is handled before any external URL dispatch; new-window requests are discarded. iOS menu actions wait for native modal dismissal before presenting share sheets. Download-location settings are Android-only. See `IOS-QA.md` for evidence and outstanding native acceptance checks.
