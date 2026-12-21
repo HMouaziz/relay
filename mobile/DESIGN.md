@@ -38,9 +38,9 @@ Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets ar
 
 ## Owner feedback — 2026-12-21
 
-- Empty URL entry is vertically centred for reachability. Clearing (including deleting all text) returns to this neutral state and cancels any pending request.
+- URL entry stays vertically centred for reachability while typing or pasting, until Get transcript starts retrieval. Clearing (including deleting all text) returns to this neutral state and cancels any pending request.
 - One successful result is cached in memory. Restore previous transcript and submitting the same video reuse it without fetching. Different selected tracks and changed language preferences do not reuse mismatched results. Cache disappears on app restart.
 - Accent selection is removed; old saved accent choices are ignored. Timestamp switch thumb uses sage, with a muted sage track.
 - Settings explanatory/privacy text lives under an initially collapsed Privacy and help row. Important export failures remain visible when an action fails.
 - Language-menu bare whitespace was a native-only error; a JSX text-child regression check now covers all UI files.
-- Screen fades, state entrance and menu slides use short approximately 150 ms transitions and honour Reduce Motion.
+- Settings and transcript entrance use 150 ms transitions; button presses use brief compression/release; drawers slide in and out; URL entry recentres over 180 ms when cleared. All honour Reduce Motion. The timestamp switch only slides its thumb horizontally over 140 ms, without scaling or entrance animation.

@@ -13,6 +13,9 @@ const inject=async()=>page.evaluate(()=>{
  hooks[2].queue.dispatch('https://www.youtube.com/watch?v=M7lc1UVf-VE');hooks[3].queue.dispatch(result);hooks[4].queue.dispatch('success');
 });
 const inputBox=await page.getByRole('textbox',{name:'Video URL'}).boundingBox();assert(inputBox.y>250&&inputBox.y<550,'Empty input should be within reach near vertical centre');
+await page.getByRole('textbox',{name:'Video URL'}).fill('https://youtu.be/M7lc1UVf-VE');await page.waitForTimeout(250);
+const typedBox=await page.getByRole('textbox',{name:'Video URL'}).boundingBox();assert(Math.abs(typedBox.y-inputBox.y)<8,'Typing must not move the form to the top');
+await page.getByRole('button',{name:'Clear URL',exact:true}).click();await page.waitForTimeout(250);
 await page.screenshot({path:'/tmp/relay-centred-empty.png'});
 await inject();await page.getByRole('button',{name:'Copy',exact:true}).waitFor();await page.waitForTimeout(200);
 await page.getByRole('button',{name:'Clear URL',exact:true}).click();assert.equal(await page.getByRole('button',{name:'Copy',exact:true}).count(),0);
@@ -26,6 +29,7 @@ await page.context().grantPermissions(['clipboard-read','clipboard-write']);
 await page.getByRole('button',{name:'Copy',exact:true}).click();
 assert((await page.evaluate(()=>navigator.clipboard.readText())).startsWith('"text"\r\n'));
 await page.getByRole('button',{name:'Settings',exact:true}).click();assert.equal(await page.getByRole('button',{name:/Accent colour/}).count(),0);
+const toggle=page.getByRole('switch',{name:'Include timestamps'});const before=await toggle.boundingBox();await toggle.click();await page.waitForTimeout(200);assert.equal(await toggle.getAttribute('aria-checked'),'true');const after=await toggle.boundingBox();assert.deepEqual(after,before,'Switch control must not scale or change position');await toggle.click();
 await page.getByRole('button',{name:'Privacy and help',exact:true}).click();assert(await page.getByText('New downloads use unique names; existing files are kept.',{exact:true}).isVisible());
 await page.getByRole('button',{name:'Privacy and help',exact:true}).click();assert.equal(await page.getByText('New downloads use unique names; existing files are kept.',{exact:true}).count(),0);
 await page.getByRole('button',{name:/Preferred caption language/}).click();await page.getByRole('radio',{name:'English',exact:true}).click();

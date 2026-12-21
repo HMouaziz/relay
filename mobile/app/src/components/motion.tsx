@@ -12,3 +12,14 @@ export function Entrance({children,style,changeKey}:{children:React.ReactNode;st
  useEffect(()=>{if(reduced){progress.setValue(1);return;}progress.setValue(0);const animation=Animated.timing(progress,{toValue:1,duration:150,easing:Easing.out(Easing.cubic),useNativeDriver:Platform.OS!=='web'});animation.start();return()=>animation.stop();},[progress,reduced,changeKey]);
  return <Animated.View style={[style,{opacity:progress,transform:[{translateY:progress.interpolate({inputRange:[0,1],outputRange:[8,0]})}]}]}>{children}</Animated.View>;
 }
+export function usePressMotion(){
+ const reduced=useReducedMotion(),[scale]=useState(()=>new Animated.Value(1));
+ function move(toValue:number){scale.stopAnimation();Animated.timing(scale,{toValue:reduced?1:toValue,duration:toValue===1?100:65,useNativeDriver:Platform.OS!=='web'}).start();}
+ return {scale,onPressIn:()=>move(0.97),onPressOut:()=>move(1)};
+}
+export function CentreSpacer({centred,available,content}:{centred:boolean;available:number;content:number}){
+ const reduced=useReducedMotion(),[height]=useState(()=>new Animated.Value(0));
+ const target=centred?Math.max(0,(available-content)/2-8):0,measured=available>0&&content>0;
+ useEffect(()=>{if(!measured)return;const animation=Animated.timing(height,{toValue:target,duration:reduced?0:180,easing:Easing.out(Easing.cubic),useNativeDriver:false});animation.start();return()=>animation.stop();},[target,measured,height,reduced]);
+ return <Animated.View style={{height}}/>;
+}
