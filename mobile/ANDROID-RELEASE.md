@@ -47,3 +47,5 @@ Updated APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/f3f5
 ## 0.2.2 export feedback refinement
 
 Copy and Download retain the screen appearance while the action lock prevents repeated operations. Only the active export button shows a spinner after 300 ms. Navigation theme values remain stable during exports. Download confirmation has no close icon; backdrop tap, Android back and the accessibility-aware timeout dismiss it. Typecheck, lint, UI browser regression, native text, download feedback and iOS handoff checks pass. Native Android visual acceptance remains pending.
+
+APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/62891bc7-4752-4c7f-9ec8-fca2dbd1ca3d (0.2.2, versionCode 4, source `5fc4cc1`; existing signing key). Build was in progress at handoff; do not treat the 0.2.1 APK as containing these fixes. Delayed clipboard UI regression also passes (`df4fb78`).
