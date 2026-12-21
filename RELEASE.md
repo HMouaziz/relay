@@ -1,6 +1,6 @@
 # Relay releases
 
-Browser **v1.4.0** and Android **android-v0.2.2** are distributed separately from [HMouaziz/relay](https://github.com/HMouaziz/relay/releases). Both are prereleases pending final device checks. Store publication is separate and remains pending.
+Browser **[v1.4.0](https://github.com/HMouaziz/relay/releases/tag/v1.4.0)** and Android **[android-v0.2.2](https://github.com/HMouaziz/relay/releases/tag/android-v0.2.2)** are distributed separately from [HMouaziz/relay](https://github.com/HMouaziz/relay/releases). Both are prereleases pending final device checks. Store publication is separate and remains pending.
 
 # 1.4.0 Relay browser prerelease
 

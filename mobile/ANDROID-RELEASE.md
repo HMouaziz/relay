@@ -1,4 +1,6 @@
-# Relay Android release preparation
+# Relay Android releases
+
+Latest public preview: **[Android 0.2.2](https://github.com/HMouaziz/relay/releases/tag/android-v0.2.2)**, versionCode 4. Download the APK from GitHub; Expo sign-in is not required.
 
 Project: https://expo.dev/accounts/hmouaziz/projects/relay
 
@@ -48,4 +50,4 @@ Updated APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/f3f5
 
 Copy and Download retain the screen appearance while the action lock prevents repeated operations. Only the active export button shows a spinner after 300 ms. Navigation theme values remain stable during exports. Download confirmation has no close icon; backdrop tap, Android back and the accessibility-aware timeout dismiss it. Typecheck, lint, UI browser regression, native text, download feedback and iOS handoff checks pass. Native Android visual acceptance remains pending.
 
-APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/62891bc7-4752-4c7f-9ec8-fca2dbd1ca3d (0.2.2, versionCode 4, source `5fc4cc1`; existing signing key). Build was in progress at handoff; do not treat the 0.2.1 APK as containing these fixes. Delayed clipboard UI regression also passes (`df4fb78`).
+APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/62891bc7-4752-4c7f-9ec8-fca2dbd1ca3d (0.2.2, versionCode 4, source `5fc4cc1`; existing signing key). Build succeeded. APK ZIP integrity, package/version, embedded bundle and native saveOnceAsync presence verified. Public APK: `relay-android-0.2.2-4.apk`; SHA-256 `83257f204ba62d5f2ebcc9ba397694d90393adb90f91cd64c409ad7e5b879a9b`. The 0.2.1 APK does not contain these fixes. Delayed clipboard UI regression also passes (`df4fb78`).
