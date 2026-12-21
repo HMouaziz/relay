@@ -25,7 +25,7 @@ export default function Main(){
   return <SafeAreaView style={[s.screen,{backgroundColor:p.bg}]}><KeyboardAvoidingView style={s.screen} behavior={Platform.OS==='ios'?'padding':undefined}>
     <View style={s.header}><Image source={require('../../assets/relay-logo.png')} style={s.logo} accessibilityLabel="Relay logo"/><Text accessibilityRole="header" style={[s.heading,{color:p.fg}]}>Relay</Text><IconButton name="settings" label="Settings" onPress={()=>router.push('/settings')}/></View>
     <ScrollView style={success?s.topSuccess:s.topEmpty} onLayout={event=>setAvailableHeight(event.nativeEvent.layout.height)} contentContainerStyle={s.topContent} keyboardShouldPersistTaps="handled">
-      <CentreSpacer centred={neutral} available={availableHeight} content={contentHeight}/>
+      <CentreSpacer centred={neutral||m.phase==='error'} available={availableHeight} content={contentHeight}/>
       <View onLayout={event=>setContentHeight(event.nativeEvent.layout.height)} style={{gap:12}}>
       <View style={[s.inputRow,{borderColor:p.border}]}><Icon name="link" color={p.muted}/><TextInput accessibilityLabel="Video URL" style={[s.input,{color:p.fg}]} value={m.input} onChangeText={m.setInput} placeholder="Paste a video URL" placeholderTextColor={p.muted} autoCapitalize="none" autoCorrect={false} keyboardType="url" multiline={false} maxLength={8192} disableFullscreenUI editable={!disabled}/><IconButton name="clipboard" label="Paste from clipboard" disabled={disabled} onPress={()=>void m.paste()}/>{!!m.input&&<IconButton name="x" label="Clear URL" disabled={m.working||!m.ready} onPress={()=>m.setInput('')}/>}</View>
       <Button label="Get transcript" primary disabled={disabled||!m.input.trim()} onPress={()=>{m.open(m.input);}}/>

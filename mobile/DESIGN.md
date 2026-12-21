@@ -50,3 +50,5 @@ Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets ar
 - Privacy and help scrolls into view after expansion. Copy is limited to a brief privacy explanation and cache-restoration tip; the main screen has no disclaimer footer. Caption accuracy and privacy details live in the expandable Settings section.
 
 - Copy has no persistent success notice; failures still show actionable feedback. The preview displays the selected export format (TXT, JSON, CSV, SRT or VTT), resets to its start on format changes, and does not refetch captions.
+
+- Retrieval errors centre the URL form with its error message, preserving the URL for correction or retry.
