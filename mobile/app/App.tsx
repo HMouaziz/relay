@@ -8,7 +8,7 @@ import * as Clipboard from 'expo-clipboard';
 import * as Sharing from 'expo-sharing';
 import {probeScript} from './probe-script';
 import {sharedVideo,validTranscript,exportText,type Transcript,type Format} from './transcript';
-import {restore,retain,chooseFolder,shareFile,saveFile} from './storage';
+import {restore,retain,chooseFolder,shareFile,saveFile,destination} from './storage';
 
 type Preferences={language:string;timestamps:boolean;autoDownload:boolean;folder:string|null;format:Format};
 const defaults:Preferences={language:Intl.DateTimeFormat().resolvedOptions().locale||'en',timestamps:false,autoDownload:false,folder:null,format:'txt'};
@@ -93,12 +93,12 @@ export default function App(){
   }
   async function download(value:Transcript,automatic=false){
     let folder=prefs.folder;
-    if(Platform.OS==='android'&&!folder){
+    if(destination==='picker'&&!folder){
       if(automatic)throw Error('Auto-download needs a download folder. Choose one in settings.');
       folder=await chooseFolder();if(!folder){setStatus('Download cancelled.');return;}
       setPrefs(p=>({...p,folder}));
     }
-    if(await saveFile(value,prefs.format,prefs.timestamps,folder))setStatus('Transcript saved to your selected folder.');
+    if(await saveFile(value,prefs.format,prefs.timestamps,folder))setStatus(destination==='downloads'?'Transcript saved to Downloads.':'Transcript saved to your selected folder.');
   }
   const available=!!result&&!busy&&!working&&ready;
   return <SafeAreaProvider><SafeAreaView style={styles.screen}>
@@ -139,8 +139,8 @@ export default function App(){
         <View style={styles.actions}>{(['txt','srt','vtt','json'] as Format[]).map(format=><Button key={format} title={`${prefs.format===format?'✓ ':''}${format.toUpperCase()}`} onPress={()=>setPrefs(p=>({...p,format}))}/>)}</View>
         <View style={styles.actions}><Text style={styles.text}>Timestamps in text</Text><Switch accessibilityLabel="Timestamps in text" value={prefs.timestamps} onValueChange={timestamps=>setPrefs(p=>({...p,timestamps}))}/></View>
         {Platform.OS==='android'&&<>
-          <Button title={prefs.folder?'Change download folder':'Choose download folder'} onPress={()=>void action(async()=>{const folder=await chooseFolder();if(folder)setPrefs(p=>({...p,folder}));})}/>
-          <View style={styles.actions}><Text style={styles.text}>Auto-download</Text><Switch accessibilityLabel="Auto-download" value={prefs.autoDownload} onValueChange={value=>void action(async()=>{let folder=prefs.folder;if(value&&!folder)folder=await chooseFolder();setPrefs(p=>({...p,folder,autoDownload:value&&!!folder}));})}/></View>
+          {destination==='picker'&&<Button title={prefs.folder?'Change download folder (Expo Go)':'Choose download folder (Expo Go)'} onPress={()=>void action(async()=>{const folder=await chooseFolder();if(folder)setPrefs(p=>({...p,folder}));})}/>}
+          <View style={styles.actions}><Text style={styles.text}>Auto-download</Text><Switch accessibilityLabel="Auto-download" value={prefs.autoDownload} onValueChange={value=>void action(async()=>{let folder=prefs.folder;if(value&&destination==='picker'&&!folder)folder=await chooseFolder();setPrefs(p=>({...p,folder,autoDownload:value&&(destination==='downloads'||!!folder)}));})}/></View>
         </>}
         <Text style={styles.secondary}>The latest transcript and preferences stay on this device. Clearing the latest transcript does not delete files you downloaded or shared.</Text>
       </View>}

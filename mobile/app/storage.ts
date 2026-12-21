@@ -1,7 +1,12 @@
+import {requireOptionalNativeModule} from 'expo';
+import {downloadDestination,transcriptMime} from './download-policy';
 import * as FS from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import {Platform} from 'react-native';
 import {exportName,exportText,type Transcript,type Format,validTranscript} from './transcript';
+type DownloadsModule={supported:boolean;saveAsync(name:string,mimeType:string,text:string):Promise<string>};
+const downloads=Platform.OS==='android'?requireOptionalNativeModule<DownloadsModule>('TranscriptDownloads'):null;
+export const destination=downloadDestination(Platform.OS,downloads?.supported===true);
 const latest=FS.documentDirectory+'latest-transcript.json';
 let writes:Promise<unknown>=Promise.resolve();
 // Serialize replace/clear operations so an older write cannot resurrect a cleared result.
@@ -32,8 +37,12 @@ export async function shareFile(result:Transcript,format:Format,timestamps:boole
   await Sharing.shareAsync(uri,{dialogTitle:'Share transcript',...(Platform.OS==='android'?{mimeType:format==='json'?'application/json':'text/plain'}:{})});
 }
 export async function saveFile(result:Transcript,format:Format,timestamps:boolean,folder:string|null) {
-  if(Platform.OS!=='android'){await shareFile(result,format,timestamps);return false;}
-  if(!folder)throw Error('Choose a download folder first.');
+  if(destination==='share'){await shareFile(result,format,timestamps);return false;}
+  if(destination==='downloads'&&downloads){
+    await downloads.saveAsync(exportName(result,format),transcriptMime(format),exportText(result,format,timestamps));
+    return true;
+  }
+  if(!folder)throw Error('This Expo Go test needs a folder. Direct Downloads saving is available in the native Android build.');
   const uri=await FS.StorageAccessFramework.createFileAsync(folder,exportName(result,format),format==='json'?'application/json':'text/plain');
   try{await FS.writeAsStringAsync(uri,exportText(result,format,timestamps));}catch(error){await FS.deleteAsync(uri,{idempotent:true}).catch(()=>{});throw error;}
   return true;

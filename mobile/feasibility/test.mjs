@@ -89,3 +89,13 @@ assert.equal((await inPage({captionTracks:choices,preferredLanguage:'fr'})).resu
 const timed=await inPage({body:JSON.stringify({events:[{tStartMs:1250,dDurationMs:2500,segs:[{utf8:'Hello '},{utf8:'world'}]},{segs:[{utf8:'  '}]}]})});
 assert.deepEqual(timed.result.cues,[{text:'Hello world',start:1.25,duration:2.5}]);
 console.log('PASS: regional language preference, manual-caption preference, explicit automatic-track selection and complete cue timing.');
+
+const {downloadDestination,transcriptMime}=await import('../app/download-policy.ts');
+assert.equal(downloadDestination('android',true),'downloads');
+assert.equal(downloadDestination('android',false),'picker');
+assert.equal(downloadDestination('ios',true),'share');
+assert.equal(transcriptMime('vtt'),'text/vtt');
+assert.equal(transcriptMime('srt'),'application/x-subrip');
+assert.equal(transcriptMime('json'),'application/json');
+assert.equal(transcriptMime('txt'),'text/plain');
+console.log('PASS: native Android default Downloads, Expo Go fallback and iOS share routing. Native writer still requires APK/device acceptance.');
