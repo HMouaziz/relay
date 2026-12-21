@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react';
-import {Animated,Easing,Platform,Modal,Pressable,ScrollView,StyleSheet,Text,View,useColorScheme,type ViewStyle} from 'react-native';
+import {ActivityIndicator,Animated,Easing,Platform,Modal,Pressable,ScrollView,StyleSheet,Text,View,useColorScheme,type ViewStyle} from 'react-native';
 import {usePressMotion,useReducedMotion} from './motion';
 import Feather from '@expo/vector-icons/Feather';
 import {useRelay} from '../model';
@@ -11,9 +11,10 @@ export function usePalette(){
   return {dark,bg:dark?'#111214':'#fafafa',panel:dark?'#1c1e21':'#f0f1f3',fg:dark?'#eeeeef':'#202124',muted:dark?'#b0b2b7':'#5c6068',border:dark?'#34363a':'#d7d9df',accent,accentTrack:dark?'#3b5130':'#c6d8b7',onAccent:dark?'#17191c':'#ffffff',error:dark?'#f1aba9':'#a32c29'};
 }
 export function Icon({name,color,size=20}:{name:React.ComponentProps<typeof Feather>['name'];color:string;size?:number}){return <Feather name={name} size={size} color={color}/>;}
-export function Button({label,onPress,icon,endIcon,primary=false,disabled=false,style}:{label:string;onPress:()=>void;icon?:React.ComponentProps<typeof Feather>['name'];endIcon?:React.ComponentProps<typeof Feather>['name'];primary?:boolean;disabled?:boolean;style?:ViewStyle}){
-  const p=usePalette(),motion=usePressMotion();return <AnimatedPressable onPressIn={motion.onPressIn} onPressOut={motion.onPressOut} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{disabled}} disabled={disabled} onPress={onPress} style={[styles.button,{borderColor:p.border,backgroundColor:primary?p.accent:'transparent',opacity:disabled?0.4:1,transform:[{scale:motion.scale}]},endIcon?{flexDirection:'row'}:undefined,style]}>
-    {icon&&<Icon name={icon} color={primary?p.onAccent:p.fg}/>}<Text style={{fontSize:16,color:primary?p.onAccent:p.fg,textAlign:'center'}}>{label}</Text>{endIcon&&<Icon name={endIcon} color={primary?p.onAccent:p.fg} size={16}/>}
+function BusyIcon({name,color}:React.ComponentProps<typeof Icon>){const [visible,setVisible]=useState(false);useEffect(()=>{const timer=setTimeout(()=>setVisible(true),300);return()=>clearTimeout(timer);},[]);return visible?<ActivityIndicator size={20} color={color}/>:<Icon name={name} color={color}/>;}
+export function Button({label,onPress,icon,endIcon,primary=false,disabled=false,busy=false,style}:{label:string;onPress:()=>void;icon?:React.ComponentProps<typeof Feather>['name'];endIcon?:React.ComponentProps<typeof Feather>['name'];primary?:boolean;disabled?:boolean;busy?:boolean;style?:ViewStyle}){
+  const p=usePalette(),motion=usePressMotion();return <AnimatedPressable onPressIn={motion.onPressIn} onPressOut={motion.onPressOut} accessibilityRole="button" accessibilityLabel={label} accessibilityState={{disabled:disabled||busy,busy}} disabled={disabled||busy} onPress={onPress} style={[styles.button,{borderColor:p.border,backgroundColor:primary?p.accent:'transparent',opacity:disabled?0.4:1,transform:[{scale:motion.scale}]},endIcon?{flexDirection:'row'}:undefined,style]}>
+    {icon&&(busy?<BusyIcon name={icon} color={primary?p.onAccent:p.fg}/>:<Icon name={icon} color={primary?p.onAccent:p.fg}/>)}<Text style={{fontSize:16,color:primary?p.onAccent:p.fg,textAlign:'center'}}>{label}</Text>{endIcon&&<Icon name={endIcon} color={primary?p.onAccent:p.fg} size={16}/>}
   </AnimatedPressable>;
 }
 export function IconButton({label,name,onPress,disabled=false}:{label:string;name:React.ComponentProps<typeof Feather>['name'];onPress:()=>void;disabled?:boolean}){const p=usePalette(),motion=usePressMotion();return <AnimatedPressable onPressIn={motion.onPressIn} onPressOut={motion.onPressOut} accessibilityRole="button" accessibilityLabel={label} disabled={disabled} onPress={onPress} style={{width:48,minHeight:48,alignItems:'center',justifyContent:'center',opacity:disabled?0.4:1,transform:[{scale:motion.scale}]}}><Icon name={name} color={p.fg}/></AnimatedPressable>;}

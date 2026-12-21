@@ -21,6 +21,7 @@ function useModel(){
   const [canRestore,setCanRestore]=useState(false);
   const [downloadReceipt,setDownloadReceipt]=useState<(DownloadReceipt&{location:string})|null>(null);
   const dismissDownloadReceipt=useCallback(()=>setDownloadReceipt(null),[]);
+  const [actionKind,setActionKind]=useState<string|null>(null);
   const cached=useRef<{result:Transcript;format:Format;language:string}|null>(null);
   useEffect(()=>{if(result&&phase==='success')cached.current={result,format,language:cached.current?.result===result?cached.current.language:prefs.language};},[result,phase,format,prefs.language]);
   const web=useRef<WebView<object>>(null),generation=useRef(0),pending=useRef(false),started=useRef(false),locked=useRef(false);
@@ -73,12 +74,12 @@ function useModel(){
     const language=prefs.language==='auto'?(Intl.DateTimeFormat().resolvedOptions().locale||'en'):prefs.language;
     web.current.injectJavaScript(probeScript(video.id,video.session,video.index,language,true));
   }
-  async function action(task:()=>Promise<void>){
-    if(locked.current)return;locked.current=true;setWorking(true);setMessage('');
+  async function action(kind:string,task:()=>Promise<void>){
+    if(locked.current)return;locked.current=true;setWorking(true);setActionKind(kind);setMessage('');
     try{await task();}catch(error){setMessage(error instanceof ExportError?error.message:'The action could not be completed. Please try again.');}
-    finally{locked.current=false;setWorking(false);}
+    finally{locked.current=false;setWorking(false);setActionKind(null);}
   }
-  const editInput=(text:string)=>{if(text.length>8192){setMessage('Paste a video link rather than the full text.');return;}setInput(text.replace(/[\r\n]+/g,' '));if(!text.trim()){setCanRestore(!!cached.current);cancel();}};
+  const editInput=(text:string)=>{if(locked.current)return;if(text.length>8192){setMessage('Paste a video link rather than the full text.');return;}setInput(text.replace(/[\r\n]+/g,' '));if(!text.trim()){setCanRestore(!!cached.current);cancel();}};
   const restorePrevious=()=>{const previous=cached.current;if(previous)open(`https://www.youtube.com/watch?v=${previous.result.videoId}`,previous.result.selectedIndex);};
   const paste=async()=>{
     if(locked.current)return;
@@ -90,16 +91,16 @@ function useModel(){
       editInput(url);setMessage('');Keyboard.dismiss();
     }catch{setMessage('Could not read the clipboard. Paste a video link into the field instead.');}
   };
-  const copy=()=>action(async()=>{if(!result)return;await Clipboard.setStringAsync(exportText(result,format,prefs.timestamps));});
-  const download=()=>action(async()=>{if(!result)return;const saved=await saveFile(result,format,prefs.timestamps,prefs.folder);if(saved)setDownloadReceipt({...saved,location:prefs.folder?'your selected folder':'Downloads/Relay'});});
-  const share=(method:'text'|'file')=>action(async()=>{
+  const copy=()=>action('copy',async()=>{if(!result)return;await Clipboard.setStringAsync(exportText(result,format,prefs.timestamps));});
+  const download=()=>action('download',async()=>{if(!result)return;const saved=await saveFile(result,format,prefs.timestamps,prefs.folder);if(saved)setDownloadReceipt({...saved,location:prefs.folder?'your selected folder':'Downloads/Relay'});});
+  const share=(method:'text'|'file')=>action('share',async()=>{
     if(!result)return;
     if(method==='file'){await shareFile(result,format,prefs.timestamps);return;}
     const text=exportText(result,format,prefs.timestamps);
     if(new TextEncoder().encode(text).length>200000)throw new ExportError('This transcript is too long to share as text. Choose Share as file instead.');
     await Share.share({message:text,title:result.title});
   });
-  const changeFolder=()=>action(async()=>{try{const folder=await chooseFolder();if(folder)updatePrefs({folder});}catch{throw new ExportError('The folder picker could not open. Please try again.');}});
+  const changeFolder=()=>action('folder',async()=>{try{const folder=await chooseFolder();if(folder)updatePrefs({folder});}catch{throw new ExportError('The folder picker could not open. Please try again.');}});
   const chooseTrack=(index:number)=>{if(result)open(`https://www.youtube.com/watch?v=${result.videoId}`,index);};
   const engine=video&&Platform.OS!=='web'?<View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{position:'absolute',width:'100%',height:600,opacity:0,zIndex:-1,overflow:'hidden'}}>
     <WebView<object> key={video.session} ref={web} source={{uri:video.url}} incognito sharedCookiesEnabled={false} thirdPartyCookiesEnabled={false} mediaPlaybackRequiresUserAction allowsFullscreenVideo={false} setSupportMultipleWindows={false}
@@ -122,7 +123,7 @@ function useModel(){
         }catch{cancel();setPhase('error');setMessage('The caption response could not be read. Please try again.');}
       }}/>
   </View>:null;
-  return {downloadReceipt,dismissDownloadReceipt,prefs,updatePrefs,ready,input,setInput:editInput,canRestore,restorePrevious,result,phase,message,working,format,setFormat,open,cancel,paste,copy,download,share,changeFolder,chooseTrack,engine};
+  return {downloadReceipt,dismissDownloadReceipt,prefs,updatePrefs,ready,input,setInput:editInput,canRestore,restorePrevious,result,phase,message,working,actionKind,format,setFormat,open,cancel,paste,copy,download,share,changeFolder,chooseTrack,engine};
 }
 type Model=ReturnType<typeof useModel>;
 const Context=createContext<Model|null>(null);

@@ -22,13 +22,13 @@ export default function Main(){
     return chunks;
   },[m.result,m.format,m.prefs.timestamps]);
   const track=m.result?.captionTracks.find(t=>t.index===m.result?.selectedIndex);
-  const disabled=loading||m.working||!m.ready;
-  return <SafeAreaView style={[s.screen,{backgroundColor:p.bg}]}><KeyboardAvoidingView style={s.screen} behavior={Platform.OS==='ios'?'padding':undefined}>
+  const disabled=loading||!m.ready;
+  return <SafeAreaView style={[s.screen,{backgroundColor:p.bg}]}><KeyboardAvoidingView pointerEvents={m.working?'none':'auto'} style={s.screen} behavior={Platform.OS==='ios'?'padding':undefined}>
     <View style={s.header}><Image source={require('../../assets/relay-logo.png')} style={s.logo} accessibilityLabel="Relay logo"/><Text accessibilityRole="header" style={[s.heading,{color:p.fg}]}>Relay</Text><IconButton name="settings" label="Settings" onPress={()=>router.push('/settings')}/></View>
     <ScrollView style={success?s.topSuccess:s.topEmpty} onLayout={event=>setAvailableHeight(event.nativeEvent.layout.height)} contentContainerStyle={s.topContent} keyboardShouldPersistTaps="handled">
       <CentreSpacer centred={neutral||m.phase==='error'} available={availableHeight} content={contentHeight}/>
       <View onLayout={event=>setContentHeight(event.nativeEvent.layout.height)} style={{gap:12}}>
-      <View style={[s.inputRow,{borderColor:p.border}]}><Icon name="link" color={p.muted}/><TextInput accessibilityLabel="Video URL" style={[s.input,{color:p.fg}]} value={m.input} onChangeText={m.setInput} placeholder="Paste a video URL" placeholderTextColor={p.muted} autoCapitalize="none" autoCorrect={false} keyboardType="url" multiline={false} maxLength={8192} disableFullscreenUI editable={!disabled}/><IconButton name="clipboard" label="Paste from clipboard" disabled={disabled} onPress={()=>void m.paste()}/>{!!m.input&&<IconButton name="x" label="Clear URL" disabled={m.working||!m.ready} onPress={()=>m.setInput('')}/>}</View>
+      <View style={[s.inputRow,{borderColor:p.border}]}><Icon name="link" color={p.muted}/><TextInput accessibilityLabel="Video URL" style={[s.input,{color:p.fg}]} value={m.input} onChangeText={m.setInput} placeholder="Paste a video URL" placeholderTextColor={p.muted} autoCapitalize="none" autoCorrect={false} keyboardType="url" multiline={false} maxLength={8192} disableFullscreenUI editable={!disabled}/><IconButton name="clipboard" label="Paste from clipboard" disabled={disabled} onPress={()=>void m.paste()}/>{!!m.input&&<IconButton name="x" label="Clear URL" disabled={!m.ready} onPress={()=>m.setInput('')}/>}</View>
       <Button label="Get transcript" primary disabled={disabled||!m.input.trim()} onPress={()=>{m.open(m.input);}}/>
       {loading&&<View style={s.loading}><DelayedSpinner color={p.accent}/><Text style={{color:p.muted,flex:1}}>Retrieving transcript…</Text><IconButton name="x" label="Cancel retrieval" onPress={m.cancel}/></View>}
       {!!m.message&&!success&&<Text accessibilityLiveRegion="polite" style={[s.message,{color:m.phase==='error'?p.error:p.muted}]}>{m.message}</Text>}
@@ -36,7 +36,7 @@ export default function Main(){
       {m.phase==='empty'&&!m.message&&<Text style={[s.message,{color:p.muted}]}>Paste a video URL to retrieve its existing captions.</Text>}
       {success&&m.result&&<View style={[s.metadata,{borderColor:p.border}]}>
         {!!m.result.title&&<Text selectable style={[s.title,{color:p.fg}]}>{m.result.title}</Text>}
-        <View style={s.metaRow}><Text style={{color:p.muted,fontSize:15,flex:1}}>{m.result.cues.length} segments</Text><Button endIcon="chevron-down" label={`${track?.label||m.result.language}${track?.automatic&&!/auto/i.test(track.label)?' · automatic':''}`} disabled={m.working} onPress={()=>setMenu('language')} style={{borderWidth:0,flexShrink:1}}/></View>
+        <View style={s.metaRow}><Text style={{color:p.muted,fontSize:15,flex:1}}>{m.result.cues.length} segments</Text><Button endIcon="chevron-down" label={`${track?.label||m.result.language}${track?.automatic&&!/auto/i.test(track.label)?' · automatic':''}`} onPress={()=>setMenu('language')} style={{borderWidth:0,flexShrink:1}}/></View>
       </View>}
       </View>
     </ScrollView>
@@ -44,8 +44,8 @@ export default function Main(){
       <Entrance style={{flex:1,minHeight:60}}>
       <FlatList key={m.format} style={[s.preview,{backgroundColor:p.panel}]} contentContainerStyle={{padding:12}} data={preview} keyExtractor={(_,i)=>String(i)} initialNumToRender={5} maxToRenderPerBatch={5} renderItem={({item})=><Text selectable style={{fontSize:16,lineHeight:24,color:p.fg,fontFamily:m.format==='txt'?undefined:Platform.OS==='ios'?'Menlo':'monospace'}}>{item}</Text>} accessibilityLabel="Transcript preview"/>
       </Entrance>
-      <View style={s.footer}><View style={s.metaRow}><Text style={{color:p.muted,fontSize:16,flex:1}}>Format</Text><Button endIcon="chevron-down" label={formats.find(f=>f.value===m.format)!.label} onPress={()=>setMenu('format')} disabled={m.working}/></View>
-        <View style={s.exports}><Button label="Copy" icon="copy" primary disabled={m.working} onPress={()=>void m.copy()} style={s.export}/><Button label="Download" icon="download" primary disabled={m.working} onPress={()=>void m.download()} style={s.export}/><Button label="Share" icon="share-2" disabled={m.working} onPress={()=>setMenu('share')} style={s.export}/></View>
+      <View style={s.footer}><View style={s.metaRow}><Text style={{color:p.muted,fontSize:16,flex:1}}>Format</Text><Button endIcon="chevron-down" label={formats.find(f=>f.value===m.format)!.label} onPress={()=>setMenu('format')}/></View>
+        <View style={s.exports}><Button label="Copy" busy={m.actionKind==='copy'} icon="copy" primary onPress={()=>void m.copy()} style={s.export}/><Button label="Download" busy={m.actionKind==='download'} icon="download" primary onPress={()=>void m.download()} style={s.export}/><Button label="Share" busy={m.actionKind==='share'} icon="share-2" onPress={()=>setMenu('share')} style={s.export}/></View>
         {!!m.message&&<Text accessibilityLiveRegion="polite" style={{color:p.muted,fontSize:13,lineHeight:18}}>{m.message}</Text>}
       </View>
     </>}
