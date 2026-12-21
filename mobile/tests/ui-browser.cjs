@@ -50,6 +50,9 @@ for(const nextFormat of ['JSON (.json)','SubRip (.srt)','WebVTT (.vtt)','Plain t
  assert.equal(await page.getByText(/^Copied .* to clipboard\.$/).count(),0);
  currentFormat=nextFormat;
 }
+await page.evaluate(()=>{let provider;for(const element of document.querySelectorAll('*')){const key=Object.keys(element).find(k=>k.startsWith('__reactFiber'));if(!key)continue;let f=element[key];while(f){if(f.type?.name==='ModelProvider'){provider=f;break;}f=f.return;}if(provider)break;}let h=provider.memoizedState;for(let i=0;i<10;i++)h=h.next;h.queue.dispatch({name:'Test transcript.txt',uri:'content://fixture',existing:false,location:'Downloads/Relay'});});
+await page.getByRole('heading',{name:'Downloaded',exact:true}).waitFor();
+await page.getByRole('heading',{name:'Downloaded',exact:true}).waitFor({state:'hidden',timeout:5000});
 await page.getByRole('button',{name:'Settings',exact:true}).click();assert.equal(await page.getByRole('button',{name:/Accent colour/}).count(),0);
 const toggle=page.getByRole('switch',{name:'Include timestamps'});const before=await toggle.boundingBox();await toggle.click();await page.waitForTimeout(200);assert.equal(await toggle.getAttribute('aria-checked'),'true');const after=await toggle.boundingBox();assert.deepEqual(after,before,'Switch control must not scale or change position');await toggle.click();
 await page.getByRole('button',{name:'Privacy and help',exact:true}).click();await page.waitForTimeout(650);const helpBox=await page.getByText('Cleared a link by mistake? Restore your last transcript without downloading it again.',{exact:true}).boundingBox();assert(helpBox&&helpBox.y>=0&&helpBox.y+helpBox.height<=844,'Expanded help should scroll into view without manual scrolling');

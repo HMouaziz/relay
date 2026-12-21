@@ -20,8 +20,8 @@ Settings: default format; optional text/CSV timestamps; preferred language (Auto
 - New manual/shared links start with the Settings default output format.
 - Text sharing rejects oversized intent payloads with guidance to use file sharing; it never silently changes the selected method.
 - Native Android default saves go to Downloads/Relay through MediaStore. A chosen SAF folder takes precedence and remains selected across restarts. Normal downloads never open a directory picker or silently fall back to another destination.
-- Files get unique timestamp/counter suffixes. Failed newly created files are removed; existing files are never opened for overwrite.
-- Expo Go requires selecting a folder once in Settings because it cannot load the local Downloads module. iOS currently uses its file-sharing sheet for saving.
+- Android downloads use stable filenames. The native writer checks destination names, including prior numbered copies, before writing and returns an existing-file receipt instead of duplicating. Failed newly created files are removed; existing files are never opened for overwrite. Optional timestamps get distinct TXT/CSV filenames.
+- Duplicate-protected Android downloads require the updated installed APK because Expo Go cannot load the native destination checker. Copy/Share still work in Expo Go. iOS uses its existing file-sharing sheet for saving.
 - Preferences persist. Current transcript remains in memory only. The earlier prototype's saved latest-transcript file is removed on upgrade. Auto-download from the earlier prototype is not exposed in this supplied design.
 
 ## Branding assets
@@ -54,3 +54,5 @@ Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets ar
 - Retrieval errors centre the URL form with its error message, preserving the URL for correction or retry.
 
 - iOS QA follow-up: strict WebView navigation is handled before any external URL dispatch; new-window requests are discarded. iOS menu actions wait for native modal dismissal before presenting share sheets. Download-location settings are Android-only. See `IOS-QA.md` for evidence and outstanding native acceptance checks.
+
+- Android save feedback uses a centred confirmation modal for about 2.5 seconds (extended by Android accessibility timeout settings), dismissible immediately. Saved/already-existing filenames are displayed; permanent success text is removed. Duplicate checks inspect only names visible through scoped storage or the user-granted folder, not transcript contents, and do not add a transcript history.

@@ -4,12 +4,11 @@ import * as FS from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import {Platform} from 'react-native';
 import {exportName,exportText,type Transcript,type Format} from './transcript';
-type DownloadsModule={supported:boolean;saveAsync(name:string,mimeType:string,text:string):Promise<string>};
+export type DownloadReceipt={name:string;uri:string;existing:boolean};
+type DownloadsModule={supported:boolean;saveOnceAsync?:(name:string,mimeType:string,text:string,folder:string|null)=>Promise<DownloadReceipt>};
 const downloads=Platform.OS==='android'?requireOptionalNativeModule<DownloadsModule>('TranscriptDownloads'):null;
 export const destination=downloadDestination(Platform.OS,downloads?.supported===true);
 export class ExportError extends Error {}
-let sequence=0;
-export function uniqueDownloadName(name:string):string {const dot=name.lastIndexOf('.');return `${name.slice(0,dot)} (${Date.now()}-${++sequence})${name.slice(dot)}`;}
 export async function removeLegacyTranscript(){
   if(Platform.OS!=='web')await FS.deleteAsync(FS.documentDirectory+'latest-transcript.json',{idempotent:true});
 }
@@ -26,25 +25,12 @@ export async function shareFile(result:Transcript,format:Format,timestamps:boole
   await FS.writeAsStringAsync(uri,exportText(result,format,timestamps));
   await Sharing.shareAsync(uri,{dialogTitle:'Share transcript',...(Platform.OS==='android'?{mimeType:transcriptMime(format)}:{})});
 }
-export async function saveFile(result:Transcript,format:Format,timestamps:boolean,folder:string|null):Promise<string> {
-  const name=uniqueDownloadName(exportName(result,format)),text=exportText(result,format,timestamps);
-  if(Platform.OS!=='android'){await shareFile(result,format,timestamps);return '';}
-  if(folder){
-    let uri:string|undefined;
-    try{
-      // SAF providers create a new document and handle collisions; no existing file is opened for writing.
-      await FS.StorageAccessFramework.readDirectoryAsync(folder);
-      uri=await FS.StorageAccessFramework.createFileAsync(folder,name,transcriptMime(format));
-      await FS.writeAsStringAsync(uri,text);
-      return name;
-    }catch{
-      if(uri)await FS.deleteAsync(uri,{idempotent:true}).catch(()=>{});
-      throw new ExportError('Could not save to this folder. Check available space or choose a folder again in Settings.');
-    }
-  }
-  if(destination==='downloads'&&downloads){
-    try{await downloads.saveAsync(name,transcriptMime(format),text);return name;}
-    catch{throw new ExportError('Could not save to Downloads/Relay. Check free space or choose another folder in Settings.');}
-  }
-  throw new ExportError('Choose a download folder in Settings for this test build. Direct Downloads saving needs the installed Android app.');
+export async function saveFile(result:Transcript,format:Format,timestamps:boolean,folder:string|null):Promise<DownloadReceipt|null> {
+  if(Platform.OS!=='android'){await shareFile(result,format,timestamps);return null;}
+  if(!downloads?.saveOnceAsync)throw new ExportError('Install the updated Relay APK to save with duplicate protection. Copy and Share are still available.');
+  if(!folder&&destination!=='downloads')throw new ExportError('Choose a download folder in Settings for this Android version.');
+  const base=exportName(result,format);
+  const name=timestamps&&(format==='txt'||format==='csv')?base.replace(/(\.[^.]+)$/, ' - timestamps$1'):base;
+  try{return await downloads.saveOnceAsync(name,transcriptMime(format),exportText(result,format,timestamps),folder);}
+  catch{throw new ExportError(folder?'Could not save to this folder. Check access and free space, or choose a folder again in Settings.':'Could not save to Downloads/Relay. Check free space or choose another folder in Settings.');}
 }

@@ -27,7 +27,7 @@ Open the completed build page on Android, download the APK and open it. Android 
 - [ ] Launch with Expo Go closed and the development tunnel stopped; paste/retrieve captions.
 - [ ] YouTube → Share → Relay, both from a closed app and while already running, retrieves automatically.
 - [ ] Download writes to Downloads/Relay without choosing a folder.
-- [ ] Repeated downloads use unique filenames.
+- [ ] Repeated downloads report Already downloaded without creating another file; delete the file and download again.
 - [ ] Chosen folder persists across restart; revoked access produces actionable guidance.
 - [ ] Copy and text/file Share match all selected formats; cancellation returns to a responsive app.
 - [ ] Language selection, dark/light/system appearance and settings persist.
@@ -37,3 +37,9 @@ Open the completed build page on Android, download the APK and open it. Android 
 After APK acceptance, build the production AAB with `npx eas-cli@latest build --platform android --profile production` from mobile/app. Google Play developer account setup, listing/data disclosures, testing requirements and submission are separate steps. Nothing has been submitted to Google Play. iOS packaging is intentionally deferred until Android submission.
 
 The repository-root `.easignore` excludes browser files, dependencies, development output and credentials while preserving the shared formatter/parser and local Android Downloads module. The archive was inspected before upload.
+
+## 0.2.1 download feedback update
+
+A short centred confirmation replaces persistent Saved text. Native MediaStore and SAF name checks prevent repeated exports; legacy numbered names count as an existing file. Native operations are serialised to cover rapid repeated calls. No existing file is overwritten or deleted. Selected-directory failures remain actionable and never fall back elsewhere.
+
+Updated APK build required. Device acceptance: default folder and custom folder, repeat tapping, app restart, existing 0.2.0 numbered exports, delete then retry, format/timestamp changes, and inaccessible folder. Downloads owned by other apps or left after uninstall may be invisible under scoped storage; no broad storage permission is requested. This does not change iOS Save to Files behaviour.

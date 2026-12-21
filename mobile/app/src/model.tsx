@@ -8,7 +8,7 @@ import {router} from 'expo-router';
 import {allowedNavigation as allowed} from '../navigation-policy';
 import {probeScript} from '../probe-script';
 import {sharedVideo,validTranscript,exportText,type Transcript,type Format} from '../transcript';
-import {chooseFolder,removeLegacyTranscript,saveFile,shareFile,ExportError} from '../storage';
+import {chooseFolder,removeLegacyTranscript,saveFile,shareFile,ExportError,type DownloadReceipt} from '../storage';
 import {defaults,readPreferences,type Preferences} from '../preferences';
 type Phase='empty'|'loading'|'success'|'error';
 
@@ -19,6 +19,8 @@ function useModel(){
   const [format,setFormat]=useState<Format>('txt');
   const [video,setVideo]=useState<{id:string;url:string;session:number;index:number}|null>(null);
   const [canRestore,setCanRestore]=useState(false);
+  const [downloadReceipt,setDownloadReceipt]=useState<(DownloadReceipt&{location:string})|null>(null);
+  const dismissDownloadReceipt=useCallback(()=>setDownloadReceipt(null),[]);
   const cached=useRef<{result:Transcript;format:Format;language:string}|null>(null);
   useEffect(()=>{if(result&&phase==='success')cached.current={result,format,language:cached.current?.result===result?cached.current.language:prefs.language};},[result,phase,format,prefs.language]);
   const web=useRef<WebView<object>>(null),generation=useRef(0),pending=useRef(false),started=useRef(false),locked=useRef(false);
@@ -89,7 +91,7 @@ function useModel(){
     }catch{setMessage('Could not read the clipboard. Paste a video link into the field instead.');}
   };
   const copy=()=>action(async()=>{if(!result)return;await Clipboard.setStringAsync(exportText(result,format,prefs.timestamps));});
-  const download=()=>action(async()=>{if(!result)return;const name=await saveFile(result,format,prefs.timestamps,prefs.folder);if(name)setMessage(`Saved ${name}`);});
+  const download=()=>action(async()=>{if(!result)return;const saved=await saveFile(result,format,prefs.timestamps,prefs.folder);if(saved)setDownloadReceipt({...saved,location:prefs.folder?'your selected folder':'Downloads/Relay'});});
   const share=(method:'text'|'file')=>action(async()=>{
     if(!result)return;
     if(method==='file'){await shareFile(result,format,prefs.timestamps);return;}
@@ -120,7 +122,7 @@ function useModel(){
         }catch{cancel();setPhase('error');setMessage('The caption response could not be read. Please try again.');}
       }}/>
   </View>:null;
-  return {prefs,updatePrefs,ready,input,setInput:editInput,canRestore,restorePrevious,result,phase,message,working,format,setFormat,open,cancel,paste,copy,download,share,changeFolder,chooseTrack,engine};
+  return {downloadReceipt,dismissDownloadReceipt,prefs,updatePrefs,ready,input,setInput:editInput,canRestore,restorePrevious,result,phase,message,working,format,setFormat,open,cancel,paste,copy,download,share,changeFolder,chooseTrack,engine};
 }
 type Model=ReturnType<typeof useModel>;
 const Context=createContext<Model|null>(null);

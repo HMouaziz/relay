@@ -8,7 +8,7 @@ Paste a YouTube URL → Get transcript → preview → Copy, Download or Share. 
 
 The main screen keeps export actions visible. Settings persist the default format, timestamps, preferred language, destination, appearance. The accent is fixed sage. TXT, JSON, CSV, SRT and VTT are supported; Copy and Share use the selected format. Transcripts stay in memory only, without history. Clearing the URL returns to the centred empty state; restoring or resubmitting the same video reuses the last successful in-memory result. Explicit Copy and file attachment are useful for existing AI conversations; the OS share sheet does not promise selection of an existing chat.
 
-Native Android saves default to Downloads/Relay without a picker, using a local MediaStore module. Settings can select a different SAF directory and retain permission. Filenames use unique suffixes. Expo Go cannot load this native module: choose a folder once in Settings to test downloads. iOS currently saves through the system file-sharing sheet.
+Native Android saves default to Downloads/Relay without a picker, using a local MediaStore module. Settings can select a different SAF directory and retain permission. The native writer prevents repeated exports with the same filename, including legacy numbered copies. Saving after deleting the file is allowed. The updated APK is required for this check; Expo Go retains Copy and Share. iOS currently saves through the system file-sharing sheet.
 
 ## Run and check
 
@@ -54,7 +54,7 @@ The earlier saved latest-transcript file is removed during migration. Preference
 
 ## Release limitations
 
-Native retrieval, directory revocation/restart behaviour, duplicate downloads, launcher/share icon and incoming shares require APK/device tests. The owner confirmed iOS Expo Go retesting passed after the fixes in IOS-QA.md. iOS incoming sharing and standalone packaging remain deferred until after Android submission. Branding/store preparation continues separately. The dependency audit currently reports five moderate findings in development/tooling dependencies; review before release without forcing an SDK downgrade. The template MIT notice is preserved in `app/LICENSE`.
+Native retrieval, directory revocation/restart behaviour, duplicate prevention, launcher/share icon and incoming shares require APK/device tests. The owner confirmed iOS Expo Go retesting passed after the fixes in IOS-QA.md. iOS incoming sharing and standalone packaging remain deferred until after Android submission. Branding/store preparation continues separately. The dependency audit currently reports five moderate findings in development/tooling dependencies; review before release without forcing an SDK downgrade. The template MIT notice is preserved in `app/LICENSE`.
 
 Primary documentation checked during implementation:
 
