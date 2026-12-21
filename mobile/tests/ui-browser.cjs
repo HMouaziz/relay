@@ -50,6 +50,16 @@ for(const nextFormat of ['JSON (.json)','SubRip (.srt)','WebVTT (.vtt)','Plain t
  assert.equal(await page.getByText(/^Copied .* to clipboard\.$/).count(),0);
  currentFormat=nextFormat;
 }
+// Hold an actual Copy operation open: busy state must not dim or remount the screen.
+await page.evaluate(()=>{const original=navigator.clipboard.writeText.bind(navigator.clipboard);window.restoreClipboard=()=>{navigator.clipboard.writeText=original;};navigator.clipboard.writeText=text=>new Promise(resolve=>{window.finishCopy=()=>original(text).then(resolve);});window.originalInput=document.querySelector('input');});
+await page.getByRole('button',{name:'Copy',exact:true}).click();
+await page.waitForTimeout(350);
+assert.equal(await page.getByRole('button',{name:'Copy',exact:true}).getAttribute('aria-disabled'),'true');
+assert(await page.evaluate(()=>typeof window.finishCopy==='function'));
+assert.equal(await page.getByRole('button',{name:'Download',exact:true}).evaluate(el=>getComputedStyle(el).opacity),'1');
+assert(await page.evaluate(()=>document.querySelector('input')===window.originalInput&&!window.originalInput.readOnly),'Export must retain the editable input without remounting');
+await page.evaluate(async()=>{await window.finishCopy();window.restoreClipboard();});
+await page.waitForFunction(()=>document.querySelector('[aria-label="Copy"]').getAttribute('aria-disabled')!=='true');
 await page.evaluate(()=>{let provider;for(const element of document.querySelectorAll('*')){const key=Object.keys(element).find(k=>k.startsWith('__reactFiber'));if(!key)continue;let f=element[key];while(f){if(f.type?.name==='ModelProvider'){provider=f;break;}f=f.return;}if(provider)break;}let h=provider.memoizedState;for(let i=0;i<10;i++)h=h.next;h.queue.dispatch({name:'Test transcript.txt',uri:'content://fixture',existing:false,location:'Downloads/Relay'});});
 await page.getByRole('heading',{name:'Downloaded',exact:true}).waitFor();await page.waitForTimeout(300);const receiptBox=await page.getByRole('heading',{name:'Downloaded',exact:true}).boundingBox();assert(receiptBox&&receiptBox.y>200&&receiptBox.y<600,'Download confirmation should appear centrally');await page.screenshot({path:'/tmp/relay-download-confirmation.png'});
 assert.equal(await page.getByRole('button',{name:'Close download confirmation',exact:true}).count(),0);
