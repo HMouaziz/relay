@@ -3,7 +3,7 @@ import {ActivityIndicator,FlatList,Image,KeyboardAvoidingView,Platform,ScrollVie
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {router} from 'expo-router';
 import {Entrance,CentreSpacer} from '../components/motion';
-import {useRelay,privacy} from '../model';
+import {useRelay} from '../model';
 import {Button,ChoiceSheet,Icon,IconButton,usePalette} from '../components/ui';
 import {formats} from '../../preferences';
 import {previewCue,type Format} from '../../transcript';
@@ -42,7 +42,6 @@ export default function Main(){
         {!!m.message&&<Text accessibilityLiveRegion="polite" style={{color:p.muted,fontSize:13,lineHeight:18}}>{m.message}</Text>}
       </View>
     </>}
-    <Text style={[s.privacy,{color:p.muted}]}>{privacy}</Text>
     {menu&&<ChoiceSheet title={menu==='format'?'Export format':menu==='language'?'Caption language':'Share transcript'} value={menu==='format'?m.format:menu==='language'?String(m.result?.selectedIndex):undefined} choices={menu==='format'?formats:menu==='language'?(m.result?.captionTracks.map(t=>({value:String(t.index),label:t.label+(t.automatic&&!/auto/i.test(t.label)?' · automatic':'')}))||[]):[{value:'text',label:'Share as text'},{value:'file',label:'Share as file'}]} onClose={()=>setMenu(null)} onSelect={value=>{if(menu==='format')m.setFormat(value as Format);else if(menu==='language'){m.chooseTrack(Number(value));}else void m.share(value as 'text'|'file');}}/>}
   </KeyboardAvoidingView></SafeAreaView>;
 }

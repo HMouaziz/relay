@@ -1,14 +1,13 @@
-import {useState} from 'react';
+import {useState,useRef,useCallback,type ComponentRef} from 'react';
 import {Platform,Pressable,ScrollView,StyleSheet,Text,TextInput,View} from 'react-native';
 import {SafeAreaView} from 'react-native-safe-area-context';
 import {router} from 'expo-router';
 import Constants from 'expo-constants';
-import {useRelay,privacy} from '../model';
+import {useRelay} from '../model';
 import {Button,ChoiceSheet,Icon,IconButton,usePalette,SageSwitch} from '../components/ui';
-import {Collapse} from '../components/motion';
+import {Collapse,useReducedMotion} from '../components/motion';
 import {formats,folderLabel,type Appearance} from '../../preferences';
 import type {Format} from '../../transcript';
-import {destination} from '../../storage';
 function Row({label,value,onPress,children,expanded}:{label:string;value?:string;onPress?:()=>void;children?:React.ReactNode;expanded?:boolean}){
  const p=usePalette();
  const content=<>
@@ -18,7 +17,9 @@ function Row({label,value,onPress,children,expanded}:{label:string;value?:string
  return onPress?<Pressable aria-expanded={expanded} accessibilityRole="button" accessibilityLabel={`${label}${value?' '+value:''}`} accessibilityState={expanded===undefined?undefined:{expanded}} onPress={onPress} style={[s.row,{borderColor:p.border}]}>{content}</Pressable>:<View style={[s.row,{borderColor:p.border}]}>{content}</View>;
 }
 export default function Settings(){
- const m=useRelay(),p=usePalette();
+ const m=useRelay(),p=usePalette(),reduced=useReducedMotion();
+ const scroll=useRef<ComponentRef<typeof ScrollView>>(null);
+ const revealHelp=useCallback(()=>scroll.current?.scrollToEnd({animated:!reduced}),[reduced]);
  const [menu,setMenu]=useState<'format'|'language'|'appearance'|null>(null);
  const [custom,setCustom]=useState(''),[customError,setCustomError]=useState(''),[details,setDetails]=useState(false);
  const languages=[{value:'auto',label:'Automatic (device language)'},{value:'en',label:'English'},{value:'fr',label:'French'},{value:'ar',label:'Arabic'},{value:'es',label:'Spanish'},{value:'de',label:'German'},{value:'pt',label:'Portuguese'},{value:'it',label:'Italian'},{value:'ja',label:'Japanese'},{value:'ko',label:'Korean'},{value:'zh',label:'Chinese'},{value:'hi',label:'Hindi'}];
@@ -26,7 +27,7 @@ export default function Settings(){
  const themes=[{value:'system',label:'System'},{value:'light',label:'Light'},{value:'dark',label:'Dark'}];
  return <SafeAreaView style={[s.screen,{backgroundColor:p.bg}]}>
    <View style={s.header}><IconButton label="Back" name="arrow-left" onPress={()=>router.back()}/><Text accessibilityRole="header" style={{fontSize:20,color:p.fg}}>Settings</Text></View>
-   <ScrollView contentContainerStyle={{paddingHorizontal:16,paddingBottom:32}} keyboardShouldPersistTaps="handled">
+   <ScrollView ref={scroll} contentContainerStyle={{paddingHorizontal:16,paddingBottom:32}} keyboardShouldPersistTaps="handled">
      <Text style={[s.section,{color:p.muted}]}>Export</Text>
      <Row label="Default output format" value={formats.find(f=>f.value===m.prefs.format)!.label} onPress={()=>setMenu('format')}/>
      <Row label="Include timestamps">
@@ -46,11 +47,9 @@ export default function Settings(){
      <Text style={[s.section,{color:p.muted}]}>About</Text>
      <Row label="Relay" value={`Version ${Constants.expoConfig?.version||'0.2.0'}\nBy Halim Mouaziz`}/>
      <Row label="Privacy and help" expanded={details} onPress={()=>setDetails(value=>!value)}/>
-     <Collapse open={details}>
-       <Text style={[s.help,{color:p.muted}]}>{privacy}</Text>
-       <Text style={[s.help,{color:p.muted}]}>Preferences stay on this device. The last successful transcript stays in memory so an accidental clear can be undone. No transcript history is stored.</Text>
-       <Text style={[s.help,{color:p.muted}]}>New downloads use unique names; existing files are kept.</Text>
-       {Platform.OS==='android'&&destination==='picker'&&<Text style={[s.help,{color:p.muted}]}>Choose a folder once for this Expo Go test. The installed Android app can save directly to Downloads/Relay.</Text>}
+     <Collapse open={details} onExpanded={revealHelp}>
+       <Text style={[s.help,{color:p.muted}]}>Captions come directly from YouTube. Automatic captions may contain mistakes. Nothing is sent to the developer.</Text>
+       <Text style={[s.help,{color:p.muted}]}>Cleared a link by mistake? Restore your last transcript without downloading it again.</Text>
      </Collapse>
      {!!m.message&&<Text accessibilityLiveRegion="polite" style={{color:p.muted,paddingTop:16}}>{m.message}</Text>}
    </ScrollView>

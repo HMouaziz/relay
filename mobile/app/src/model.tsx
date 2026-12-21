@@ -9,7 +9,6 @@ import {probeScript} from '../probe-script';
 import {sharedVideo,validTranscript,exportText,type Transcript,type Format} from '../transcript';
 import {chooseFolder,removeLegacyTranscript,saveFile,shareFile,ExportError} from '../storage';
 import {defaults,readPreferences,type Preferences} from '../preferences';
-export const privacy='Downloads existing captions. Automatic captions may contain mistakes. Nothing is sent to the developer.';
 type Phase='empty'|'loading'|'success'|'error';
 function allowed(address:string){try{const u=new URL(address);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['youtube.com','www.youtube.com','m.youtube.com','consent.youtube.com'].includes(u.hostname);}catch{return false;}}
 function useModel(){

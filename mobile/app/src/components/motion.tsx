@@ -24,8 +24,8 @@ export function CentreSpacer({centred,available,content}:{centred:boolean;availa
  return <Animated.View style={{height}}/>;
 }
 
-export function Collapse({open,children}:{open:boolean;children:React.ReactNode}){
+export function Collapse({open,children,onExpanded}:{open:boolean;children:React.ReactNode;onExpanded?:()=>void}){
  const reduced=useReducedMotion(),[height,setHeight]=useState(0),[progress]=useState(()=>new Animated.Value(0));
- useEffect(()=>{const animation=Animated.timing(progress,{toValue:open?height:0,duration:reduced?0:180,easing:Easing.inOut(Easing.quad),useNativeDriver:false});animation.start();return()=>animation.stop();},[open,height,reduced,progress]);
+ useEffect(()=>{const animation=Animated.timing(progress,{toValue:open?height:0,duration:reduced?0:180,easing:Easing.inOut(Easing.quad),useNativeDriver:false});animation.start(({finished})=>{if(finished&&open&&height>0)onExpanded?.();});return()=>animation.stop();},[open,height,reduced,progress,onExpanded]);
  return <Animated.View pointerEvents={open?'auto':'none'} accessibilityElementsHidden={!open} importantForAccessibility={open?'auto':'no-hide-descendants'} aria-hidden={!open} style={{height:progress,overflow:'hidden'}}><View onLayout={e=>setHeight(e.nativeEvent.layout.height)} style={{position:'absolute',left:0,right:0,paddingTop:16,gap:12}}>{children}</View></Animated.View>;
 }
