@@ -98,11 +98,11 @@ The source attachment must include `scripts/package.py`, the root manifest, ever
 
 ## Release maintenance checklist
 
-- [ ] Apply Relay branding to the extension itself and prepare the intended release version.
+- [x] Apply Relay branding to the extension itself and prepare the intended release version.
 - [ ] Confirm public support email and optional portfolio URL.
 - [ ] Review privacy text and store data disclosures against the actual package.
-- [ ] Update reviewer version, pinned source revision and archive filename.
-- [ ] Rebuild from the supplied source and compare with the upload.
+- [x] Update reviewer version, pinned source revision and archive filename.
+- [x] Rebuild from the supplied source and compare with the local candidate archives (not yet uploaded).
 - [ ] Attach matching source and reproduction instructions.
 - [ ] Check listing screenshots and claims describe the submitted browser build.
 - [ ] After publishing, record the store URLs and replace temporary branch links where appropriate.
