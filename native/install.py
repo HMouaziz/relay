@@ -27,7 +27,7 @@ def main():
         parser.error('Invalid Firefox extension ID')
     manifest = {
         'name': 'local.omarchy.youtube_theme',
-        'description': 'Read active Omarchy theme for YouTube Transcript Download',
+        'description': 'Read active Omarchy theme for Relay',
         'path': str(host), 'type': 'stdio',
         'allowed_origins': [f'chrome-extension://{extension_id}/'],
     }

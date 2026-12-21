@@ -1,6 +1,8 @@
 # Relay mobile app
 
-Shared React Native / Expo SDK 58 app, isolated on `feature/mobile-feasibility`. Browser work lives separately on `feature/platform-support`. See [DESIGN.md](DESIGN.md) for the current UI contract and acceptance limits.
+Shared React Native / Expo SDK 58 app in the Relay repository, alongside the browser extensions. See [DESIGN.md](DESIGN.md) for the current UI contract and acceptance limits.
+
+Download the standalone Android APK from [Relay releases](https://github.com/HMouaziz/relay/releases/tag/android-v0.2.2). iOS packaging is not yet available.
 
 ## Current flow
 

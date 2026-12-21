@@ -1,16 +1,16 @@
 # Relay browser 1.4.0 handoff
 
-Source commit: `e4a53bfc555c639d343449a28b50334410e22f6e`. Branch: `feature/platform-support`. Unpublished candidate.
+Release source: tag `v1.4.0` in [HMouaziz/relay](https://github.com/HMouaziz/relay). GitHub prerelease; store submission remains pending. Browser archive contents are unchanged from the checked branding candidate `e4a53bf`.
 
 ## Packages
 
-- `dist/transcript-download-chromium-1.4.0.zip` — SHA-256 `753fb1d9c0de7b5cbb135e257c9c72d4b186b713df3cf99bfd64428056e74040`
-- `dist/transcript-download-firefox-1.4.0.zip` — SHA-256 `a4ab7ef4553ef731f5ddaeb09a0975adb431a61161ef053ec27f418d980056ae`
+- `dist/relay-chromium-1.4.0.zip` — SHA-256 `753fb1d9c0de7b5cbb135e257c9c72d4b186b713df3cf99bfd64428056e74040`
+- `dist/relay-firefox-1.4.0.zip` — SHA-256 `a4ab7ef4553ef731f5ddaeb09a0975adb431a61161ef053ec27f418d980056ae`
 
 ## Reproduce
 
 ```sh
-git checkout e4a53bfc555c639d343449a28b50334410e22f6e
+git checkout v1.4.0
 python3 scripts/package.py
 ```
 
@@ -22,4 +22,4 @@ Automated format/extraction/failure/toolbar/progress/popup/platform/theme checks
 - Final owner smoke test of 1.4.0: name/icon, caption language, download, theme and About disclosure.
 - Attach source matching the commit above when requested by the store.
 - Stable Firefox ID and native host identifiers are intentionally unchanged.
-- No stores or GitHub releases were published by this preparation.
+- GitHub prerelease publication does not imply store approval.

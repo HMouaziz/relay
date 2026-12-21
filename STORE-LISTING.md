@@ -7,7 +7,7 @@ This is the maintained source for browser-store listing copy and reviewer inform
 ## Submission status
 
 - Public name: **Relay**.
-- Current release candidate: **1.4.0**, named **Relay** in the manifest and interface. Unpublished; branding changes need a final owner smoke test.
+- Current release candidate: **1.4.0**, named **Relay** in the manifest and interface. GitHub prerelease; branding changes need a final owner smoke test before store submission.
 - Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The 1.4.0 commit and package hashes are recorded in BROWSER-RELEASE-1.4.0.md.
 - Support email: **relay@mouaziz.dev** (owner-confirmed address; shared inbox creation and delivery test pending).
 - Portfolio/support page: **pending confirmed public URL**.
@@ -46,7 +46,7 @@ Leave the other categories, including “My add-on doesn't fit into any of the c
 ## Support
 
 - **Email:** relay@mouaziz.dev — create and test the shared inbox before publication.
-- **Website:** https://github.com/HMouaziz/youtube-transcripts-chromium/issues
+- **Website:** https://github.com/HMouaziz/relay/issues
 - **Portfolio:** pending confirmed public URL. A Relay portfolio page should include support/contact links before replacing the support website above.
 
 ## Licence
@@ -58,7 +58,7 @@ Leave the other categories, including “My add-on doesn't fit into any of the c
 Canonical repository document: [PRIVACY.md](PRIVACY.md).
 
 Current public link:
-https://github.com/HMouaziz/youtube-transcripts-chromium/blob/feature/platform-support/PRIVACY.md
+https://github.com/HMouaziz/relay/blob/main/PRIVACY.md
 
 The policy covers direct caption requests to YouTube, possible use of the existing YouTube session, local transcript processing, download lifetime, tab URL checks, browser language preferences and optional local Omarchy appearance integration. Do not describe the extension as transmitting no data: caption requests necessarily transmit data to YouTube, even though there is no developer-operated collection service.
 
@@ -90,9 +90,9 @@ Update the version, source reference and output filename below whenever preparin
    python3 scripts/package.py --browser firefox
    ```
 
-4. The result is `dist/transcript-download-firefox-1.4.0.zip`.
+4. The result is `dist/relay-firefox-1.4.0.zip`.
 
-On 2026-12-21 this command reproduced the existing local Firefox 1.3.9 archive byte-for-byte. Repeat the comparison against the actual upload after any release change. The script uses a fixed file list, timestamps and permissions; compare extracted file names and contents as well when build environments differ.
+The 1.4.0 packages are reproduced from the release source archive before upload. Repeat the comparison against the actual upload after any release change. The script uses a fixed file list, timestamps and permissions; compare extracted file names and contents as well when build environments differ.
 
 The source attachment must include `scripts/package.py`, the root manifest, every file referenced by its packaging file list and the PNG icons. A source archive of the pinned browser commit includes these. The mobile worktree and its dependencies are not needed to build browser packages.
 

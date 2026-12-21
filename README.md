@@ -6,11 +6,28 @@ The browser extension and mobile app share the Relay name and existing document/
 
 A small, MIT-licensed Chrome/Chromium and Firefox desktop extension that saves YouTube captions as TXT, JSON, SRT, or VTT, with optional automatic Omarchy theme matching. Independent community project; not affiliated with YouTube or Omarchy.
 
-## Install
+## Downloads
+
+Get the installable packages from [GitHub Releases](https://github.com/HMouaziz/relay/releases):
+
+| Platform | Package | Installation |
+| --- | --- | --- |
+| Chrome / Chromium | `relay-chromium-1.4.0.zip` | Extract, open `chrome://extensions`, enable Developer mode, then Load unpacked. |
+| Firefox | `relay-firefox-1.4.0.zip` | Extract, open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on, then select `manifest.json`. Reload after restarting Firefox. |
+| Android | `relay-android-0.2.2-4.apk` | Download on your phone and open to install. Allow installation from that browser/file manager if Android asks. |
+| iOS | Source only | Testing through Expo Go; a distributable iOS build is not available yet. |
+
+These are prereleases. Firefox packages are unsigned test builds; permanent installation through Mozilla Add-ons and Chrome Web Store/Google Play distribution are still being prepared. The Android APK runs independently of Expo Go or a development server. It updates the previous Relay APK using the same package identity and signing key.
+
+The [mobile app](mobile/README.md) supports TXT, JSON, CSV, SRT and VTT, with Copy, Download and native Share. Browser extensions support TXT, JSON, SRT and VTT. Both retrieve existing captions directly from YouTube; neither generates transcripts or sends content to an AI service automatically.
+
+Omarchy uses the same browser package. The optional local helper below adds exact Omarchy theme matching; it is not a separate extension.
+
+## Install from source
 
 ```bash
-git clone https://github.com/HMouaziz/youtube-transcripts-chromium.git
-cd youtube-transcripts-chromium
+git clone https://github.com/HMouaziz/relay.git
+cd relay
 ```
 
 1. Open `chrome://extensions` in Chromium.

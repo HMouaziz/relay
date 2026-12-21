@@ -1,4 +1,8 @@
-# 1.4.0 Relay branding candidate — unpublished
+# Relay releases
+
+Browser **v1.4.0** and Android **android-v0.2.2** are distributed separately from [HMouaziz/relay](https://github.com/HMouaziz/relay/releases). Both are prereleases pending final device checks. Store publication is separate and remains pending.
+
+# 1.4.0 Relay browser prerelease
 
 Renames the browser package, popup, toolbar tooltip and save tab to Relay. Reuses the existing logo, aligns export labels with mobile, adds quiet Halim Mouaziz attribution and moves the caption/privacy explanation into expandable About Relay. Browser/Omarchy theme behaviour and extension/native-host identities stay intact. Includes the previously committed generic-Linux appearance fallback. No caption or download implementation changes and no new permissions.
 

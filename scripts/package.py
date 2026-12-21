@@ -25,7 +25,7 @@ def browser_manifest(browser):
 def build(browser, destination):
     destination.mkdir(parents=True,exist_ok=True)
     manifest = browser_manifest(browser)
-    archive = destination/f'transcript-download-{browser}-{manifest["version"]}.zip'
+    archive = destination/f'relay-{browser}-{manifest["version"]}.zip'
     names = list(FILES)+sorted(str(p.relative_to(ROOT)) for p in (ROOT/'icons').glob('*.png'))
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED) as output:
         for name,data in [('manifest.json',(json.dumps(manifest,indent=2)+'\n').encode())]+[(name,(ROOT/name).read_bytes()) for name in names]:
