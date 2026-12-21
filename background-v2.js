@@ -20,7 +20,7 @@ export function refreshTab(tabId) {
         ? {16:'icons/icon-16.png', 32:'icons/icon-32.png'}
         : {16:'icons/disabled-16.png', 32:'icons/disabled-32.png'}});
       await browserApi.action.setPopup({tabId, popup: supported ? 'popup.html' : ''});
-      await browserApi.action.setTitle({tabId, title: supported ? 'Download YouTube transcript' : 'Available on YouTube only'});
+      await browserApi.action.setTitle({tabId, title: supported ? 'Relay — YouTube captions' : 'Relay — available on YouTube only'});
       if (supported) await browserApi.action.enable(tabId);
     } catch (error) { console.warn('Toolbar update failed:', error.message); }
   });

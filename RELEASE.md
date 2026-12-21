@@ -1,3 +1,9 @@
+# 1.4.0 Relay branding candidate — unpublished
+
+Renames the browser package, popup, toolbar tooltip and save tab to Relay. Reuses the existing logo, aligns export labels with mobile, adds quiet Halim Mouaziz attribution and moves the caption/privacy explanation into expandable About Relay. Browser/Omarchy theme behaviour and extension/native-host identities stay intact. Includes the previously committed generic-Linux appearance fallback. No caption or download implementation changes and no new permissions.
+
+Previous 1.3.9 Windows/macOS browser tests were owner-confirmed. The 1.4.0 branding candidate still needs a final owner smoke test before store submission. Support email, confirmed portfolio URL and store publication remain pending.
+
 # Release readiness — 26 October 2026
 
 Initial open-source repository release under the MIT licence. Installation currently uses Chromium’s Load unpacked control; an Omarchy installer and Web Store distribution remain possible future improvements.

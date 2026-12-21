@@ -78,3 +78,9 @@ main[data-loading="true"] #status, #progress:not([hidden]) {
 }
 #progress:not([hidden]) { animation-delay: .5s; }
 @keyframes reveal-loading { from { opacity: 0; } to { opacity: 1; } }
+
+/* Shared Relay identity; controls retain browser/Omarchy appearance. */
+.product-context { margin-left: auto; font-size: .8rem; opacity: .75; }
+.about details { margin-top: .35rem; }
+.about summary { cursor: pointer; width: fit-content; }
+.about p { margin: .45rem 0 0; }

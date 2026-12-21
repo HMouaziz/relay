@@ -1,20 +1,20 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>YouTube transcript</title>
+<title>Relay — YouTube captions</title>
 <link rel="stylesheet" href="popup.css">
 <main data-loading="true">
-  <header><img class="app-icon" src="icons/icon-48.png" alt=""><h1>YouTube transcript</h1></header>
+  <header><img class="app-icon" src="icons/icon-48.png" alt=""><h1>Relay</h1><span class="product-context">YouTube captions</span></header>
   <p id="video">Reading the current video…</p>
   <label for="language">Caption language</label>
   <select id="language" disabled></select>
-  <label for="format">File format</label>
-  <select id="format"><option value="txt">Plain text (.txt)</option><option value="srt">Subtitles (.srt)</option><option value="vtt">WebVTT (.vtt)</option><option value="json">Timestamped JSON (.json)</option></select>
+  <label for="format">Output format</label>
+  <select id="format"><option value="txt">Plain text (.txt)</option><option value="srt">SubRip (.srt)</option><option value="vtt">WebVTT (.vtt)</option><option value="json">JSON (.json)</option></select>
   <button id="download" disabled>Download transcript</button>
   <progress id="progress" aria-label="Loading transcript"></progress>
   <p id="status" role="status" aria-live="polite">Loading captions…</p>
   <button id="retry" hidden>Try again</button>
-  <small>Downloads existing captions. Automatic captions may contain mistakes.</small>
+  <small class="about"><span>By Halim Mouaziz</span><details><summary>About Relay</summary><p>Bring context to your AI chats, notes and research.</p><p>Relay downloads existing YouTube captions. Automatic captions may contain mistakes. Requests go directly to YouTube; nothing is sent to the developer.</p></details></small>
   <p id="theme-status" hidden role="status"></p>
 </main>
 <script type="module" src="popup.js"></script>

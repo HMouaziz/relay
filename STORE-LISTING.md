@@ -6,12 +6,12 @@ This is the maintained source for browser-store listing copy and reviewer inform
 
 ## Submission status
 
-- Intended public name: **Relay**.
-- Current verified browser package: **1.3.9**, still named **YouTube Transcript Download** in the manifest. Rename the packaged extension before submitting it as Relay.
-- Verified source for that package: `250863eedd1dbdd8c7cae7e45c9299a739839b30`.
+- Public name: **Relay**.
+- Current release candidate: **1.4.0**, named **Relay** in the manifest and interface. Unpublished; branding changes need a final owner smoke test.
+- Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. Record the final 1.4.0 commit and package hashes in the release handoff.
 - Support email: **pending owner-provided public address**. Do not submit this placeholder.
 - Portfolio/support page: **pending confirmed public URL**.
-- Privacy policy exists; replace its remaining browser-specific “Chromium” wording with “your browser” when preparing the Relay release.
+- Privacy policy wording now covers both browsers.
 - Store publication and approval are not complete.
 
 ## Summary
@@ -64,7 +64,7 @@ The policy covers direct caption requests to YouTube, possible use of the existi
 
 Prefer a stable published policy URL once the Relay release is ready. Keep store data disclosures consistent with the policy and Firefox manifest declarations.
 
-## Reviewer notes — current Firefox 1.3.9
+## Reviewer notes — Firefox 1.4.0 candidate
 
 Update the version, source reference and output filename below whenever preparing a different submission. These notes describe the current browser extension, not the mobile app.
 
@@ -82,7 +82,7 @@ Update the version, source reference and output filename below whenever preparin
 
 ### Reproduction instructions to include with source submission
 
-1. Use source commit `250863eedd1dbdd8c7cae7e45c9299a739839b30` for version 1.3.9. Supply the matching source archive with the submission; a repository link alone is not the source attachment.
+1. Use the recorded release commit for version 1.4.0 (see the release handoff). Supply the matching source archive with the submission; a repository link alone is not the source attachment.
 2. Install Python 3. Packaging was verified with Python **3.14.8 on Linux**. No third-party Python packages, Node dependencies or network access are needed for packaging.
 3. From the extracted repository root, run:
 
@@ -90,7 +90,7 @@ Update the version, source reference and output filename below whenever preparin
    python3 scripts/package.py --browser firefox
    ```
 
-4. The result is `dist/transcript-download-firefox-1.3.9.zip`.
+4. The result is `dist/transcript-download-firefox-1.4.0.zip`.
 
 On 2026-12-21 this command reproduced the existing local Firefox 1.3.9 archive byte-for-byte. Repeat the comparison against the actual upload after any release change. The script uses a fixed file list, timestamps and permissions; compare extracted file names and contents as well when build environments differ.
 
