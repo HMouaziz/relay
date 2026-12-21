@@ -1,5 +1,5 @@
 import {createContext,useContext,useEffect,useState,type PropsWithChildren} from 'react';
-import {AccessibilityInfo,Animated,Easing,Platform,type StyleProp,type ViewStyle} from 'react-native';
+import {AccessibilityInfo,Animated,Easing,Platform,View,type StyleProp,type ViewStyle} from 'react-native';
 const MotionContext=createContext(true);
 export function MotionProvider({children}:PropsWithChildren){
  const [reduced,setReduced]=useState(true);
@@ -22,4 +22,10 @@ export function CentreSpacer({centred,available,content}:{centred:boolean;availa
  const target=centred?Math.max(0,(available-content)/2-8):0,measured=available>0&&content>0;
  useEffect(()=>{if(!measured)return;const animation=Animated.timing(height,{toValue:target,duration:reduced?0:180,easing:Easing.out(Easing.cubic),useNativeDriver:false});animation.start();return()=>animation.stop();},[target,measured,height,reduced]);
  return <Animated.View style={{height}}/>;
+}
+
+export function Collapse({open,children}:{open:boolean;children:React.ReactNode}){
+ const reduced=useReducedMotion(),[height,setHeight]=useState(0),[progress]=useState(()=>new Animated.Value(0));
+ useEffect(()=>{const animation=Animated.timing(progress,{toValue:open?height:0,duration:reduced?0:180,easing:Easing.inOut(Easing.quad),useNativeDriver:false});animation.start();return()=>animation.stop();},[open,height,reduced,progress]);
+ return <Animated.View pointerEvents={open?'auto':'none'} accessibilityElementsHidden={!open} importantForAccessibility={open?'auto':'no-hide-descendants'} aria-hidden={!open} style={{height:progress,overflow:'hidden'}}><View onLayout={e=>setHeight(e.nativeEvent.layout.height)} style={{position:'absolute',left:0,right:0,paddingTop:16,gap:12}}>{children}</View></Animated.View>;
 }

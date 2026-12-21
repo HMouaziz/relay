@@ -44,3 +44,5 @@ Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets ar
 - Settings explanatory/privacy text lives under an initially collapsed Privacy and help row. Important export failures remain visible when an action fails.
 - Language-menu bare whitespace was a native-only error; a JSX text-child regression check now covers all UI files.
 - Settings and transcript entrance use 150 ms transitions; button presses use brief compression/release; drawers slide in and out; URL entry recentres over 180 ms when cleared. All honour Reduce Motion. The timestamp switch only slides its thumb horizontally over 140 ms, without scaling or entrance animation.
+
+- Settings slides horizontally with themed navigation and native root backgrounds. Privacy and help animates expansion and collapse over 180 ms. URL input is a bounded single line; clipboard paste extracts one supported video URL, reports invalid/oversized content, and leaves existing input intact on failure. Android blank-screen and transition appearance still require phone confirmation.

@@ -76,9 +76,18 @@ function useModel(){
     try{await task();}catch(error){setMessage(error instanceof ExportError?error.message:'The action could not be completed. Please try again.');}
     finally{locked.current=false;setWorking(false);}
   }
-  const editInput=(text:string)=>{setInput(text);if(!text.trim()){setCanRestore(!!cached.current);cancel();}};
+  const editInput=(text:string)=>{if(text.length>8192){setMessage('Paste a video link rather than the full text.');return;}setInput(text.replace(/[\r\n]+/g,' '));if(!text.trim()){setCanRestore(!!cached.current);cancel();}};
   const restorePrevious=()=>{const previous=cached.current;if(previous)open(`https://www.youtube.com/watch?v=${previous.result.videoId}`,previous.result.selectedIndex);};
-  const paste=()=>action(async()=>{const text=await Clipboard.getStringAsync();editInput(text);setMessage(text?'':'The clipboard is empty.');});
+  const paste=async()=>{
+    if(locked.current)return;
+    try{
+      const text=await Clipboard.getStringAsync();
+      if(!text.trim()){setMessage('The clipboard is empty.');return;}
+      if(text.length>8192){setMessage('Paste a video link rather than the full text.');return;}
+      let url:string;try{url=sharedVideo(text).url;}catch{setMessage('The clipboard does not contain one supported YouTube video link.');return;}
+      editInput(url);setMessage('');Keyboard.dismiss();
+    }catch{setMessage('Could not read the clipboard. Paste a video link into the field instead.');}
+  };
   const copy=()=>action(async()=>{if(!result)return;await Clipboard.setStringAsync(exportText(result,format,prefs.timestamps));setMessage(`Copied ${format.toUpperCase()} to clipboard.`);});
   const download=()=>action(async()=>{if(!result)return;const name=await saveFile(result,format,prefs.timestamps,prefs.folder);if(name)setMessage(`Saved ${name}`);});
   const share=(method:'text'|'file')=>action(async()=>{

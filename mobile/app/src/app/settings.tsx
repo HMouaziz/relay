@@ -5,7 +5,7 @@ import {router} from 'expo-router';
 import Constants from 'expo-constants';
 import {useRelay,privacy} from '../model';
 import {Button,ChoiceSheet,Icon,IconButton,usePalette,SageSwitch} from '../components/ui';
-import {Entrance} from '../components/motion';
+import {Collapse} from '../components/motion';
 import {formats,folderLabel,type Appearance} from '../../preferences';
 import type {Format} from '../../transcript';
 import {destination} from '../../storage';
@@ -15,7 +15,7 @@ function Row({label,value,onPress,children,expanded}:{label:string;value?:string
    <View style={{flex:1,gap:6}}><Text style={[s.label,{color:p.fg}]}>{label}</Text>{value!==undefined&&<Text style={[s.value,{color:p.muted}]}>{value}</Text>}</View>
    {children||(onPress?<Icon name={expanded?'chevron-up':'chevron-right'} color={p.muted}/>:null)}
  </>;
- return onPress?<Pressable accessibilityRole="button" accessibilityLabel={`${label}${value?' '+value:''}`} accessibilityState={expanded===undefined?undefined:{expanded}} onPress={onPress} style={[s.row,{borderColor:p.border}]}>{content}</Pressable>:<View style={[s.row,{borderColor:p.border}]}>{content}</View>;
+ return onPress?<Pressable aria-expanded={expanded} accessibilityRole="button" accessibilityLabel={`${label}${value?' '+value:''}`} accessibilityState={expanded===undefined?undefined:{expanded}} onPress={onPress} style={[s.row,{borderColor:p.border}]}>{content}</Pressable>:<View style={[s.row,{borderColor:p.border}]}>{content}</View>;
 }
 export default function Settings(){
  const m=useRelay(),p=usePalette();
@@ -46,12 +46,12 @@ export default function Settings(){
      <Text style={[s.section,{color:p.muted}]}>About</Text>
      <Row label="Relay" value={`Version ${Constants.expoConfig?.version||'0.2.0'}\nBy Halim Mouaziz`}/>
      <Row label="Privacy and help" expanded={details} onPress={()=>setDetails(value=>!value)}/>
-     {details&&<Entrance style={{paddingTop:16,gap:12}}>
+     <Collapse open={details}>
        <Text style={[s.help,{color:p.muted}]}>{privacy}</Text>
        <Text style={[s.help,{color:p.muted}]}>Preferences stay on this device. The last successful transcript stays in memory so an accidental clear can be undone. No transcript history is stored.</Text>
        <Text style={[s.help,{color:p.muted}]}>New downloads use unique names; existing files are kept.</Text>
        {Platform.OS==='android'&&destination==='picker'&&<Text style={[s.help,{color:p.muted}]}>Choose a folder once for this Expo Go test. The installed Android app can save directly to Downloads/Relay.</Text>}
-     </Entrance>}
+     </Collapse>
      {!!m.message&&<Text accessibilityLiveRegion="polite" style={{color:p.muted,paddingTop:16}}>{m.message}</Text>}
    </ScrollView>
    {menu&&<ChoiceSheet title={menu==='format'?'Default output format':menu==='language'?'Preferred caption language':'Theme'} choices={menu==='format'?formats:menu==='language'?languages:themes} value={menu==='format'?m.prefs.format:menu==='language'?m.prefs.language:m.prefs.appearance} onClose={()=>setMenu(null)} onSelect={value=>{if(menu==='format')m.updatePrefs({format:value as Format});else if(menu==='language')m.updatePrefs({language:value});else m.updatePrefs({appearance:value as Appearance});}}>
