@@ -7,12 +7,19 @@ This is the maintained source for browser-store listing copy and reviewer inform
 ## Submission status
 
 - Public name: **Relay**.
+- Publisher / developer display name: **mouaziz.dev**.
+- Product attribution: **Relay by mouaziz.dev**.
 - Current release candidate: **1.5.2**, named **Relay** in the manifest and interface. GitHub prerelease, owner accepted for marketplace submission on 21 December 2026. A new macOS test was explicitly skipped. Store review/approval remains pending.
 - Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The prior 1.4.0 packages are recorded in BROWSER-RELEASE-1.4.0.md; the current candidate is described in BROWSER-RELEASE-1.5.2.md.
 - Support email: **relay@mouaziz.dev** (owner-confirmed address; shared inbox creation and delivery test pending).
-- Portfolio/support page: **pending confirmed public URL**.
+- Publisher website: **https://mouaziz.dev**.
+- Issue tracker: **https://github.com/HMouaziz/relay/issues**.
 - Privacy policy wording now covers both browsers.
 - Store publication and approval are not complete.
+
+## Publisher identity
+
+Use **mouaziz.dev** as the public publisher across browser-store listings. The shared publisher mark is **/// mouaziz.dev**; Relay retains its own name and logo. Public attribution should read **Relay by mouaziz.dev**, without a personal-name byline. GitHub remains **@hmouaziz**.
 
 ## Summary
 
@@ -34,7 +41,7 @@ Relay retrieves existing captions; it does not generate transcripts, download vi
 
 Caption requests go directly to YouTube. Transcripts are processed locally, with no developer-operated backend, analytics or advertising.
 
-Free and open source. Built by Halim Mouaziz. Not affiliated with or endorsed by YouTube or Google.
+Free and open source. Relay by mouaziz.dev. Not affiliated with or endorsed by YouTube or Google.
 
 ## Firefox categories
 
@@ -46,8 +53,8 @@ Leave the other categories, including “My add-on doesn't fit into any of the c
 ## Support
 
 - **Email:** relay@mouaziz.dev — create and test the shared inbox before publication.
-- **Website:** https://github.com/HMouaziz/relay/issues
-- **Portfolio:** pending confirmed public URL. A Relay portfolio page should include support/contact links before replacing the support website above.
+- **Website:** https://mouaziz.dev
+- **Issue tracker:** https://github.com/HMouaziz/relay/issues
 
 ## Licence
 
@@ -94,17 +101,17 @@ Update the version, source reference and output filename below whenever preparin
 
 4. The result is `dist/relay-firefox-1.5.2.zip`.
 
-The 1.4.0 packages are reproduced from the release source archive before upload. Repeat the comparison against the actual upload after any release change. The script uses a fixed file list, timestamps and permissions; compare extracted file names and contents as well when build environments differ.
+The 1.5.2 packages were reproduced byte-for-byte from the matching release source archive before GitHub upload. Repeat the comparison against the actual upload after any release change. The script uses a fixed file list, timestamps and permissions; compare extracted file names and contents as well when build environments differ.
 
 The source attachment must include `scripts/package.py`, the root manifest, every file referenced by its packaging file list and the PNG icons. A source archive of the pinned browser commit includes these. The mobile worktree and its dependencies are not needed to build browser packages.
 
 ## Release maintenance checklist
 
 - [x] Apply Relay branding to the extension itself and prepare the intended release version.
-- [ ] Create/test relay@mouaziz.dev shared inbox. Address confirmed; optional portfolio URL still pending.
+- [ ] Create/test relay@mouaziz.dev shared inbox. Address and publisher website confirmed; inbox delivery/reply test still pending.
 - [ ] Review privacy text and store data disclosures against the actual package.
 - [x] Update reviewer version, pinned source revision and archive filename.
-- [x] Rebuild from the supplied source and compare with the local candidate archives (not yet uploaded).
+- [x] Rebuild from the supplied source and compare with the published GitHub release archives.
 - [ ] Attach matching source and reproduction instructions.
 - [ ] Check listing screenshots and claims describe the submitted browser build.
 - [ ] After publishing, record the store URLs and replace temporary branch links where appropriate.
