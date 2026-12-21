@@ -6,8 +6,7 @@
 <main data-loading="true">
   <header><img class="app-icon" src="icons/icon-48.png" alt=""><h1>Relay</h1><span class="product-context">YouTube captions</span></header>
   <section class="content" aria-label="Transcript export">
-  <p id="video">Reading the current video…</p>
-  <label for="language">Caption language</label>
+  <div class="video-heading"><p id="video"><span id="video-title">Reading the current video…</span></p><label for="language">Caption language</label></div>
   <select id="language" disabled></select>
   <label for="format">Output format</label>
   <select id="format"><option value="txt">Plain text (.txt)</option><option value="srt">SubRip (.srt)</option><option value="vtt">WebVTT (.vtt)</option><option value="json">JSON (.json)</option></select>

@@ -47,6 +47,8 @@ try{
  await evaluate('location.reload();true');await new Promise(r=>setTimeout(r,1500));
  const status=await evaluate(`document.querySelector('#status').textContent`);
  if(!status.includes('Transcript ready'))throw Error('Firefox extraction failed: '+status);
+ if(await evaluate(`document.querySelector('#progress').position`)!==1)throw Error('Completed progress must stay full');
+ if(await evaluate(`getComputedStyle(document.querySelector('#progress'),'::-moz-progress-bar').backgroundColor`)!=='rgb(166, 206, 110)')throw Error('Completed progress must use the logo green');
  console.log('PASS: Firefox MAIN metadata injection, ISOLATED caption fetch, message/result routing and popup ready state with network-intercepted fixture. Test-only host grant replaces user activeTab click.');
 
  await evaluate(`browser.tabs.getCurrent().then(t=>browser.tabs.update(t.id,{active:true})).then(()=>true)`);

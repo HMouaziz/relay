@@ -37,7 +37,7 @@ try{
  await send('browsingContext.navigate',{context,url:'data:text/html;charset=utf-8,'+encodeURIComponent(fixture),wait:'complete'});
  const geometry=()=>evaluate(`JSON.stringify({height:document.querySelector('main').getBoundingClientRect().height,button:document.querySelector('#download').getBoundingClientRect().top,footer:document.querySelector('.about').getBoundingClientRect().top})`);
  const loading=await geometry();
- await evaluate(`(()=>{document.querySelector('#video').textContent='Long title '.repeat(40);document.querySelector('#progress').hidden=true;document.querySelector('#status').textContent='Transcript ready';document.querySelector('#segments').textContent='500 segments';document.querySelector('main').dataset.loading='false';return JSON.stringify(true);})()`);
+ await evaluate(`(()=>{document.querySelector('#video-title').textContent='Long title '.repeat(40);document.querySelector('#progress').max=1;document.querySelector('#progress').value=1;document.querySelector('#status').textContent='Transcript ready';document.querySelector('#segments').textContent='500 segments';document.querySelector('main').dataset.loading='false';return JSON.stringify(true);})()`);
  assert.deepEqual(await geometry(),loading,'Metadata and ready transitions must preserve popup geometry');
  console.log('PASS: actual Firefox popup loading/long-title/ready geometry stays stable.');
 }finally{ws?.close();child.kill();}

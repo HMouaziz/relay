@@ -1,3 +1,9 @@
+# 1.5.1 browser prerelease — title and completed progress
+
+Larger left-aligned video title, vertically centred between the header divider and the top of the language dropdown (including its label in the space). Two-line titles retain stable popup geometry. Caption progress remains full in the logo green after completion, Copy and Download; it resets for new requests and does not show success on unavailable captions. Loading still uses the delayed indeterminate indicator. Native Chromium outer popup corners remain browser-controlled.
+
+Windows/macOS owner confirmation is pending. Release: https://github.com/HMouaziz/relay/releases/tag/v1.5.1
+
 # 1.5.0 browser prerelease — layout and Copy
 
 Matches the supplied popup layout: full-width header/footer dividers, equal-width Copy/Download actions, separate status and segment count, progress below, and Mouaziz.dev attribution opposite About Relay. Copy exports the complete cached transcript in the selected format with no additional permissions or clipboard reads. Existing theme matching and queued downloads are preserved. Published for owner testing: https://github.com/HMouaziz/relay/releases/tag/v1.5.0 . Windows/macOS acceptance remains pending.

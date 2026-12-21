@@ -7,8 +7,8 @@ This is the maintained source for browser-store listing copy and reviewer inform
 ## Submission status
 
 - Public name: **Relay**.
-- Current release candidate: **1.5.0**, named **Relay** in the manifest and interface. GitHub layout/Copy prerelease; final owner smoke test remains pending before store publication.
-- Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The prior 1.4.0 packages are recorded in BROWSER-RELEASE-1.4.0.md; the current candidate is described in BROWSER-RELEASE-1.5.0.md.
+- Current release candidate: **1.5.1**, named **Relay** in the manifest and interface. GitHub layout/Copy prerelease; final owner smoke test remains pending before store publication.
+- Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The prior 1.4.0 packages are recorded in BROWSER-RELEASE-1.4.0.md; the current candidate is described in BROWSER-RELEASE-1.5.1.md.
 - Support email: **relay@mouaziz.dev** (owner-confirmed address; shared inbox creation and delivery test pending).
 - Portfolio/support page: **pending confirmed public URL**.
 - Privacy policy wording now covers both browsers.
@@ -64,7 +64,7 @@ The policy covers direct caption requests to YouTube, possible use of the existi
 
 Prefer a stable published policy URL once the Relay release is ready. Keep store data disclosures consistent with the policy and Firefox manifest declarations.
 
-## Reviewer notes — Firefox 1.5.0 candidate
+## Reviewer notes — Firefox 1.5.1 candidate
 
 Update the version, source reference and output filename below whenever preparing a different submission. These notes describe the current browser extension, not the mobile app.
 
@@ -84,7 +84,7 @@ Update the version, source reference and output filename below whenever preparin
 
 ### Reproduction instructions to include with source submission
 
-1. Use the recorded release commit for version 1.5.0 (see BROWSER-RELEASE-1.5.0.md). Supply the matching source archive with the submission; a repository link alone is not the source attachment.
+1. Use the recorded release commit for version 1.5.1 (see BROWSER-RELEASE-1.5.1.md). Supply the matching source archive with the submission; a repository link alone is not the source attachment.
 2. Install Python 3. Packaging was verified with Python **3.14.8 on Linux**. No third-party Python packages, Node dependencies or network access are needed for packaging.
 3. From the extracted repository root, run:
 
@@ -92,7 +92,7 @@ Update the version, source reference and output filename below whenever preparin
    python3 scripts/package.py --browser firefox
    ```
 
-4. The result is `dist/relay-firefox-1.5.0.zip`.
+4. The result is `dist/relay-firefox-1.5.1.zip`.
 
 The 1.4.0 packages are reproduced from the release source archive before upload. Repeat the comparison against the actual upload after any release change. The script uses a fixed file list, timestamps and permissions; compare extracted file names and contents as well when build environments differ.
 

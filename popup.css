@@ -8,6 +8,7 @@
   --background: Canvas;
   --foreground: CanvasText;
   --accent: LinkText;
+  --logo-color: #a6ce6e;
   --selection: Highlight;
   --selection-text: HighlightText;
   font: 1rem/1.5 system-ui, sans-serif;
@@ -19,12 +20,17 @@
 * { box-sizing: border-box; }
 body { width: 100%; margin: 0; font: inherit; }
 main { padding: 0; }
-.content { padding: .65rem 1rem .85rem; }
+.content { padding: 0 1rem .85rem; }
 :root[data-theme-source="omarchy"] main { border: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent); }
 header { display: flex; align-items: center; gap: .6rem; padding: .85rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); }
 h1 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; margin: 0; }
 .app-icon { flex-shrink: 0; width: 1.6em; height: 1.6em; object-fit: contain; }
-#video { font-size: .93rem; margin: .7rem 0; overflow-wrap: anywhere; height: 3em; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+/* Centre the visible title between the divider and the dropdown, including its label. */
+.video-heading { position: relative; height: 7rem; display: flex; align-items: center; }
+#video { width: 100%; font-size: 1.15rem; font-weight: 500; margin: 0; line-height: 1.4; }
+#video-title { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.video-heading label { position: absolute; left: 0; bottom: .3rem; margin: 0; }
+
 label { display: block; margin: .65rem 0 .3rem; font-size: .86rem; }
 select, button { width: 100%; min-height: 2.3em; padding: .4em .65em; font: inherit; font-size: .93rem; }
 /* Leave platform controls to the browser, including corners and interaction states. */
@@ -44,7 +50,7 @@ button:disabled, select:disabled { cursor: default; }
 .about { position: relative; display: block; border-top: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); padding: .75rem 1rem; font-size: .79rem; line-height: 1.6; opacity: .8; }
 
 [hidden] { display: none !important; }
-progress { display: block; width: 100%; height: .25rem; margin-top: .65rem; accent-color: var(--accent); }
+progress { display: block; width: 100%; height: .45rem; margin-top: .65rem; accent-color: var(--logo-color); }
 #retry { margin: 0 0 .65rem; }
 
 #theme-status { margin: .65rem 1rem; }
@@ -74,10 +80,10 @@ progress { display: block; width: 100%; height: .25rem; margin-top: .65rem; acce
 /* Reserve loading geometry without slowing caption retrieval or ready actions. */
 #status { min-height: 3em; }
 #progress[hidden] { display: block !important; visibility: hidden; animation: none; }
-main[data-loading="true"] #status, #progress:not([hidden]) {
+main[data-loading="true"] #status, #progress:indeterminate:not([hidden]) {
   animation: reveal-loading 0s .18s both;
 }
-#progress:not([hidden]) { animation-delay: .5s; }
+#progress:indeterminate:not([hidden]) { animation-delay: .5s; }
 @keyframes reveal-loading { from { opacity: 0; } to { opacity: 1; } }
 
 /* Shared Relay identity; controls retain browser/Omarchy appearance. */
@@ -91,3 +97,12 @@ main[data-loading="true"] #status, #progress:not([hidden]) {
 .status-row { display: flex; align-items: baseline; gap: .75rem; margin-top: .65rem; }
 .status-row #status { flex: 1; min-width: 0; margin: 0; }
 #segments { flex-shrink: 0; font-size: .79rem; opacity: .8; }
+
+/* A completed transcript remains visibly complete, including after Copy/Download. */
+#progress[value] { appearance: none; border: 0; border-radius: 0; background: color-mix(in srgb, var(--foreground) 12%, var(--background)); }
+#progress[value]::-webkit-progress-bar { background: color-mix(in srgb, var(--foreground) 12%, var(--background)); }
+#progress[value]::-webkit-progress-value { background: var(--logo-color); }
+#progress[value]::-moz-progress-bar { background: var(--logo-color); }
+@media (forced-colors: active) {
+  #progress { --logo-color: Highlight; }
+}

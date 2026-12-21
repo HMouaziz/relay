@@ -32,7 +32,7 @@ const controller=createPopupController({
       renderedMetadata=state.metadata;$('language').replaceChildren();
       state.metadata?.tracks.forEach((t,i)=>$('language').add(new Option(t.name,i)));
     }
-    $('video').textContent=state.metadata?.title || (state.stage==='metadata'?'Reading video details…':'YouTube transcript');
+    $('video-title').textContent=state.metadata?.title || (state.stage==='metadata'?'Reading video details…':'YouTube transcript');
     $('video').title=state.metadata?.title || '';
     $('language').value=String(state.selection);
     const exporting=['saving','copying'].includes(state.stage);
@@ -40,7 +40,9 @@ const controller=createPopupController({
     $('format').disabled=exporting;
     $('copy').disabled=!state.data||exporting;
     const loading=['metadata','connecting','receiving','fallback','parsing'].includes(state.stage);
-    $('progress').hidden=!loading;
+    $('progress').hidden=!loading&&!state.data;
+    if(state.data){$('progress').max=1;$('progress').value=1;$('progress').setAttribute('aria-label','Transcript loaded');}
+    else{$('progress').removeAttribute('value');$('progress').setAttribute('aria-label','Loading transcript');}
     document.querySelector('main').dataset.loading=String(loading && !state.queued);
     $('download').disabled=!state.metadata||state.stage==='error'||state.queued||exporting;
     $('download').textContent='Download';
