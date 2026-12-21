@@ -1,3 +1,9 @@
+# 1.5.2 browser prerelease — compact spacing
+
+Removes the oversized title area and spare status line. The title is centred between the header divider and the caption-language label with small, balanced gaps. The completed green progress bar sits directly beneath status. Two title lines remain reserved to prevent loading-related popup resizing.
+
+Release: https://github.com/HMouaziz/relay/releases/tag/v1.5.2
+
 # 1.5.1 browser prerelease — title and completed progress
 
 Larger left-aligned video title, vertically centred between the header divider and the top of the language dropdown (including its label in the space). Two-line titles retain stable popup geometry. Caption progress remains full in the logo green after completion, Copy and Download; it resets for new requests and does not show success on unavailable captions. Loading still uses the delayed indeterminate indicator. Native Chromium outer popup corners remain browser-controlled.

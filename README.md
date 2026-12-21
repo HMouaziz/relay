@@ -6,9 +6,9 @@ The browser extension and mobile app share the Relay name and existing document/
 
 A small, MIT-licensed Chrome/Chromium and Firefox desktop extension that copies or saves YouTube captions as TXT, JSON, SRT, or VTT, with optional automatic Omarchy theme matching. Independent community project; not affiliated with YouTube or Omarchy.
 
-## Browser 1.5.1 prerelease
+## Browser 1.5.2 prerelease
 
-Browser 1.5 adds Copy in the selected TXT, JSON, SRT or VTT format and a rearranged popup with side-by-side actions and separate status/segment count. Copy uses the complete cached transcript and an explicit click; no clipboard-read or additional extension permission is requested. The existing download flow and theme matching are preserved. Version 1.5.1 enlarges and vertically centres the video title between the header divider and language dropdown, and keeps completed caption progress fully filled in the logo green.
+Browser 1.5 adds Copy in the selected TXT, JSON, SRT or VTT format and a rearranged popup with side-by-side actions and separate status/segment count. Copy uses the complete cached transcript and an explicit click; no clipboard-read or additional extension permission is requested. The existing download flow and theme matching are preserved. Version 1.5.2 enlarges and vertically centres the video title between the header divider and language label with compact spacing, and keeps completed caption progress fully filled in the logo green.
 
 ## Downloads
 
@@ -16,8 +16,8 @@ Get the installable packages from [GitHub Releases](https://github.com/HMouaziz/
 
 | Platform | Package | Installation |
 | --- | --- | --- |
-| Chrome / Chromium | `relay-chromium-1.5.1.zip` | Extract, open `chrome://extensions`, enable Developer mode, then Load unpacked. |
-| Firefox | `relay-firefox-1.5.1.zip` | Extract, open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on, then select `manifest.json`. Reload after restarting Firefox. |
+| Chrome / Chromium | `relay-chromium-1.5.2.zip` | Extract, open `chrome://extensions`, enable Developer mode, then Load unpacked. |
+| Firefox | `relay-firefox-1.5.2.zip` | Extract, open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on, then select `manifest.json`. Reload after restarting Firefox. |
 | Android | `relay-android-0.2.2-4.apk` | Download on your phone and open to install. Allow installation from that browser/file manager if Android asks. |
 | iOS | Source only | Testing through Expo Go; a distributable iOS build is not available yet. |
 

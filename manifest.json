@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Relay",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Bring YouTube captions to your AI chats, notes and research. Export text, JSON or subtitles.",
   "minimum_chrome_version": "111",
   "permissions": [

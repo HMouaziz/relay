@@ -25,11 +25,11 @@ main { padding: 0; }
 header { display: flex; align-items: center; gap: .6rem; padding: .85rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); }
 h1 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; margin: 0; }
 .app-icon { flex-shrink: 0; width: 1.6em; height: 1.6em; object-fit: contain; }
-/* Centre the visible title between the divider and the dropdown, including its label. */
-.video-heading { position: relative; height: 7rem; display: flex; align-items: center; }
-#video { width: 100%; font-size: 1.15rem; font-weight: 500; margin: 0; line-height: 1.4; }
-#video-title { overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.video-heading label { position: absolute; left: 0; bottom: .3rem; margin: 0; }
+/* Reserve two title lines without oversized padding; balance space above/below. */
+.video-heading { padding-top: .15rem; }
+#video { width: 100%; height: 2.5em; display: flex; align-items: center; font-size: 1.15rem; font-weight: 500; margin: 0; line-height: 1.25; }
+#video-title { width: 100%; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.video-heading label { margin: .15rem 0 .3rem; }
 
 label { display: block; margin: .65rem 0 .3rem; font-size: .86rem; }
 select, button { width: 100%; min-height: 2.3em; padding: .4em .65em; font: inherit; font-size: .93rem; }
@@ -50,7 +50,7 @@ button:disabled, select:disabled { cursor: default; }
 .about { position: relative; display: block; border-top: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); padding: .75rem 1rem; font-size: .79rem; line-height: 1.6; opacity: .8; }
 
 [hidden] { display: none !important; }
-progress { display: block; width: 100%; height: .45rem; margin-top: .65rem; accent-color: var(--logo-color); }
+progress { display: block; width: 100%; height: .45rem; margin-top: .35rem; accent-color: var(--logo-color); }
 #retry { margin: 0 0 .65rem; }
 
 #theme-status { margin: .65rem 1rem; }
@@ -78,7 +78,7 @@ progress { display: block; width: 100%; height: .45rem; margin-top: .65rem; acce
 }
 
 /* Reserve loading geometry without slowing caption retrieval or ready actions. */
-#status { min-height: 3em; }
+#status { min-height: 1.5em; }
 #progress[hidden] { display: block !important; visibility: hidden; animation: none; }
 main[data-loading="true"] #status, #progress:indeterminate:not([hidden]) {
   animation: reveal-loading 0s .18s both;
