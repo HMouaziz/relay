@@ -1,0 +1,37 @@
+# EAS reads this from the repository root, replacing all .gitignore files.
+.git
+**/node_modules/
+**/.expo/
+**/dist/
+**/web-build/
+**/__pycache__/
+**/.venv/
+**/.env*
+**/*.pem
+**/*.key
+**/*.jks
+**/*.p8
+**/*.p12
+**/*.mobileprovision
+**/credentials.json
+**/*.log
+**/*.tsbuildinfo
+**/*.pyc
+**/*.crx
+/mobile/app/android/
+/mobile/app/ios/
+# Browser code and development evidence are not part of the mobile build.
+/icons/
+/native/
+/scripts/
+/tests/
+/*.html
+/*.css
+/*.md
+/*.json
+/*.js
+!/format.js
+/mobile/*.md
+/mobile/tests/
+/mobile/feasibility/test.mjs
+/mobile/feasibility/*.md

@@ -1,7 +1,7 @@
 {
   "expo": {
     "name": "Relay",
-    "slug": "transcript-download-lab",
+    "slug": "relay",
     "version": "0.2.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
@@ -44,6 +44,17 @@
     "web": {
       "bundler": "metro",
       "output": "single"
+    },
+    "owner": "hmouaziz",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a1ee6923-a212-49fc-90fd-c28096ac4069"
+      }
     }
   }
 }

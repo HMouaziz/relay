@@ -35,14 +35,14 @@ Optional UI-only browser check: run `npx expo start --web --port 8090` from `mob
 
 ## Native build
 
-`mobile/app/eas.json` contains an internal APK preview profile. After configuring an Expo account/project:
+`mobile/app/eas.json` contains an internal APK preview profile. The personal Expo project is `@hmouaziz/relay`. Its preview profile builds a standalone release APK (no Expo Go or Metro connection required):
 
 ```sh
 cd mobile/app
 npx eas-cli@latest build --platform android --profile preview
 ```
 
-No cloud project, signing credentials or APK has been created. Hestia has no configured Android Java/SDK toolchain. JavaScript bundle exports are not APK/IPA builds. The owner previously confirmed 577 English segments and the original copy/share/export utility on Android; the redesigned interface and non-interactive WebView need renewed phone testing.
+The first APK build was submitted on 21 December 2026: https://expo.dev/accounts/hmouaziz/projects/relay/builds/1f7c36b3-cb7b-4b60-892b-141570946662 . EAS manages its generated Android signing key. Build completion and installation are tracked in ANDROID-RELEASE.md. Hestia does not need a local Android SDK. The production profile generates an AAB for Google Play; preview APKs are for direct installation.
 
 Android raw incoming text is validated before retrieval; text/plain native receiver registration is configured. iOS incoming sharing stays disabled because Expo's experimental implementation opens the main target using an Apple-unsupported mechanism. A supported iOS Share Extension remains future native work.
 
@@ -50,11 +50,11 @@ Android raw incoming text is validated before retrieval; text/plain native recei
 
 No accounts, analytics, developer backend or cloud sync. Caption requests go directly to YouTube; its internal endpoints are undocumented and can change. Primary caption requests may use the WebView session, while the bounded alternate request omits credentials. Restrictions, missing captions, network failure and empty responses are reported. No proxies, challenge solving or audio transcription services are used. See the historical desktop probe under `feasibility/` and the tests for the request boundaries.
 
-The earlier saved latest-transcript file is removed during migration. Preferences remain local; exported/shared files remain where the user saved them. The UI notice is: “Downloads existing captions. Automatic captions may contain mistakes. Nothing is sent to the developer.”
+The earlier saved latest-transcript file is removed during migration. Preferences remain local; exported/shared files remain where the user saved them. Privacy and caption-accuracy information lives in the expandable Privacy and help section; no disclaimer footer appears on the main screen.
 
 ## Release limitations
 
-Native retrieval, directory revocation/restart behaviour, duplicate downloads, launcher/share icon and incoming shares require APK/device tests. iOS save semantics and incoming sharing are not at Android parity. Branding/store preparation continues separately. The dependency audit currently reports five moderate findings in development/tooling dependencies; review before release without forcing an SDK downgrade. The template MIT notice is preserved in `app/LICENSE`.
+Native retrieval, directory revocation/restart behaviour, duplicate downloads, launcher/share icon and incoming shares require APK/device tests. The owner confirmed iOS Expo Go retesting passed after the fixes in IOS-QA.md. iOS incoming sharing and standalone packaging remain deferred until after Android submission. Branding/store preparation continues separately. The dependency audit currently reports five moderate findings in development/tooling dependencies; review before release without forcing an SDK downgrade. The template MIT notice is preserved in `app/LICENSE`.
 
 Primary documentation checked during implementation:
 
