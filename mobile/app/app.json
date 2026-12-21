@@ -2,7 +2,7 @@
   "expo": {
     "name": "Relay",
     "slug": "relay",
-    "version": "0.2.2",
+    "version": "0.2.3",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "ios": {

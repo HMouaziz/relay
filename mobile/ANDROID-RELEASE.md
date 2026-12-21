@@ -51,3 +51,9 @@ Updated APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/f3f5
 Copy and Download retain the screen appearance while the action lock prevents repeated operations. Only the active export button shows a spinner after 300 ms. Navigation theme values remain stable during exports. Download confirmation has no close icon; backdrop tap, Android back and the accessibility-aware timeout dismiss it. Typecheck, lint, UI browser regression, native text, download feedback and iOS handoff checks pass. Native Android visual acceptance remains pending.
 
 APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/62891bc7-4752-4c7f-9ec8-fca2dbd1ca3d (0.2.2, versionCode 4, source `5fc4cc1`; existing signing key). Build succeeded. APK ZIP integrity, package/version, embedded bundle and native saveOnceAsync presence verified. Public APK: `relay-android-0.2.2-4.apk`; SHA-256 `83257f204ba62d5f2ebcc9ba397694d90393adb90f91cd64c409ad7e5b879a9b`. The 0.2.1 APK does not contain these fixes. Delayed clipboard UI regression also passes (`df4fb78`).
+
+## 0.2.3 launcher padding
+
+Owner accepted the app functionality on 21 December 2026 and requested more space around the Android launcher logo. The adaptive foreground now uses the unchanged SVG at 85% of its previous scale, centred by artwork bounds. Background, package ID and signing credentials are retained. `python3 scripts/render-android-icon.py` reproduces it with librsvg. Build/device acceptance of the adjusted icon is pending.
+
+The owner reported Play Protect's “hasn't seen an app for this developer before” warning. This is an unfamiliar-developer warning, not evidence of an unsigned APK. Retain the existing EAS-managed signing key for updates. Google Play Protect also scans apps distributed outside Google Play: https://support.google.com/googleplay/answer/2812853 . Developer registration and store review are separate and cannot guarantee removal of every sideload warning.

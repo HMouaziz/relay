@@ -7,7 +7,7 @@ This is the maintained source for browser-store listing copy and reviewer inform
 ## Submission status
 
 - Public name: **Relay**.
-- Current release candidate: **1.5.2**, named **Relay** in the manifest and interface. GitHub layout/Copy prerelease; final owner smoke test remains pending before store publication.
+- Current release candidate: **1.5.2**, named **Relay** in the manifest and interface. GitHub prerelease, owner accepted for marketplace submission on 21 December 2026. A new macOS test was explicitly skipped. Store review/approval remains pending.
 - Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The prior 1.4.0 packages are recorded in BROWSER-RELEASE-1.4.0.md; the current candidate is described in BROWSER-RELEASE-1.5.2.md.
 - Support email: **relay@mouaziz.dev** (owner-confirmed address; shared inbox creation and delivery test pending).
 - Portfolio/support page: **pending confirmed public URL**.
