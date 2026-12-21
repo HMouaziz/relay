@@ -18,7 +18,7 @@ Automated format/extraction/failure/toolbar/progress/popup/platform/theme checks
 
 ## Before submission
 
-- Confirm support email and portfolio URL in STORE-LISTING.md.
+- Create and test the owner-confirmed relay@mouaziz.dev shared inbox. GitHub Issues remains the support website; portfolio URL is optional and unconfirmed.
 - Final owner smoke test of 1.4.0: name/icon, caption language, download, theme and About disclosure.
 - Attach source matching the commit above when requested by the store.
 - Stable Firefox ID and native host identifiers are intentionally unchanged.

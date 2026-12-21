@@ -9,7 +9,7 @@ This is the maintained source for browser-store listing copy and reviewer inform
 - Public name: **Relay**.
 - Current release candidate: **1.4.0**, named **Relay** in the manifest and interface. Unpublished; branding changes need a final owner smoke test.
 - Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The 1.4.0 commit and package hashes are recorded in BROWSER-RELEASE-1.4.0.md.
-- Support email: **pending owner-provided public address**. Do not submit this placeholder.
+- Support email: **relay@mouaziz.dev** (owner-confirmed address; shared inbox creation and delivery test pending).
 - Portfolio/support page: **pending confirmed public URL**.
 - Privacy policy wording now covers both browsers.
 - Store publication and approval are not complete.
@@ -45,7 +45,7 @@ Leave the other categories, including “My add-on doesn't fit into any of the c
 
 ## Support
 
-- **Email:** pending owner confirmation.
+- **Email:** relay@mouaziz.dev — create and test the shared inbox before publication.
 - **Website:** https://github.com/HMouaziz/youtube-transcripts-chromium/issues
 - **Portfolio:** pending confirmed public URL. A Relay portfolio page should include support/contact links before replacing the support website above.
 
@@ -99,7 +99,7 @@ The source attachment must include `scripts/package.py`, the root manifest, ever
 ## Release maintenance checklist
 
 - [x] Apply Relay branding to the extension itself and prepare the intended release version.
-- [ ] Confirm public support email and optional portfolio URL.
+- [ ] Create/test relay@mouaziz.dev shared inbox. Address confirmed; optional portfolio URL still pending.
 - [ ] Review privacy text and store data disclosures against the actual package.
 - [x] Update reviewer version, pinned source revision and archive filename.
 - [x] Rebuild from the supplied source and compare with the local candidate archives (not yet uploaded).
