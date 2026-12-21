@@ -7,8 +7,8 @@ This is the maintained source for browser-store listing copy and reviewer inform
 ## Submission status
 
 - Public name: **Relay**.
-- Current release candidate: **1.4.0**, named **Relay** in the manifest and interface. GitHub prerelease; branding changes need a final owner smoke test before store submission.
-- Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The 1.4.0 commit and package hashes are recorded in BROWSER-RELEASE-1.4.0.md.
+- Current release candidate: **1.5.0**, named **Relay** in the manifest and interface. Local layout/Copy candidate; final owner smoke test remains pending before publication.
+- Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The prior 1.4.0 packages are recorded in BROWSER-RELEASE-1.4.0.md; the current candidate is described in BROWSER-RELEASE-1.5.0.md.
 - Support email: **relay@mouaziz.dev** (owner-confirmed address; shared inbox creation and delivery test pending).
 - Portfolio/support page: **pending confirmed public URL**.
 - Privacy policy wording now covers both browsers.
@@ -16,15 +16,15 @@ This is the maintained source for browser-store listing copy and reviewer inform
 
 ## Summary
 
-Download YouTube captions as text or subtitles, ready for your AI chats, notes and research.
+Copy or download YouTube captions as text or subtitles, ready for your AI chats, notes and research.
 
 ## Description
 
 Bring context to your AI with Relay.
 
-Relay downloads existing captions from YouTube videos so you can add them to an AI conversation, keep research material or work with subtitles.
+Relay copies or downloads existing captions from YouTube videos so you can add them to an AI conversation, keep research material or work with subtitles.
 
-- Export plain text, SRT, VTT or JSON.
+- Copy or download plain text, SRT, VTT or JSON.
 - Choose from the video’s available caption languages.
 - Start with a language selected from your browser preferences.
 - Save through your browser’s normal download settings.
@@ -64,11 +64,11 @@ The policy covers direct caption requests to YouTube, possible use of the existi
 
 Prefer a stable published policy URL once the Relay release is ready. Keep store data disclosures consistent with the policy and Firefox manifest declarations.
 
-## Reviewer notes — Firefox 1.4.0 candidate
+## Reviewer notes — Firefox 1.5.0 candidate
 
 Update the version, source reference and output filename below whenever preparing a different submission. These notes describe the current browser extension, not the mobile app.
 
-> This extension retrieves existing YouTube captions and exports TXT, SRT, VTT or JSON. It does not generate captions or summaries.
+> This extension retrieves existing YouTube captions and copies or downloads TXT, SRT, VTT or JSON. It does not generate captions or summaries.
 >
 > To test, open a public YouTube video with captions, click the extension, select a caption language and download format, then download. No extension account is required. Missing captions and retrieval failures are reported in the popup.
 >
@@ -76,13 +76,15 @@ Update the version, source reference and output filename below whenever preparin
 >
 > Permissions: activeTab and scripting access the invoked video page; tabs supports toolbar availability checks; downloads saves exports; theme reads Firefox’s appearance; nativeMessaging supports an optional, separately installed Omarchy appearance bridge. The bridge is not required for caption downloads.
 >
+> Copy writes the selected export format to the clipboard only when clicked after retrieval completes. It never reads the clipboard and adds no permissions.
+>
 > A temporary extension tab owns the download while it completes, allowing the popup to close safely.
 >
 > All executable JavaScript is supplied as readable source. There is no minification, bundling, transpilation or remote executable code. A Python packaging script generates the Firefox-specific manifest and copies the extension files unchanged.
 
 ### Reproduction instructions to include with source submission
 
-1. Use the recorded release commit for version 1.4.0 (see BROWSER-RELEASE-1.4.0.md). Supply the matching source archive with the submission; a repository link alone is not the source attachment.
+1. Use the recorded release commit for version 1.5.0 (see BROWSER-RELEASE-1.5.0.md). Supply the matching source archive with the submission; a repository link alone is not the source attachment.
 2. Install Python 3. Packaging was verified with Python **3.14.8 on Linux**. No third-party Python packages, Node dependencies or network access are needed for packaging.
 3. From the extracted repository root, run:
 
@@ -90,7 +92,7 @@ Update the version, source reference and output filename below whenever preparin
    python3 scripts/package.py --browser firefox
    ```
 
-4. The result is `dist/relay-firefox-1.4.0.zip`.
+4. The result is `dist/relay-firefox-1.5.0.zip`.
 
 The 1.4.0 packages are reproduced from the release source archive before upload. Repeat the comparison against the actual upload after any release change. The script uses a fixed file list, timestamps and permissions; compare extracted file names and contents as well when build environments differ.
 

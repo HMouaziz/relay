@@ -30,3 +30,18 @@ const chosen=[];
 const preferenceController=createPopupController({languages:['en-GB'],readMetadata:async()=>({id:'x',tracks:[{language:'ar',kind:'asr'},{language:'en',kind:'asr'},{language:'en',kind:''}]}),fetchTrack:async i=>{chosen.push(i);return {segments:[{text:'English'}]};},cancel:()=>{},save:()=>{},render:()=>{}});
 await preferenceController.load();assert.deepEqual(chosen,[2]);preferenceController.dispose();
 console.log('PASS: initial prefetch uses the browser-language selection rather than track zero.');
+
+// Copy uses only complete cached captions and calls the writer in the click turn.
+const copyFrames=[],copies=[];let resolveFetch,resolveCopy,failCopy=false;
+const copyController=createPopupController({readMetadata:async()=>metadata,fetchTrack:()=>new Promise(r=>resolveFetch=r),cancel:()=>{},save:async()=>{},render:s=>copyFrames.push(s),copy:(data,format)=>{copies.push({data,format});if(failCopy)throw Error('private error');return new Promise(r=>resolveCopy=r);}});
+await copyController.load();await copyController.copy();assert.equal(copies.length,0,'Partial captions must not be copied');
+const complete={segments:[{text:'Hello 🌍',start:0,duration:1}]};resolveFetch(complete);await new Promise(r=>setTimeout(r,0));
+for(const format of ['txt','json','srt','vtt']){
+ copyController.format(format);const pendingCopy=copyController.copy();
+ assert.equal(copies.at(-1).format,format,'Writer must run before returning to preserve user activation');
+ assert.equal(copies.at(-1).data,complete);const count=copies.length;await copyController.copy();assert.equal(copies.length,count,'Repeated click while copying must not write again');
+ resolveCopy();await pendingCopy;assert.equal(copyFrames.at(-1).stage,'copied');
+}
+failCopy=true;await copyController.copy();assert.equal(copyFrames.at(-1).error.code,'COPY_FAILED');assert.equal(copyFrames.at(-1).data,complete,'Clipboard failure must preserve the transcript');
+failCopy=false;const pendingCopy=copyController.copy();const frameCount=copyFrames.length;copyController.dispose();resolveCopy();await pendingCopy;assert.equal(copyFrames.length,frameCount);
+console.log('PASS: Copy requires completed data, preserves click activation, reuses all four formats, prevents concurrent writes and handles failure/disposal.');

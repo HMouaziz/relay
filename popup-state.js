@@ -1,7 +1,7 @@
 import {preferredTrack} from './languages.js';
 export function availabilityMessage(result) {
   const titles = {
-    SAVE_FAILED: "Couldn't save the transcript", NO_CAPTIONS:'No transcript available', ACCESS_RESTRICTED:'Transcript access restricted',
+    COPY_FAILED: "Couldn’t copy the transcript", SAVE_FAILED: "Couldn't save the transcript", NO_CAPTIONS:'No transcript available', ACCESS_RESTRICTED:'Transcript access restricted',
     RATE_LIMITED:'YouTube is limiting requests', NETWORK_ERROR:'Connection problem', TIMEOUT:'YouTube took too long to respond',
     NOT_VIDEO:'Open a YouTube video', PLAYER_LOADING:'Video is still loading', VIDEO_CHANGED:'Video changed',
     TRACK_CHANGED:'Caption selection changed', EMPTY_RESPONSE:"Couldn't retrieve the transcript",
@@ -12,17 +12,29 @@ export function availabilityMessage(result) {
     retryable:result.retryable===true, code:result.code || 'UNKNOWN'};
 }
 
-export function createPopupController({readMetadata,fetchTrack,cancel,save,render,languages=[],newId=()=>crypto.randomUUID()}) {
+export function createPopupController({readMetadata,fetchTrack,cancel,save,copy,render,languages=[],newId=()=>crypto.randomUUID()}) {
   const state={stage:'metadata',metadata:null,selection:0,format:'txt',preview:[],bytes:0,received:0,data:null,error:null,queued:false,requestId:null};
   let generation=0, disposed=false;
   const emit=()=>{if(!disposed)render({...state});};
   function stop() {if(state.requestId)cancel(state.requestId);state.requestId=null;}
   function failure(result){state.stage='error';state.error=availabilityMessage(result);state.queued=false;state.data=null;state.preview=[];emit();}
   async function write() {
-    if(!state.data || disposed || state.stage==='saving')return;
+    if(!state.data || disposed || ['saving','copying'].includes(state.stage))return;
     const version=generation;state.stage='saving';state.queued=false;state.error=null;emit();
     try {await save(state.data,state.format);if(version===generation&&!disposed){state.stage='saved';emit();}}
     catch(error){if(version===generation&&!disposed){state.stage='ready';state.error=availabilityMessage({code:'SAVE_FAILED',error:error.message});emit();}}
+  }
+  async function copyCurrent() {
+    if(!state.data||disposed||['saving','copying'].includes(state.stage))return;
+    const version=generation;
+    state.stage='copying';state.error=null;emit();
+    try {
+      // Call immediately from the click handler, before any await, to retain clipboard activation.
+      await copy(state.data,state.format);
+      if(version===generation&&!disposed){state.stage='copied';emit();}
+    } catch {
+      if(version===generation&&!disposed){state.stage='ready';state.error=availabilityMessage({code:'COPY_FAILED',error:'Clipboard access was blocked. Click Copy to try again, or download the transcript.'});emit();}
+    }
   }
   async function select(index) {
     stop();const version=++generation;
@@ -58,8 +70,8 @@ export function createPopupController({readMetadata,fetchTrack,cancel,save,rende
     emit();
   }
   return {
-    load,select,progress,
-    format(value){if(['txt','json','srt','vtt'].includes(value))state.format=value;},
+    load,select,progress,copy:copyCurrent,
+    format(value){if(['txt','json','srt','vtt'].includes(value)){state.format=value;if(state.stage==='copied')state.stage='ready';emit();}},
     download(){if(state.data)return write();if(state.metadata&&state.requestId){state.queued=true;emit();}},
     retry(){return load();},
     dispose(){disposed=true;generation++;stop();}

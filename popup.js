@@ -1,6 +1,6 @@
 import {browserApi} from './api.js';
 import {readCaptions,cancelCaptionRequest} from './captions.js';
-import {saveTranscript} from './download.js';
+import {saveTranscript,downloadPayload} from './download.js';
 import {followSystemTheme} from './theme.js';
 import {createPopupController} from './popup-state.js';
 followSystemTheme();
@@ -20,6 +20,7 @@ const controller=createPopupController({
   },
   fetchTrack:(index,metadata,requestId)=>inject(readCaptions,[index,metadata.id,{metadata,requestId}]),
   cancel:requestId=>{if(tabId)void inject(cancelCaptionRequest,[requestId]).catch(()=>{});},
+  copy:(data,format)=>navigator.clipboard.writeText(downloadPayload(data,format).text),
   async save(data,format){
     // Recheck the video before exporting a cached result after navigation.
     const current=await inject(readCaptions,[],'MAIN');
@@ -34,17 +35,20 @@ const controller=createPopupController({
     $('video').textContent=state.metadata?.title || (state.stage==='metadata'?'Reading video details…':'YouTube transcript');
     $('video').title=state.metadata?.title || '';
     $('language').value=String(state.selection);
-    $('language').disabled=!state.metadata||state.stage==='saving';
-    $('format').disabled=state.stage==='saving';
+    const exporting=['saving','copying'].includes(state.stage);
+    $('language').disabled=!state.metadata||exporting;
+    $('format').disabled=exporting;
+    $('copy').disabled=!state.data||exporting;
     const loading=['metadata','connecting','receiving','fallback','parsing'].includes(state.stage);
     $('progress').hidden=!loading;
     document.querySelector('main').dataset.loading=String(loading && !state.queued);
-    $('download').disabled=!state.metadata||state.stage==='error'||state.queued||state.stage==='saving';
-    $('download').textContent=state.stage==='saving'?'Saving…':state.queued?'Download queued':state.data?'Download transcript':'Download when ready';
+    $('download').disabled=!state.metadata||state.stage==='error'||state.queued||exporting;
+    $('download').textContent='Download';
     const messages={metadata:'Checking available caption languages…',connecting:'Requesting captions…',
-      receiving:`Receiving captions · ${(state.bytes/1024).toFixed(1)} KB${state.received?` · ${state.received} ${state.received===1?'segment':'segments'}`:''}`,
+      receiving:`Receiving captions · ${(state.bytes/1024).toFixed(1)} KB`,
       fallback:'YouTube returned an empty response. Trying its alternate caption endpoint…',parsing:'Checking the complete transcript…',
-      ready:`Transcript ready · ${state.received} ${state.received===1?'segment':'segments'}`,saving:'Starting download…',saved:'Save opened in a separate tab.'};
+      ready:'Transcript ready',copying:'Copying…',copied:'Copied to clipboard',saving:'Starting download…',saved:'Save opened in a separate tab.'};
+    $('segments').textContent=state.received?`${state.received} ${state.received===1?'segment':'segments'}`:'';
     $('status').textContent=state.error?`${state.error.title}. ${state.error.detail}`:(messages[state.stage]||'');
     if(state.queued)$('status').textContent+=' Keep this popup open to save when ready.';
     $('retry').hidden=state.stage!=='error' && !state.error;
@@ -54,6 +58,7 @@ const controller=createPopupController({
 browserApi.runtime.onMessage.addListener((message,sender)=>{
   if(sender.id===browserApi.runtime.id&&sender.tab?.id===tabId&&message?.type==='transcript-progress')controller.progress(message);
 });
+$('copy').addEventListener('click',()=>controller.copy());
 $('download').addEventListener('click',()=>controller.download());
 $('retry').addEventListener('click',()=>controller.retry());
 $('language').addEventListener('change',()=>controller.select(Number($('language').value)));

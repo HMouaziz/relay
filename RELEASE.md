@@ -1,3 +1,7 @@
+# 1.5.0 browser candidate — layout and Copy
+
+Matches the supplied popup layout: full-width header/footer dividers, equal-width Copy/Download actions, separate status and segment count, progress below, and Mouaziz.dev attribution opposite About Relay. Copy exports the complete cached transcript in the selected format with no additional permissions or clipboard reads. Existing theme matching and queued downloads are preserved. Local candidate; not yet published.
+
 # Relay releases
 
 Browser **[v1.4.0](https://github.com/HMouaziz/relay/releases/tag/v1.4.0)** and Android **[android-v0.2.2](https://github.com/HMouaziz/relay/releases/tag/android-v0.2.2)** are distributed separately from [HMouaziz/relay](https://github.com/HMouaziz/relay/releases). Both are prereleases pending final device checks. Store publication is separate and remains pending.

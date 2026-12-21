@@ -18,9 +18,10 @@
 }
 * { box-sizing: border-box; }
 body { width: 100%; margin: 0; font: inherit; }
-main { padding: 1rem; }
+main { padding: 0; }
+.content { padding: .65rem 1rem .85rem; }
 :root[data-theme-source="omarchy"] main { border: 1px solid color-mix(in srgb, var(--foreground) 40%, transparent); }
-header { display: flex; align-items: center; gap: .6rem; padding-bottom: .65rem; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); }
+header { display: flex; align-items: center; gap: .6rem; padding: .85rem 1rem; border-bottom: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); }
 h1 { font-size: 1.15rem; font-weight: 600; line-height: 1.4; margin: 0; }
 .app-icon { flex-shrink: 0; width: 1.6em; height: 1.6em; object-fit: contain; }
 #video { font-size: .93rem; margin: .7rem 0; overflow-wrap: anywhere; height: 3em; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
@@ -40,20 +41,20 @@ button:disabled, select:disabled { cursor: default; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 ::selection { background: var(--selection); color: var(--selection-text); }
 #status, #theme-status { font-size: .86rem; line-height: 1.5; margin: .65rem 0; overflow-wrap: anywhere; }
-small { display: block; border-top: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); padding-top: .65rem; font-size: .79rem; line-height: 1.6; opacity: .8; }
+.about { position: relative; display: block; border-top: 1px solid color-mix(in srgb, var(--foreground) 20%, transparent); padding: .75rem 1rem; font-size: .79rem; line-height: 1.6; opacity: .8; }
 
 [hidden] { display: none !important; }
 progress { display: block; width: 100%; height: .25rem; margin-top: .65rem; accent-color: var(--accent); }
 #retry { margin: 0 0 .65rem; }
 
-#theme-status { margin-bottom: 0; }
+#theme-status { margin: .65rem 1rem; }
 
 /* Native palette is optional; browser system appearance updates without polling. */
 :root[data-theme-source="omarchy"] { font-family: var(--font); font-size: var(--font-size); }
 @supports (color: AccentColor) { :root { --accent: AccentColor; } }
 @media (forced-colors: active) {
   :root { --background: Canvas !important; --foreground: CanvasText !important; --accent: Highlight !important; --selection: Highlight !important; --selection-text: HighlightText !important; }
-  main, header, small, select { border-color: CanvasText; }
+  main, header, .about, select { border-color: CanvasText; }
   :root :is(select, button) { background: ButtonFace !important; color: ButtonText !important; border-color: ButtonText !important; }
   :root :is(button, select):disabled { opacity: 1 !important; color: GrayText !important; border-color: GrayText !important; }
 }
@@ -81,6 +82,12 @@ main[data-loading="true"] #status, #progress:not([hidden]) {
 
 /* Shared Relay identity; controls retain browser/Omarchy appearance. */
 .product-context { margin-left: auto; font-size: .8rem; opacity: .75; }
-.about details { margin-top: .35rem; }
-.about summary { cursor: pointer; width: fit-content; }
+.byline { position: absolute; top: .75rem; left: 1rem; }
+.about details { margin: 0; }
+.about summary { cursor: pointer; width: fit-content; margin-left: auto; }
 .about p { margin: .45rem 0 0; }
+
+.actions { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .65rem; }
+.status-row { display: flex; align-items: baseline; gap: .75rem; margin-top: .65rem; }
+.status-row #status { flex: 1; min-width: 0; margin: 0; }
+#segments { flex-shrink: 0; font-size: .79rem; opacity: .8; }

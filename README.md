@@ -4,7 +4,11 @@ Bring YouTube captions to your AI chats, notes and research. By Halim Mouaziz.
 
 The browser extension and mobile app share the Relay name and existing document/download logo. Browser controls follow the browser or optional Omarchy theme; mobile uses the logo’s sage accent. See [BRAND.md](BRAND.md).
 
-A small, MIT-licensed Chrome/Chromium and Firefox desktop extension that saves YouTube captions as TXT, JSON, SRT, or VTT, with optional automatic Omarchy theme matching. Independent community project; not affiliated with YouTube or Omarchy.
+A small, MIT-licensed Chrome/Chromium and Firefox desktop extension that copies or saves YouTube captions as TXT, JSON, SRT, or VTT, with optional automatic Omarchy theme matching. Independent community project; not affiliated with YouTube or Omarchy.
+
+## Browser 1.5.0 candidate
+
+The next browser build adds Copy in the selected TXT, JSON, SRT or VTT format and a rearranged popup with side-by-side actions and separate status/segment count. Copy uses the complete cached transcript and an explicit click; no clipboard-read or additional extension permission is requested. The existing download flow and theme matching are preserved.
 
 ## Downloads
 

@@ -49,6 +49,17 @@ try{
  if(!status.includes('Transcript ready'))throw Error('Firefox extraction failed: '+status);
  console.log('PASS: Firefox MAIN metadata injection, ISOLATED caption fetch, message/result routing and popup ready state with network-intercepted fixture. Test-only host grant replaces user activeTab click.');
 
+ await evaluate(`browser.tabs.getCurrent().then(t=>browser.tabs.update(t.id,{active:true})).then(()=>true)`);
+ await evaluate(`window.originalWrite=navigator.clipboard.writeText.bind(navigator.clipboard);navigator.clipboard.writeText=async text=>{await window.originalWrite(text);window.copiedText=text;};true`);
+ const {formatTranscript:formatCopied}=await import('../format.js');
+ for(const format of ['txt','json','srt','vtt']){
+   await evaluate(`document.querySelector('#format').value=${JSON.stringify(format)};document.querySelector('#format').dispatchEvent(new Event('change'));true`);
+   await send('script.evaluate',{target:{context},awaitPromise:false,userActivation:true,expression:`document.querySelector('#copy').click();true`});
+   await new Promise(r=>setTimeout(r,200));
+   if(await evaluate(`document.querySelector('#status').textContent`)!=='Copied to clipboard')throw Error('Clipboard write failed for '+format+': '+await evaluate(`document.querySelector('#status').textContent`));
+   if(await evaluate('window.copiedText')!==formatCopied([{text:'Firefox caption fixture.',start:0,duration:1}],format))throw Error('Copied format differs: '+format);
+ }
+ console.log('PASS: four real Firefox clipboard writes with user activation, with selected-format bytes and no clipboard permissions.');
  const {formatTranscript,filename}=await import('../format.js');
  const data={title:'Firefox download fixture',id:'fixture0001',language:'en',segments:[{text:'Hello 🌍 — مرحبا & <tag>',start:.125,duration:1.75}]};
  for(const format of ['txt','json','srt','vtt']){
