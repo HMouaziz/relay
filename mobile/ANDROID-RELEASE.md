@@ -1,0 +1,51 @@
+# Relay Android release preparation
+
+Project: https://expo.dev/accounts/hmouaziz/projects/relay
+
+Package identity remains `com.hmouaziz.transcriptdownload`; public name and launcher label are Relay. Existing icon and URL scheme remain intact. APK preview and AAB production profiles use EAS remote version codes. EAS holds the generated Android signing key; do not replace it for later updates.
+
+First standalone APK build (version 0.2.0, versionCode 2):
+https://expo.dev/accounts/hmouaziz/projects/relay/builds/1f7c36b3-cb7b-4b60-892b-141570946662
+
+Status: **build finished successfully**; installation/device acceptance pending.
+
+Local APK: `dist/relay-android-0.2.0-2.apk` (about 90 MB).
+
+SHA-256: `3bc8c4d84e37bb56998c2290cfeefb5bc5642b0d742de6eadca73a10592e48c2`.
+
+Install-page QR: `/tmp/relay-android-install.png`. The Expo page may require signing into the owning Expo account; direct unauthenticated artifact download was rejected, while `eas build:download --build-id 1f7c36b3-cb7b-4b60-892b-141570946662 --non-interactive` succeeded.
+
+Artifact inspection confirmed package/version, Relay launcher label, embedded JavaScript bundle, text/plain SEND registration, and the Downloads module name in compiled DEX. ZIP integrity passed. This is not a substitute for installation/device testing.
+
+## Install
+
+Open the completed build page on Android, download the APK and open it. Android may request permission for that browser/file manager to install unknown apps. This preview contains its own JavaScript bundle and does not require Expo Go or Hestia to remain running.
+
+## Device acceptance
+
+- [ ] Launcher name/icon are Relay.
+- [ ] Launch with Expo Go closed and the development tunnel stopped; paste/retrieve captions.
+- [ ] YouTube → Share → Relay, both from a closed app and while already running, retrieves automatically.
+- [ ] Download writes to Downloads/Relay without choosing a folder.
+- [ ] Repeated downloads report Already downloaded without creating another file; delete the file and download again.
+- [ ] Chosen folder persists across restart; revoked access produces actionable guidance.
+- [ ] Copy and text/file Share match all selected formats; cancellation returns to a responsive app.
+- [ ] Language selection, dark/light/system appearance and settings persist.
+
+## Google Play next
+
+After APK acceptance, build the production AAB with `npx eas-cli@latest build --platform android --profile production` from mobile/app. Google Play developer account setup, listing/data disclosures, testing requirements and submission are separate steps. Nothing has been submitted to Google Play. iOS packaging is intentionally deferred until Android submission.
+
+The repository-root `.easignore` excludes browser files, dependencies, development output and credentials while preserving the shared formatter/parser and local Android Downloads module. The archive was inspected before upload.
+
+## 0.2.1 download feedback update
+
+A short centred confirmation replaces persistent Saved text. Native MediaStore and SAF name checks prevent repeated exports; legacy numbered names count as an existing file. Native operations are serialised to cover rapid repeated calls. No existing file is overwritten or deleted. Selected-directory failures remain actionable and never fall back elsewhere.
+
+Updated APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/f3f5eb6d-aed5-45e3-ac6d-73fef43f516d (0.2.1, versionCode 3, source `af6ab97`; same package/signing key). Status: **build succeeded**. Local APK: `dist/relay-android-0.2.1-3.apk`. SHA-256: `17b66de828961b911b520e221de84ef2a89298d23e59467503a1a94071891f08`. Install QR: `/tmp/relay-android-0.2.1-install.png`. Artifact integrity, package/version, embedded bundle and native `saveOnceAsync` presence verified. Device acceptance: default folder and custom folder, repeat tapping, app restart, existing 0.2.0 numbered exports, delete then retry, format/timestamp changes, and inaccessible folder. Downloads owned by other apps or left after uninstall may be invisible under scoped storage; no broad storage permission is requested. This does not change iOS Save to Files behaviour.
+
+## 0.2.2 export feedback refinement
+
+Copy and Download retain the screen appearance while the action lock prevents repeated operations. Only the active export button shows a spinner after 300 ms. Navigation theme values remain stable during exports. Download confirmation has no close icon; backdrop tap, Android back and the accessibility-aware timeout dismiss it. Typecheck, lint, UI browser regression, native text, download feedback and iOS handoff checks pass. Native Android visual acceptance remains pending.
+
+APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/62891bc7-4752-4c7f-9ec8-fca2dbd1ca3d (0.2.2, versionCode 4, source `5fc4cc1`; existing signing key). Build was in progress at handoff; do not treat the 0.2.1 APK as containing these fixes. Delayed clipboard UI regression also passes (`df4fb78`).

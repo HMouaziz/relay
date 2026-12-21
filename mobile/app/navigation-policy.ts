@@ -1,0 +1,1 @@
+export function allowedNavigation(address:string){try{const u=new URL(address);return u.protocol==='https:'&&!u.username&&!u.password&&!u.port&&['youtube.com','www.youtube.com','m.youtube.com','consent.youtube.com'].includes(u.hostname);}catch{return false;}}

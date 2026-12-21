@@ -1,0 +1,60 @@
+{
+  "expo": {
+    "name": "Relay",
+    "slug": "relay",
+    "version": "0.2.2",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hmouaziz.transcriptdownload"
+    },
+    "android": {
+      "package": "com.hmouaziz.transcriptdownload",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/relay-adaptive.png",
+        "backgroundColor": "#111214"
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-sharing",
+        {
+          "android": {
+            "enabled": true,
+            "singleShareMimeTypes": [
+              "text/plain"
+            ],
+            "multipleShareMimeTypes": []
+          },
+          "ios": {
+            "enabled": false
+          }
+        }
+      ],
+      "expo-router",
+      "expo-font"
+    ],
+    "scheme": "transcriptdownload",
+    "icon": "./assets/relay-icon.png",
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "owner": "hmouaziz",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "a1ee6923-a212-49fc-90fd-c28096ac4069"
+      }
+    }
+  }
+}

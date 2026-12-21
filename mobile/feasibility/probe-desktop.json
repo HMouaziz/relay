@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-20T22:07:45.993Z",
+  "runtime": "v26.8.1",
+  "platform": "linux",
+  "videoId": "M7lc1UVf-VE",
+  "scope": "Desktop Node HTTP probe, NOT Android/iOS verification",
+  "cookies": false,
+  "pageStatus": 200,
+  "playability": "OK",
+  "tracks": [
+    {
+      "language": "en",
+      "automatic": false
+    },
+    {
+      "language": "en",
+      "automatic": true
+    }
+  ],
+  "captionStatus": 200,
+  "captionBytes": 0,
+  "result": "EMPTY_CAPTION_RESPONSE"
+}
