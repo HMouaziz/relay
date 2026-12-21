@@ -21,13 +21,14 @@ export function probeScript(videoId: string, requestId: number, selectedIndex = 
           player=document.getElementById('movie_player')?.getPlayerResponse?.() || window.ytInitialPlayerResponse;
         }
       }
-      if (!player || player.videoDetails?.videoId !== id) throw Error('Video details are not exposed yet. Play the video briefly and try again.');
+      if (!player || player.videoDetails?.videoId !== id) throw Error('Video details are not available in this session. Retry or try another video.');
       if (player.playabilityStatus?.status !== 'OK') throw Error('YouTube reports that this video is unavailable in this session.');
       const tracks = player.captions?.playerCaptionsTracklistRenderer?.captionTracks || [];
       if (!tracks.length) { send({ok:false, message:'YouTube exposes no caption tracks for this video in this session.'}); return; }
       const preferred=${JSON.stringify(preferredLanguage)}.toLowerCase();
       const matches=t=>String(t.languageCode).toLowerCase()===preferred || String(t.languageCode).toLowerCase().split('-')[0]===preferred.split('-')[0];
-      const track = tracks[${JSON.stringify(selectedIndex)}] || tracks.find(t=>matches(t)&&t.kind!=='asr') || tracks.find(matches) || tracks.find(t=>t.kind!=='asr') || tracks[0];
+      const exact=t=>String(t.languageCode).toLowerCase()===preferred;
+      const track = tracks[${JSON.stringify(selectedIndex)}] || tracks.find(t=>exact(t)&&t.kind!=='asr') || tracks.find(exact) || tracks.find(t=>matches(t)&&t.kind!=='asr') || tracks.find(matches) || tracks.find(t=>t.kind!=='asr') || tracks[0];
       let cues=[];
       async function responseText(response) {
         if (!response.ok) throw Error('YouTube refused the request (HTTP '+response.status+').');
@@ -73,8 +74,8 @@ export function probeScript(videoId: string, requestId: number, selectedIndex = 
         segments=await countCaptions(matching,'omit');
       }
       if(location.href!==page.href)throw Error('The page changed during the check. Reopen the video and try again.');
-      send({ok:segments>0,message:segments?(route==='alternate'?'Captions are readable using the alternate request.':'Captions are readable in this device session.'):'Both requests returned no caption text. YouTube did not explain why.',videoId:id,title:String(player.videoDetails.title||'YouTube video').slice(0,500),cues,selectedIndex:tracks.indexOf(track),captionTracks:tracks.slice(0,300).map((t,index)=>({index,language:String(t.languageCode).slice(0,24),automatic:t.kind==='asr',label:String(t.name?.simpleText||t.name?.runs?.map(r=>r.text).join('')||t.languageCode).slice(0,120)})),tracks:tracks.length,language:String(track.languageCode).slice(0,24),segments});
-    } catch(error) { send({ok:false,message:error.name==='AbortError'?'Caption check timed out.':String(error.message).slice(0,250)}); }
+      send({ok:segments>0,message:segments?(route==='alternate'?'Captions are readable using the alternate request.':'Captions are readable in this device session.'):'Both requests returned no caption text. YouTube did not explain why.',videoId:id,title:String(player.videoDetails.title||'').slice(0,500),cues,selectedIndex:tracks.indexOf(track),captionTracks:tracks.slice(0,300).map((t,index)=>({index,language:String(t.languageCode).slice(0,24),automatic:t.kind==='asr',label:String(t.name?.simpleText||t.name?.runs?.map(r=>r.text).join('')||t.languageCode).slice(0,120)})),tracks:tracks.length,language:String(track.languageCode).slice(0,24),segments});
+    } catch(error) { send({ok:false,message:error.name==='AbortError'?'Caption check timed out.':(/^(YouTube |Video |Open |The |Both |Unsupported |Response |No response|Caption )/.test(String(error.message))?String(error.message).slice(0,250):'Could not retrieve captions. Check your connection and try again.')}); }
     finally { clearTimeout(timer); }
   })(); true;`;
 }

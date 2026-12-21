@@ -1,0 +1,37 @@
+# Relay mobile interface
+
+Owner design accepted 2026-12-21. The mockup uses the previous name “Transcript Download”; the agreed cross-platform name is Relay. Preserve the existing document-and-download-arrow logo from `icons/transcript.svg` without redesigning it.
+
+## Product and layout
+
+A utility for existing captions, not a transcript library, editor, audio transcription service or AI client. Two Expo Router screens: main and Settings. Menus use lightweight modal sheets. There is no bottom navigation, onboarding or in-app video player.
+
+Main: existing logo + Relay + Settings; editable URL with explicit clipboard paste and clear; Get transcript; actual title/segment count/available language; selectable human-readable virtualized preview; current export format; fixed Copy, Download, Share actions. 16 dp horizontal padding, system typography, 8 dp corners, subtle borders, minimum 48 dp controls. Neutral default accent, configurable in Settings. Empty/loading/error states omit unusable export controls. Progress appears only after 500 ms.
+
+Settings: default format; optional text/CSV timestamps; preferred language (Automatic or language code); persistent custom directory or default Downloads/Relay; System/Light/Dark; accent; app version, Halim Mouaziz attribution and privacy notice.
+
+## Behaviour
+
+- Existing extraction and alternate-request fallback remain, hosted in a non-interactive WebView. Media playback is blocked. Consent/access failures are reported; no access bypass is introduced.
+- Android cold/warm share intents route to the main screen and valid links start retrieval automatically. Expo Go cannot register the app as a share target.
+- TXT/JSON/CSV/SRT/VTT reuse existing formatters where applicable. CSV uses RFC 4180 escaping. Copy, Download and both share methods use the selected format. Preview stays human-readable regardless of format.
+- TXT and CSV support optional timestamps. Existing JSON cue timing is preserved. SRT/VTT always retain required timing.
+- A language switch reuses the chosen output format. Changing format never retrieves captions.
+- New manual/shared links start with the Settings default output format.
+- Text sharing rejects oversized intent payloads with guidance to use file sharing; it never silently changes the selected method.
+- Native Android default saves go to Downloads/Relay through MediaStore. A chosen SAF folder takes precedence and remains selected across restarts. Normal downloads never open a directory picker or silently fall back to another destination.
+- Files get unique timestamp/counter suffixes. Failed newly created files are removed; existing files are never opened for overwrite.
+- Expo Go requires selecting a folder once in Settings because it cannot load the local Downloads module. iOS currently uses its file-sharing sheet for saving.
+- Preferences persist. Current transcript remains in memory only. The earlier prototype's saved latest-transcript file is removed on upgrade. Auto-download from the earlier prototype is not exposed in this supplied design.
+
+## Branding assets
+
+Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets are rasterizations of `icons/transcript.svg` with unchanged geometry, proportions and stroke colour, centred on square canvases with platform-safe padding. Feather icons are used only for interface controls, never as replacement branding. The launcher label/icon also supply Android's share-target identity after an APK rebuild.
+
+## Acceptance evidence and limits
+
+- Offline tests: retrieval validation/failures, language preferences, complete cue timing, five export formats, CSV Unicode/quote/newline cases, timestamp behaviour and preference validation.
+- Typecheck and lint pass; Android and iOS JS bundle exports compile.
+- Rendered web UI with synthetic captions: dark/light screens, phone 390×844 and 320×568, landscape 844×390, fixed export actions, readable preview while CSV is selected, actual CSV clipboard output, persisted theme/default format, safe invalid-URL message and no transcript restored after restart.
+- Web rendering is UI evidence only. It does not establish native WebView behaviour, clipboard behaviour on phones, APK compilation, launcher/share icon rendering, Android cold/warm share intents or persistent SAF permissions.
+- APK/device acceptance is still required: retrieval with the non-interactive WebView, all file formats, duplicate names, folder access revocation, low disk space, app restart, native theme changes and large OS font sizes. iOS incoming sharing remains intentionally disabled pending a supported Share Extension design.

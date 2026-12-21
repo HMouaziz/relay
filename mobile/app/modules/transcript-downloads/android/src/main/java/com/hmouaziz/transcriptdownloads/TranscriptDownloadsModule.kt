@@ -22,7 +22,7 @@ class TranscriptDownloadsModule : Module() {
         name.none { it == '/' || it == '\\' || it.code < 32 } && !name.startsWith('.')) {
         "Invalid transcript filename."
       }
-      require(mimeType in setOf("text/plain", "application/json", "text/vtt", "application/x-subrip")) {
+      require(mimeType in setOf("text/plain", "text/csv", "application/json", "text/vtt", "application/x-subrip")) {
         "Unsupported transcript format."
       }
       val bytes = text.toByteArray(Charsets.UTF_8)
@@ -31,7 +31,7 @@ class TranscriptDownloadsModule : Module() {
       val values = ContentValues().apply {
         put(MediaStore.MediaColumns.DISPLAY_NAME, name)
         put(MediaStore.MediaColumns.MIME_TYPE, mimeType)
-        put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS)
+        put(MediaStore.MediaColumns.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Relay")
         put(MediaStore.MediaColumns.IS_PENDING, 1)
       }
       // MediaStore inserts a fresh item and handles duplicate names without overwriting.

@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "Transcript Download",
+    "name": "Relay",
     "slug": "transcript-download-lab",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -10,7 +10,15 @@
       "bundleIdentifier": "com.hmouaziz.transcriptdownload"
     },
     "android": {
-      "package": "com.hmouaziz.transcriptdownload"
+      "package": "com.hmouaziz.transcriptdownload",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/relay-adaptive.png",
+        "backgroundColor": "#111214"
+      },
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ]
     },
     "plugins": [
       [
@@ -27,8 +35,15 @@
             "enabled": false
           }
         }
-      ]
+      ],
+      "expo-router",
+      "expo-font"
     ],
-    "scheme": "transcriptdownload"
+    "scheme": "transcriptdownload",
+    "icon": "./assets/relay-icon.png",
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    }
   }
 }

@@ -4,7 +4,7 @@ import {formatTranscript, filename, timestamp} from '../../format.js';
 export type Segment={text:string;start:number;duration:number};
 export type Track={index:number;language:string;label:string;automatic:boolean};
 export type Transcript={videoId:string;title:string;language:string;selectedIndex:number;captionTracks:Track[];cues:Segment[]};
-export type Format='txt'|'srt'|'vtt'|'json';
+export type Format='txt'|'srt'|'vtt'|'json'|'csv';
 export function sharedVideo(text:string) {
   if(typeof text!=='string'||text.length>8192)throw Error('Share or paste one YouTube video link.');
   try{return youtubeLink(text);}catch{/* Shared text can include a video title. */}
@@ -26,9 +26,17 @@ export function validTranscript(value:unknown,expectedId?:string):value is Trans
     &&v.cues.every(s=>typeof s.text==='string'&&s.text.length>0&&s.text.length<=100000&&Number.isFinite(s.start)&&s.start>=0&&Number.isFinite(s.duration)&&s.duration>=0);
 }
 export function exportText(result:Transcript,format:Format='txt',timestamps=false):string {
+  if(format==='csv'){
+    // RFC 4180 escaping preserves commas, quotes, multiline text and Unicode.
+    const quote=(value:string|number)=>'"'+String(value).replace(/"/g,'""')+'"';
+    const rows=timestamps?[['start_seconds','duration_seconds','text'],...result.cues.map(s=>[s.start,s.duration,s.text])]:[['text'],...result.cues.map(s=>[s.text])];
+    return rows.map(row=>row.map(quote).join(',')).join('\r\n')+'\r\n';
+  }
   if(format!=='txt')return formatTranscript(result.cues,format);
   const track=result.captionTracks.find(t=>t.index===result.selectedIndex);
   const header=`${result.title}\nhttps://www.youtube.com/watch?v=${result.videoId}\nCaptions: ${result.language}${track?.automatic?' (automatic)':''}\n\n`;
   return header+(timestamps?result.cues.map(s=>`[${timestamp(s.start,'.')}] ${s.text}`).join('\n')+'\n':formatTranscript(result.cues,'txt'));
 }
 export function exportName(result:Transcript,format:Format):string {return filename(result.title,result.videoId,result.language,format);}
+
+export function previewCue(cue:Segment,timestamps:boolean):string {return (timestamps?`[${timestamp(cue.start,'.')}] `:'')+cue.text;}
