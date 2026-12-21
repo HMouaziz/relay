@@ -6,14 +6,20 @@ import {Entrance,CentreSpacer} from '../components/motion';
 import {useRelay} from '../model';
 import {Button,ChoiceSheet,Icon,IconButton,usePalette} from '../components/ui';
 import {formats} from '../../preferences';
-import {previewCue,type Format} from '../../transcript';
+import {exportText,type Format} from '../../transcript';
 function DelayedSpinner({color}:{color:string}){const [visible,setVisible]=useState(false);useEffect(()=>{const timer=setTimeout(()=>setVisible(true),500);return()=>clearTimeout(timer);},[]);return visible?<ActivityIndicator color={color}/>:null;}
 export default function Main(){
   const m=useRelay(),p=usePalette();const [menu,setMenu]=useState<'format'|'language'|'share'|null>(null);
   const neutral=m.phase==='empty';
   const [availableHeight,setAvailableHeight]=useState(0),[contentHeight,setContentHeight]=useState(0);
   const loading=m.phase==='loading',success=m.phase==='success'&&!!m.result;
-  const preview=useMemo(()=>{if(!m.result)return [];const chunks:string[]=[];for(let i=0;i<m.result.cues.length;i+=12)chunks.push(m.result.cues.slice(i,i+12).map(s=>previewCue(s,m.prefs.timestamps)).join('\n\n'));return chunks;},[m.result,m.prefs.timestamps]);
+  const preview=useMemo(()=>{
+    if(!m.result)return [];
+    const lines=exportText(m.result,m.format,m.prefs.timestamps).replace(/\r\n/g,'\n').split('\n');
+    const chunks:string[]=[];
+    for(let i=0;i<lines.length;i+=30)chunks.push(lines.slice(i,i+30).join('\n'));
+    return chunks;
+  },[m.result,m.format,m.prefs.timestamps]);
   const track=m.result?.captionTracks.find(t=>t.index===m.result?.selectedIndex);
   const disabled=loading||m.working||!m.ready;
   return <SafeAreaView style={[s.screen,{backgroundColor:p.bg}]}><KeyboardAvoidingView style={s.screen} behavior={Platform.OS==='ios'?'padding':undefined}>
@@ -35,7 +41,7 @@ export default function Main(){
     </ScrollView>
     {success&&<>
       <Entrance style={{flex:1,minHeight:60}}>
-      <FlatList style={[s.preview,{backgroundColor:p.panel}]} contentContainerStyle={{padding:12}} data={preview} keyExtractor={(_,i)=>String(i)} initialNumToRender={5} maxToRenderPerBatch={5} renderItem={({item})=><Text selectable style={{fontSize:16,lineHeight:24,color:p.fg,marginBottom:20}}>{item}</Text>} accessibilityLabel="Transcript preview"/>
+      <FlatList key={m.format} style={[s.preview,{backgroundColor:p.panel}]} contentContainerStyle={{padding:12}} data={preview} keyExtractor={(_,i)=>String(i)} initialNumToRender={5} maxToRenderPerBatch={5} renderItem={({item})=><Text selectable style={{fontSize:16,lineHeight:24,color:p.fg,fontFamily:m.format==='txt'?undefined:Platform.OS==='ios'?'Menlo':'monospace'}}>{item}</Text>} accessibilityLabel="Transcript preview"/>
       </Entrance>
       <View style={s.footer}><View style={s.metaRow}><Text style={{color:p.muted,fontSize:16,flex:1}}>Format</Text><Button endIcon="chevron-down" label={formats.find(f=>f.value===m.format)!.label} onPress={()=>setMenu('format')} disabled={m.working}/></View>
         <View style={s.exports}><Button label="Copy" icon="copy" primary disabled={m.working} onPress={()=>void m.copy()} style={s.export}/><Button label="Download" icon="download" primary disabled={m.working} onPress={()=>void m.download()} style={s.export}/><Button label="Share" icon="share-2" disabled={m.working} onPress={()=>setMenu('share')} style={s.export}/></View>

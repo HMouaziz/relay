@@ -87,7 +87,7 @@ function useModel(){
       editInput(url);setMessage('');Keyboard.dismiss();
     }catch{setMessage('Could not read the clipboard. Paste a video link into the field instead.');}
   };
-  const copy=()=>action(async()=>{if(!result)return;await Clipboard.setStringAsync(exportText(result,format,prefs.timestamps));setMessage(`Copied ${format.toUpperCase()} to clipboard.`);});
+  const copy=()=>action(async()=>{if(!result)return;await Clipboard.setStringAsync(exportText(result,format,prefs.timestamps));});
   const download=()=>action(async()=>{if(!result)return;const name=await saveFile(result,format,prefs.timestamps,prefs.folder);if(name)setMessage(`Saved ${name}`);});
   const share=(method:'text'|'file')=>action(async()=>{
     if(!result)return;

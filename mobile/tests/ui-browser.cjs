@@ -39,6 +39,17 @@ await page.setViewportSize({width:390,height:844});await page.getByRole('button'
 await page.context().grantPermissions(['clipboard-read','clipboard-write']);
 await page.getByRole('button',{name:'Copy',exact:true}).click();
 assert((await page.evaluate(()=>navigator.clipboard.readText())).startsWith('"text"\r\n'));
+let currentFormat='CSV (.csv)';
+for(const nextFormat of ['JSON (.json)','SubRip (.srt)','WebVTT (.vtt)','Plain text (.txt)','CSV (.csv)']){
+ await page.getByRole('button',{name:currentFormat,exact:true}).click();await page.getByRole('radio',{name:nextFormat,exact:true}).click();
+ await page.getByRole('button',{name:nextFormat,exact:true}).waitFor();
+ await page.getByRole('button',{name:'Copy',exact:true}).click();await page.waitForTimeout(100);
+ const copied=await page.evaluate(()=>navigator.clipboard.readText());
+ const firstChunk=copied.replace(/\r\n/g,'\n').split('\n').slice(0,30).join('\n');
+ assert(await page.getByText(firstChunk,{exact:true}).count(),nextFormat+' preview must match exported content');
+ assert.equal(await page.getByText(/^Copied .* to clipboard\.$/).count(),0);
+ currentFormat=nextFormat;
+}
 await page.getByRole('button',{name:'Settings',exact:true}).click();assert.equal(await page.getByRole('button',{name:/Accent colour/}).count(),0);
 const toggle=page.getByRole('switch',{name:'Include timestamps'});const before=await toggle.boundingBox();await toggle.click();await page.waitForTimeout(200);assert.equal(await toggle.getAttribute('aria-checked'),'true');const after=await toggle.boundingBox();assert.deepEqual(after,before,'Switch control must not scale or change position');await toggle.click();
 await page.getByRole('button',{name:'Privacy and help',exact:true}).click();await page.waitForTimeout(650);const helpBox=await page.getByText('Cleared a link by mistake? Restore your last transcript without downloading it again.',{exact:true}).boundingBox();assert(helpBox&&helpBox.y>=0&&helpBox.y+helpBox.height<=844,'Expanded help should scroll into view without manual scrolling');

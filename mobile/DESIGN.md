@@ -6,7 +6,7 @@ Owner design accepted 2026-12-21. The mockup uses the previous name “Transcrip
 
 A utility for existing captions, not a transcript library, editor, audio transcription service or AI client. Two Expo Router screens: main and Settings. Menus use lightweight modal sheets. There is no bottom navigation, onboarding or in-app video player.
 
-Main: existing logo + Relay + Settings; editable URL with explicit clipboard paste and clear; Get transcript; actual title/segment count/available language; selectable human-readable virtualized preview; current export format; fixed Copy, Download, Share actions. 16 dp horizontal padding, system typography, 8 dp corners, subtle borders, minimum 48 dp controls. Fixed sage accent derived from the existing logo, with contrasting light/dark variants. Empty/loading/error states omit unusable export controls. Progress appears only after 500 ms.
+Main: existing logo + Relay + Settings; editable URL with explicit clipboard paste and clear; Get transcript; actual title/segment count/available language; selectable virtualized export preview; current export format; fixed Copy, Download, Share actions. 16 dp horizontal padding, system typography, 8 dp corners, subtle borders, minimum 48 dp controls. Fixed sage accent derived from the existing logo, with contrasting light/dark variants. Empty/loading/error states omit unusable export controls. Progress appears only after 500 ms.
 
 Settings: default format; optional text/CSV timestamps; preferred language (Automatic or language code); persistent custom directory or default Downloads/Relay; System/Light/Dark; app version, Halim Mouaziz attribution and privacy notice.
 
@@ -14,7 +14,7 @@ Settings: default format; optional text/CSV timestamps; preferred language (Auto
 
 - Existing extraction and alternate-request fallback remain, hosted in a non-interactive WebView. Media playback is blocked. Consent/access failures are reported; no access bypass is introduced.
 - Android cold/warm share intents route to the main screen and valid links start retrieval automatically. Expo Go cannot register the app as a share target.
-- TXT/JSON/CSV/SRT/VTT reuse existing formatters where applicable. CSV uses RFC 4180 escaping. Copy, Download and both share methods use the selected format. Preview stays human-readable regardless of format.
+- TXT/JSON/CSV/SRT/VTT reuse existing formatters where applicable. CSV uses RFC 4180 escaping. Copy, Download and both share methods use the selected format. Preview uses the same serializer as export and follows the selected format and timestamp preference.
 - TXT and CSV support optional timestamps. Existing JSON cue timing is preserved. SRT/VTT always retain required timing.
 - A language switch reuses the chosen output format. Changing format never retrieves captions.
 - New manual/shared links start with the Settings default output format.
@@ -32,7 +32,7 @@ Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets ar
 
 - Offline tests: retrieval validation/failures, language preferences, complete cue timing, five export formats, CSV Unicode/quote/newline cases, timestamp behaviour and preference validation.
 - Typecheck and lint pass; Android and iOS JS bundle exports compile.
-- Rendered web UI with synthetic captions: dark/light screens, phone 390×844 and 320×568, landscape 844×390, fixed export actions, readable preview while CSV is selected, actual CSV clipboard output, persisted theme/default format, safe invalid-URL message and no transcript restored after restart.
+- Rendered web UI with synthetic captions: dark/light screens, phone 390×844 and 320×568, landscape 844×390, fixed export actions, formatted preview while CSV is selected, actual CSV clipboard output, persisted theme/default format, safe invalid-URL message and no transcript restored after restart.
 - Web rendering is UI evidence only. It does not establish native WebView behaviour, clipboard behaviour on phones, APK compilation, launcher/share icon rendering, Android cold/warm share intents or persistent SAF permissions.
 - APK/device acceptance is still required: retrieval with the non-interactive WebView, all file formats, duplicate names, folder access revocation, low disk space, app restart, native theme changes and large OS font sizes. iOS incoming sharing remains intentionally disabled pending a supported Share Extension design.
 
@@ -48,3 +48,5 @@ Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets ar
 - Settings slides horizontally with themed navigation and native root backgrounds. Privacy and help animates expansion and collapse over 180 ms. URL input is a bounded single line; clipboard paste extracts one supported video URL, reports invalid/oversized content, and leaves existing input intact on failure. Android blank-screen and transition appearance still require phone confirmation.
 
 - Privacy and help scrolls into view after expansion. Copy is limited to a brief privacy explanation and cache-restoration tip; the main screen has no disclaimer footer. Caption accuracy and privacy details live in the expandable Settings section.
+
+- Copy has no persistent success notice; failures still show actionable feedback. The preview displays the selected export format (TXT, JSON, CSV, SRT or VTT), resets to its start on format changes, and does not refetch captions.
