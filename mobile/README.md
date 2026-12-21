@@ -42,7 +42,7 @@ cd mobile/app
 npx eas-cli@latest build --platform android --profile preview
 ```
 
-The first APK build was submitted on 21 December 2026: https://expo.dev/accounts/hmouaziz/projects/relay/builds/1f7c36b3-cb7b-4b60-892b-141570946662 . EAS manages its generated Android signing key. Build completion and installation are tracked in ANDROID-RELEASE.md. Hestia does not need a local Android SDK. The production profile generates an AAB for Google Play; preview APKs are for direct installation.
+The first standalone APK build completed on 21 December 2026: https://expo.dev/accounts/hmouaziz/projects/relay/builds/1f7c36b3-cb7b-4b60-892b-141570946662 . EAS manages its generated Android signing key. Build completion and installation are tracked in ANDROID-RELEASE.md. Hestia does not need a local Android SDK. The production profile generates an AAB for Google Play; preview APKs are for direct installation.
 
 Android raw incoming text is validated before retrieval; text/plain native receiver registration is configured. iOS incoming sharing stays disabled because Expo's experimental implementation opens the main target using an Apple-unsupported mechanism. A supported iOS Share Extension remains future native work.
 

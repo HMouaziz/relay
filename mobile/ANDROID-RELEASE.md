@@ -7,7 +7,15 @@ Package identity remains `com.hmouaziz.transcriptdownload`; public name and laun
 First standalone APK build (version 0.2.0, versionCode 2):
 https://expo.dev/accounts/hmouaziz/projects/relay/builds/1f7c36b3-cb7b-4b60-892b-141570946662
 
-Status: submitted; installation/device acceptance pending.
+Status: **build finished successfully**; installation/device acceptance pending.
+
+Local APK: `dist/relay-android-0.2.0-2.apk` (about 90 MB).
+
+SHA-256: `3bc8c4d84e37bb56998c2290cfeefb5bc5642b0d742de6eadca73a10592e48c2`.
+
+Install-page QR: `/tmp/relay-android-install.png`. The Expo page may require signing into the owning Expo account; direct unauthenticated artifact download was rejected, while `eas build:download --build-id 1f7c36b3-cb7b-4b60-892b-141570946662 --non-interactive` succeeded.
+
+Artifact inspection confirmed package/version, Relay launcher label, embedded JavaScript bundle, text/plain SEND registration, and the Downloads module name in compiled DEX. ZIP integrity passed. This is not a substitute for installation/device testing.
 
 ## Install
 
