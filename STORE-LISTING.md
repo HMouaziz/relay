@@ -7,7 +7,7 @@ This is the maintained source for browser-store listing copy and reviewer inform
 ## Submission status
 
 - Public name: **Relay**.
-- Current release candidate: **1.5.0**, named **Relay** in the manifest and interface. Local layout/Copy candidate; final owner smoke test remains pending before publication.
+- Current release candidate: **1.5.0**, named **Relay** in the manifest and interface. GitHub layout/Copy prerelease; final owner smoke test remains pending before store publication.
 - Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The prior 1.4.0 packages are recorded in BROWSER-RELEASE-1.4.0.md; the current candidate is described in BROWSER-RELEASE-1.5.0.md.
 - Support email: **relay@mouaziz.dev** (owner-confirmed address; shared inbox creation and delivery test pending).
 - Portfolio/support page: **pending confirmed public URL**.

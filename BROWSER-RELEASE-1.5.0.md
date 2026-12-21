@@ -1,6 +1,6 @@
-# Relay browser 1.5.0 candidate
+# Relay browser 1.5.0 prerelease
 
-Branch: `feature/browser-copy-layout`. Local test packages; not published to GitHub Releases or browser stores.
+Release source: tag `v1.5.0`. [GitHub prerelease](https://github.com/HMouaziz/relay/releases/tag/v1.5.0) for Windows/macOS owner testing. Browser-store submission remains pending.
 
 Matches the owner's Relay browser UI mockup. The header/footer rules span the popup; Copy and Download share a row; status and segment count are separated above progress; Mouaziz.dev attribution sits opposite About Relay. Colours, fonts, control corners, delayed progress and stable loading geometry remain theme/browser controlled.
 

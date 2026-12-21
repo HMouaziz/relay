@@ -1,6 +1,6 @@
-# 1.5.0 browser candidate — layout and Copy
+# 1.5.0 browser prerelease — layout and Copy
 
-Matches the supplied popup layout: full-width header/footer dividers, equal-width Copy/Download actions, separate status and segment count, progress below, and Mouaziz.dev attribution opposite About Relay. Copy exports the complete cached transcript in the selected format with no additional permissions or clipboard reads. Existing theme matching and queued downloads are preserved. Local candidate; not yet published.
+Matches the supplied popup layout: full-width header/footer dividers, equal-width Copy/Download actions, separate status and segment count, progress below, and Mouaziz.dev attribution opposite About Relay. Copy exports the complete cached transcript in the selected format with no additional permissions or clipboard reads. Existing theme matching and queued downloads are preserved. Published for owner testing: https://github.com/HMouaziz/relay/releases/tag/v1.5.0 . Windows/macOS acceptance remains pending.
 
 # Relay releases
 
