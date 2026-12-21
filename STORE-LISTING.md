@@ -8,7 +8,7 @@ This is the maintained source for browser-store listing copy and reviewer inform
 
 - Public name: **Relay**.
 - Current release candidate: **1.4.0**, named **Relay** in the manifest and interface. Unpublished; branding changes need a final owner smoke test.
-- Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. Record the final 1.4.0 commit and package hashes in the release handoff.
+- Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The 1.4.0 commit and package hashes are recorded in BROWSER-RELEASE-1.4.0.md.
 - Support email: **pending owner-provided public address**. Do not submit this placeholder.
 - Portfolio/support page: **pending confirmed public URL**.
 - Privacy policy wording now covers both browsers.
@@ -82,7 +82,7 @@ Update the version, source reference and output filename below whenever preparin
 
 ### Reproduction instructions to include with source submission
 
-1. Use the recorded release commit for version 1.4.0 (see the release handoff). Supply the matching source archive with the submission; a repository link alone is not the source attachment.
+1. Use the recorded release commit for version 1.4.0 (see BROWSER-RELEASE-1.4.0.md). Supply the matching source archive with the submission; a repository link alone is not the source attachment.
 2. Install Python 3. Packaging was verified with Python **3.14.8 on Linux**. No third-party Python packages, Node dependencies or network access are needed for packaging.
 3. From the extracted repository root, run:
 
