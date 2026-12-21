@@ -20,7 +20,7 @@ const palette={background:'#101010',foreground:'#eeeeee',accent:'#aa0000',select
 const f=fixture('linux');const dispose=await followSystemTheme(f);assert.equal(f.counts().connections,1);assert.equal(f.counts().messages,1);
 f.port.message({theme:palette});assert.equal(f.root.dataset.themeSource,'omarchy');assert(f.indicator.hidden);
 f.port.message({theme:{...palette,background:'#ffffff',foreground:'#111111',mode:'light'}});assert.equal(f.root.style.colorScheme,'light');assert.equal(f.styles.get('--background'),'#ffffff');
-f.port.message({theme:{...palette,accent:'invalid'}});assert.equal(f.root.dataset.themeSource,'system');assert(!f.styles.has('--background'));assert(!f.indicator.hidden);
+f.port.message({theme:{...palette,accent:'invalid'}});assert.equal(f.root.dataset.themeSource,'system');assert(!f.styles.has('--background'));assert(f.indicator.hidden);
 f.port.message({theme:palette});f.port.disconnected();assert.equal(f.timers.size,0);assert(!f.styles.has('--font'));assert.equal(f.root.dataset.themeSource,'system');dispose();
 const hung=fixture('linux');await followSystemTheme(hung);[...hung.timers.values()][1]();assert.equal(hung.counts().disconnects,1);assert.equal(hung.timers.size,0);
 const late=fixture('linux');let resolve;late.api.runtime.getPlatformInfo=()=>new Promise(r=>resolve=r);const p=followSystemTheme(late);late.events.pagehide();resolve({os:'linux'});await p;assert.equal(late.counts().connections,0);
@@ -126,3 +126,13 @@ listener({});requests[2].resolve({});await new Promise(r=>setTimeout(r,0));asser
 mediaListener();requests[3].reject(Error('unavailable'));await new Promise(r=>setTimeout(r,0));assert.equal(themed.root.dataset.themeSource,'system');
 listener({});stopTheme();requests[4].resolve(browserPalette);await new Promise(r=>setTimeout(r,0));assert.equal(themed.root.dataset.themeSource,'system');assert(removed && mediaRemoved);
 console.log('PASS: browser palette validation, live changes, per-window routing, stale responses, removal, failure and cleanup.');
+
+// Generic Linux retains Firefox browser colours when the optional Omarchy host is absent.
+const linuxBrowser=fixture('linux');let browserListener;
+linuxBrowser.api.windows={getCurrent:async()=>({id:1})};
+linuxBrowser.api.theme={getCurrent:async()=>({colors:{popup:'#202020',popup_text:'#eeeeee'}}),onUpdated:{addListener:f=>browserListener=f,removeListener:()=>{browserListener=undefined;}}};
+const disposeLinux=await followSystemTheme(linuxBrowser);
+linuxBrowser.port.disconnected();await new Promise(r=>setTimeout(r,0));
+assert.equal(linuxBrowser.root.dataset.themeSource,'browser');assert(linuxBrowser.indicator.hidden);assert(browserListener);
+disposeLinux();assert.equal(browserListener,undefined);
+console.log('PASS: generic Linux uses the Firefox browser palette silently without the Omarchy helper.');

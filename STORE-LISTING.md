@@ -1,0 +1,115 @@
+# Relay — store listing and submission reference
+
+Last updated: 2026-12-21.
+
+This is the maintained source for browser-store listing copy and reviewer information. Update it whenever the product name, supported features, permissions, privacy behaviour, support details or release build changes. Keep claims specific to the browser extension; mobile-only features and planned lyrics support are not current extension features.
+
+## Submission status
+
+- Intended public name: **Relay**.
+- Current verified browser package: **1.3.9**, still named **YouTube Transcript Download** in the manifest. Rename the packaged extension before submitting it as Relay.
+- Verified source for that package: `250863eedd1dbdd8c7cae7e45c9299a739839b30`.
+- Support email: **pending owner-provided public address**. Do not submit this placeholder.
+- Portfolio/support page: **pending confirmed public URL**.
+- Privacy policy exists; replace its remaining browser-specific “Chromium” wording with “your browser” when preparing the Relay release.
+- Store publication and approval are not complete.
+
+## Summary
+
+Download YouTube captions as text or subtitles, ready for your AI chats, notes and research.
+
+## Description
+
+Bring context to your AI with Relay.
+
+Relay downloads existing captions from YouTube videos so you can add them to an AI conversation, keep research material or work with subtitles.
+
+- Export plain text, SRT, VTT or JSON.
+- Choose from the video’s available caption languages.
+- Start with a language selected from your browser preferences.
+- Save through your browser’s normal download settings.
+- Follow your browser’s appearance, with optional Omarchy theme integration.
+
+Relay retrieves existing captions; it does not generate transcripts, download video or produce AI summaries. Caption availability depends on the video, and automatic captions may contain mistakes. Files are not automatically sent to an AI service.
+
+Caption requests go directly to YouTube. Transcripts are processed locally, with no developer-operated backend, analytics or advertising.
+
+Free and open source. Built by Halim Mouaziz. Not affiliated with or endorsed by YouTube or Google.
+
+## Firefox categories
+
+- [x] Download Management
+- [x] Photos, Music & Videos
+
+Leave the other categories, including “My add-on doesn't fit into any of the categories”, unchecked.
+
+## Support
+
+- **Email:** pending owner confirmation.
+- **Website:** https://github.com/HMouaziz/youtube-transcripts-chromium/issues
+- **Portfolio:** pending confirmed public URL. A Relay portfolio page should include support/contact links before replacing the support website above.
+
+## Licence
+
+**MIT**. See [LICENSE](LICENSE), included in both browser packages.
+
+## Privacy policy
+
+Canonical repository document: [PRIVACY.md](PRIVACY.md).
+
+Current public link:
+https://github.com/HMouaziz/youtube-transcripts-chromium/blob/feature/platform-support/PRIVACY.md
+
+The policy covers direct caption requests to YouTube, possible use of the existing YouTube session, local transcript processing, download lifetime, tab URL checks, browser language preferences and optional local Omarchy appearance integration. Do not describe the extension as transmitting no data: caption requests necessarily transmit data to YouTube, even though there is no developer-operated collection service.
+
+Prefer a stable published policy URL once the Relay release is ready. Keep store data disclosures consistent with the policy and Firefox manifest declarations.
+
+## Reviewer notes — current Firefox 1.3.9
+
+Update the version, source reference and output filename below whenever preparing a different submission. These notes describe the current browser extension, not the mobile app.
+
+> This extension retrieves existing YouTube captions and exports TXT, SRT, VTT or JSON. It does not generate captions or summaries.
+>
+> To test, open a public YouTube video with captions, click the extension, select a caption language and download format, then download. No extension account is required. Missing captions and retrieval failures are reported in the popup.
+>
+> Requests go directly to YouTube over HTTPS using its internal player/caption endpoints. The primary request may use the existing YouTube session. An empty primary response can trigger an alternate player request using an Android client context with credentials omitted. No developer-operated service receives the data.
+>
+> Permissions: activeTab and scripting access the invoked video page; tabs supports toolbar availability checks; downloads saves exports; theme reads Firefox’s appearance; nativeMessaging supports an optional, separately installed Omarchy appearance bridge. The bridge is not required for caption downloads.
+>
+> A temporary extension tab owns the download while it completes, allowing the popup to close safely.
+>
+> All executable JavaScript is supplied as readable source. There is no minification, bundling, transpilation or remote executable code. A Python packaging script generates the Firefox-specific manifest and copies the extension files unchanged.
+
+### Reproduction instructions to include with source submission
+
+1. Use source commit `250863eedd1dbdd8c7cae7e45c9299a739839b30` for version 1.3.9. Supply the matching source archive with the submission; a repository link alone is not the source attachment.
+2. Install Python 3. Packaging was verified with Python **3.14.8 on Linux**. No third-party Python packages, Node dependencies or network access are needed for packaging.
+3. From the extracted repository root, run:
+
+   ```sh
+   python3 scripts/package.py --browser firefox
+   ```
+
+4. The result is `dist/transcript-download-firefox-1.3.9.zip`.
+
+On 2026-12-21 this command reproduced the existing local Firefox 1.3.9 archive byte-for-byte. Repeat the comparison against the actual upload after any release change. The script uses a fixed file list, timestamps and permissions; compare extracted file names and contents as well when build environments differ.
+
+The source attachment must include `scripts/package.py`, the root manifest, every file referenced by its packaging file list and the PNG icons. A source archive of the pinned browser commit includes these. The mobile worktree and its dependencies are not needed to build browser packages.
+
+## Release maintenance checklist
+
+- [ ] Apply Relay branding to the extension itself and prepare the intended release version.
+- [ ] Confirm public support email and optional portfolio URL.
+- [ ] Review privacy text and store data disclosures against the actual package.
+- [ ] Update reviewer version, pinned source revision and archive filename.
+- [ ] Rebuild from the supplied source and compare with the upload.
+- [ ] Attach matching source and reproduction instructions.
+- [ ] Check listing screenshots and claims describe the submitted browser build.
+- [ ] After publishing, record the store URLs and replace temporary branch links where appropriate.
+
+## Policy references
+
+Checked 2026-12-21; recheck before submission because requirements can change.
+
+- [Mozilla source-code submission](https://extensionworkshop.com/documentation/publish/source-code-submission/)
+- [Mozilla add-on policies](https://extensionworkshop.com/documentation/publish/add-on-policies/)

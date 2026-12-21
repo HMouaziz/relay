@@ -18,9 +18,9 @@ The pinned icon is coloured and enabled on HTTPS YouTube pages (`youtube.com`, `
 
 No server, API key, or build step. The extension only accesses the current tab when invoked. It uses the browser’s configured download folder (or prompts if your browser is set to ask) and retrieves existing captions directly from YouTube. It does not send data to another service.
 
-## Appearance on Windows, macOS and Omarchy
+## Appearance on Windows, macOS and Linux
 
-Windows and macOS use browser-provided system colours, the system menu font and live light/dark changes without a helper. Windows forced-colour settings are respected. Controls retain the browser’s native corners, borders and interaction states; the browser owns the outer popup shape. Firefox additionally follows exposed browser popup colours and live theme changes, falling back to system colours when no complete palette is available. Chromium has no equivalent public theme-palette API. Exact OS accent colours may be limited by the browser; no Windows/macOS helper is installed. Only Omarchy receives Linux-specific integration; other Linux desktops are not supported release targets.
+Windows and macOS use browser-provided system colours, the system menu font and live light/dark changes without a helper. Windows forced-colour settings are respected. Controls retain the browser’s native corners, borders and interaction states; the browser owns the outer popup shape. Firefox additionally follows exposed browser popup colours and live theme changes, falling back to system colours when no complete palette is available. Chromium has no equivalent public theme-palette API. Exact OS accent colours may be limited by the browser; no Windows/macOS helper is installed. Other Linux distributions use the same browser/system appearance fallback. Omarchy adds optional exact local theme matching. Other distributions have not yet received native desktop acceptance testing.
 
 Build per-browser archives with `python3 scripts/package.py`. Firefox 140+ uses the Firefox archive; Chrome/Chromium requires 111+. See [platform installation and testing](PLATFORM-TESTING.md) for temporary Firefox installation and the platform test checklist.
 
@@ -38,7 +38,7 @@ Reload the extension in `chrome://extensions` after updating it. The popup reads
 
 The installer writes `~/.config/chromium/NativeMessagingHosts/local.omarchy.youtube_theme.json`. The bridge accepts only a fixed `get-theme` request and returns selected appearance values; it cannot execute requested commands or read requested paths. Access is restricted to this unpacked extension's ID. If you move the extension directory, update the registration for its new ID after inspecting the old manifest. A custom Chromium user-data directory can be specified with `--user-data-dir PATH`.
 
-On Omarchy, a missing or disconnected bridge restores browser system colours and shows a non-blocking notice; downloads still work. Windows/macOS never attempt the bridge or show this notice. Native messaging requires the additional `nativeMessaging` permission. To remove the integration, remove its single native-host registration file.
+On Linux, a missing or disconnected bridge quietly restores the browser palette (Firefox) or system colours (Chromium); downloads still work. Windows/macOS never attempt the bridge. Native messaging requires the additional `nativeMessaging` permission. To remove the integration, remove its single native-host registration file.
 
 Opening the popup immediately reads available languages and starts fetching the selected track. The default matches your browser’s preferred languages (including regional variants), preferring manual captions within a matching language. Without a match, it uses the first manual track, or the first available track. The popup shows receiving progress as YouTube sends captions, without displaying transcript text. **Download when ready** queues a save after the full response is validated; partial text is never downloaded. A temporary extension tab owns the file until the download finishes and closes automatically after the download completes. Keep that save tab open; cancelling or failing the save leaves a retry option there. Format changes reuse the loaded transcript. Changing language cancels the previous request; closing the popup discards its cache and attempts to cancel loading. Requests time out after 30 seconds.
 
@@ -62,4 +62,10 @@ node tests/platform.mjs
 python3 tests/theme_test.py
 ```
 
-See [release notes and planned improvements](RELEASE.md), [privacy](PRIVACY.md), and the [MIT licence](LICENSE).
+See [release notes and planned improvements](RELEASE.md), [store listing and submission reference](STORE-LISTING.md), [privacy](PRIVACY.md), and the [MIT licence](LICENSE).
+
+## Omarchy distribution model
+
+There is one extension per browser, not a separate Omarchy edition. Installing through the browser gives the same caption functionality on every desktop. Exact Omarchy theme matching requires the optional local read-only helper; a store extension cannot install that native executable or its registration itself.
+
+An Omarchy package is therefore optional convenience: install/register the helper and direct users to the ordinary browser listing. Prefer store-managed extension updates rather than a duplicate unpacked extension. A future Chromium helper package must register the actual Web Store extension ID with `native/install.py --browser chromium --extension-id ID`; Firefox uses the existing stable add-on ID. Do not assume the unpacked Chromium path-derived ID is the store ID. No Omarchy marketplace package is currently shipped.

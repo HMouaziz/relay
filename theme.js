@@ -23,19 +23,19 @@ export function applyTheme(theme, root = document.documentElement) {
 export async function followSystemTheme({api=browserApi,root=document.documentElement,indicator=document.getElementById('theme-status'),events=window,clock=globalThis} = {}) {
   let port, interval, deadline, browserDispose, disposed=false;
   const clear = () => {clock.clearInterval(interval);clock.clearTimeout(deadline);interval=deadline=undefined;};
-  const fallback = () => {
-    clear();resetTheme(root);
-    indicator.hidden=false;
-    indicator.textContent='Using system appearance. Omarchy theme bridge unavailable.';
+  const browserFallback = () => {
+    browserDispose?.();resetTheme(root);
+    browserDispose=followBrowserTheme({api,root,events});
+    indicator.hidden=true;indicator.textContent='';
   };
+  const fallback = () => {clear();browserFallback();};
   const dispose = () => {disposed=true;clear();browserDispose?.();port?.disconnect();};
   events.addEventListener('pagehide',dispose,{once:true});
-  resetTheme(root);indicator.hidden=true;
+  browserFallback();
   let platform;
   try {platform=await api.runtime.getPlatformInfo();} catch {return dispose;}
   if (disposed) return dispose;
   if (platform.os !== 'linux') {
-    browserDispose = followBrowserTheme({api,root,events});
     return dispose;
   }
   try {
@@ -48,8 +48,8 @@ export async function followSystemTheme({api=browserApi,root=document.documentEl
     port.onMessage.addListener(message=>{
       if(disposed)return;
       clock.clearTimeout(deadline);deadline=undefined;
-      if(applyTheme(message?.theme,root))indicator.hidden=true;
-      else {resetTheme(root);indicator.hidden=false;indicator.textContent='Using system appearance. Omarchy theme temporarily unavailable.';}
+      if(applyTheme(message?.theme,root)){browserDispose?.();browserDispose=undefined;indicator.hidden=true;}
+      else browserFallback();
     });
     port.onDisconnect.addListener(()=>{void api.runtime.lastError;if(!disposed)fallback();});
     interval=clock.setInterval(request,2000);request();
