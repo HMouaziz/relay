@@ -4,7 +4,7 @@ Relay is a personal utility by Halim Mouaziz, across Chromium, Firefox, Omarchy 
 
 - Product name: **Relay**. Use YouTube only as a description of the currently supported source.
 - Positioning: **Bring context to your AI chats, notes and research.** This describes export use, not an AI integration or summary service.
-- Logo: preserve the existing document/download artwork in `icons/transcript.svg` and its raster variants. Mobile launcher assets derive from it. Never substitute a generic caption or AI icon.
+- Logo: preserve the existing document/download artwork in `browser/icons/transcript.svg` and its raster variants. Mobile launcher assets derive from it. Never substitute a generic caption or AI icon.
 - Attribution: **By Halim Mouaziz**, quietly placed in the browser About area and mobile Settings.
 - Appearance: keep native platform controls and theme support. The sage logo is the stable visual anchor; it need not override browser/Omarchy accent colours. Mobile uses sage with light/dark contrast variants.
 - Labels: Caption language; Output format; Plain text (.txt), JSON (.json), SubRip (.srt), WebVTT (.vtt). CSV is currently mobile-only. Keep functional differences explicit.

@@ -21,8 +21,11 @@
 /mobile/app/android/
 /mobile/app/ios/
 # Browser code and development evidence are not part of the mobile build.
-/icons/
-/native/
+/browser/*
+!/browser/format.js
+/.local/
+/releases/
+/docs/
 /scripts/
 /tests/
 /*.html
@@ -30,7 +33,6 @@
 /*.md
 /*.json
 /*.js
-!/format.js
 /mobile/*.md
 /mobile/tests/
 /mobile/feasibility/test.mjs

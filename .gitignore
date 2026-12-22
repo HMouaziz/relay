@@ -8,3 +8,8 @@ node_modules/
 *.key
 *.crx
 dist/
+releases/
+.local/
+
+# Local compatibility link for the installed extension.
+/browser/dist

@@ -11,7 +11,7 @@ https://expo.dev/accounts/hmouaziz/projects/relay/builds/1f7c36b3-cb7b-4b60-892b
 
 Status: **build finished successfully**; installation/device acceptance pending.
 
-Local APK: `dist/relay-android-0.2.0-2.apk` (about 90 MB).
+Local APK: `releases/android/0.2.0/relay-android-0.2.0-2.apk` (about 90 MB).
 
 SHA-256: `3bc8c4d84e37bb56998c2290cfeefb5bc5642b0d742de6eadca73a10592e48c2`.
 
@@ -44,7 +44,7 @@ The repository-root `.easignore` excludes browser files, dependencies, developme
 
 A short centred confirmation replaces persistent Saved text. Native MediaStore and SAF name checks prevent repeated exports; legacy numbered names count as an existing file. Native operations are serialised to cover rapid repeated calls. No existing file is overwritten or deleted. Selected-directory failures remain actionable and never fall back elsewhere.
 
-Updated APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/f3f5eb6d-aed5-45e3-ac6d-73fef43f516d (0.2.1, versionCode 3, source `af6ab97`; same package/signing key). Status: **build succeeded**. Local APK: `dist/relay-android-0.2.1-3.apk`. SHA-256: `17b66de828961b911b520e221de84ef2a89298d23e59467503a1a94071891f08`. Install QR: `/tmp/relay-android-0.2.1-install.png`. Artifact integrity, package/version, embedded bundle and native `saveOnceAsync` presence verified. Device acceptance: default folder and custom folder, repeat tapping, app restart, existing 0.2.0 numbered exports, delete then retry, format/timestamp changes, and inaccessible folder. Downloads owned by other apps or left after uninstall may be invisible under scoped storage; no broad storage permission is requested. This does not change iOS Save to Files behaviour.
+Updated APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/f3f5eb6d-aed5-45e3-ac6d-73fef43f516d (0.2.1, versionCode 3, source `af6ab97`; same package/signing key). Status: **build succeeded**. Local APK: `releases/android/0.2.1/relay-android-0.2.1-3.apk`. SHA-256: `17b66de828961b911b520e221de84ef2a89298d23e59467503a1a94071891f08`. Install QR: `/tmp/relay-android-0.2.1-install.png`. Artifact integrity, package/version, embedded bundle and native `saveOnceAsync` presence verified. Device acceptance: default folder and custom folder, repeat tapping, app restart, existing 0.2.0 numbered exports, delete then retry, format/timestamp changes, and inaccessible folder. Downloads owned by other apps or left after uninstall may be invisible under scoped storage; no broad storage permission is requested. This does not change iOS Save to Files behaviour.
 
 ## 0.2.2 export feedback refinement
 
@@ -54,8 +54,8 @@ APK build: https://expo.dev/accounts/hmouaziz/projects/relay/builds/62891bc7-475
 
 ## 0.2.3 launcher padding
 
-Owner accepted the app functionality on 21 December 2026 and requested more space around the Android launcher logo. The adaptive foreground now uses the unchanged SVG at 85% of its previous scale, centred by artwork bounds. Background, package ID and signing credentials are retained. `python3 scripts/render-android-icon.py` reproduces it with librsvg. Build/device acceptance of the adjusted icon is pending.
+Owner accepted the app functionality on 21 December 2026 and requested more space around the Android launcher logo. The adaptive foreground now uses the unchanged SVG at 85% of its previous scale, centred by artwork bounds. Background, package ID and signing credentials are retained. `python3 scripts/render-android-icon.py` reproduces it with librsvg. Build completed; device acceptance of the adjusted icon is pending.
 
 The owner reported Play Protect's “hasn't seen an app for this developer before” warning. This is an unfamiliar-developer warning, not evidence of an unsigned APK. Retain the existing EAS-managed signing key for updates. Google Play Protect also scans apps distributed outside Google Play: https://support.google.com/googleplay/answer/2812853 . Developer registration and store review are separate and cannot guarantee removal of every sideload warning.
 
-0.2.3 APK build (versionCode 5, source `149afc0`): https://expo.dev/accounts/hmouaziz/projects/relay/builds/2510fb3b-4673-4364-a756-ccf302afbe79 . Build in progress; the earlier APK does not contain the icon change. Typecheck/lint and workbench fixture checks pass. The circular-mask before/after preview was visually inspected.
+0.2.3 APK build (versionCode 5, source `149afc0`): https://expo.dev/accounts/hmouaziz/projects/relay/builds/2510fb3b-4673-4364-a756-ccf302afbe79 . Build finished successfully. Local APK: `releases/android/0.2.3/relay-android-0.2.3-5.apk`. SHA-256: `88da13f097329b2f93f65cf26cfcfc4412e3939e1d8f95ecbdcc0e92fece4677`. ZIP integrity, embedded bundle and native save method verified. This APK has not yet been published as a GitHub release; the earlier APK does not contain the icon change. Typecheck/lint and workbench fixture checks pass. The circular-mask before/after preview was visually inspected.

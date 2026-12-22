@@ -1,10 +1,25 @@
 # Relay
 
-Bring YouTube captions to your AI chats, notes and research. By Halim Mouaziz.
+Bring YouTube captions to your AI chats, notes and research. By mouaziz.dev.
 
-The browser extension and mobile app share the Relay name and existing document/download logo. Browser controls follow the browser or optional Omarchy theme; mobile uses the logo’s sage accent. See [BRAND.md](BRAND.md).
+The browser extension and mobile app share the Relay name and existing document/download logo. Browser controls follow the browser or optional Omarchy theme; mobile uses the logo’s sage accent. See [brand guidelines](docs/BRAND.md).
 
 A small, MIT-licensed Chrome/Chromium and Firefox desktop extension that copies or saves YouTube captions as TXT, JSON, SRT, or VTT, with optional automatic Omarchy theme matching. Independent community project; not affiliated with YouTube or Omarchy.
+
+## Repository layout
+
+| Directory | Contents |
+| --- | --- |
+| [`browser/`](browser/) | Chromium-loadable extension source, icons, optional Omarchy helper and browser tests. |
+| [`mobile/`](mobile/) | Expo Android/iOS app, native download module and mobile tests. |
+| [`scripts/`](scripts/) | Reproducible browser packaging and Android icon rendering. |
+| [`docs/`](docs/) | Brand guidelines, platform testing and historical release notes. |
+| `releases/browser/<version>/` | Local browser ZIPs and matching source archives; ignored by Git. |
+| `releases/android/<version>/` | Local APKs and source archives; ignored by Git. |
+
+Both browser and mobile source are in this repository. Installable artifacts are published separately under [GitHub Releases](https://github.com/HMouaziz/relay/releases). The mobile app imports the shared export formatter from `browser/format.js`.
+
+On Hestia the canonical checkout is `/home/hm/Projects/relay`. Local-only workbench evidence, the original prototype and design references are retained under `.local/`, excluded from Git and mobile build uploads. See [repository maintenance](docs/REPOSITORY.md).
 
 ## Browser 1.5.2 prerelease
 
@@ -36,7 +51,7 @@ cd relay
 
 1. Open `chrome://extensions` in Chromium.
 2. Enable **Developer mode**.
-3. Choose **Load unpacked**, then select this directory.
+3. Choose **Load unpacked**, then select the `browser/` directory.
 4. Open a YouTube video, click the extension, choose a language and format, and download.
 
 The pinned icon is coloured and enabled on HTTPS YouTube pages (`youtube.com`, `www.youtube.com`, and `m.youtube.com`). Elsewhere the extension explicitly uses a grey icon and disables its action; clicking the disabled icon opens Chromium's extension menu. Pinning remains under your control. After updating, reload the extension in `chrome://extensions`.
@@ -47,16 +62,16 @@ No server, API key, or build step. The extension only accesses the current tab w
 
 Windows and macOS use browser-provided system colours, the system menu font and live light/dark changes without a helper. Windows forced-colour settings are respected. Controls retain the browser’s native corners, borders and interaction states; the browser owns the outer popup shape. Firefox additionally follows exposed browser popup colours and live theme changes, falling back to system colours when no complete palette is available. Chromium has no equivalent public theme-palette API. Exact OS accent colours may be limited by the browser; no Windows/macOS helper is installed. Other Linux distributions use the same browser/system appearance fallback. Omarchy adds optional exact local theme matching. Other distributions have not yet received native desktop acceptance testing.
 
-Build per-browser archives with `python3 scripts/package.py`. Firefox 140+ uses the Firefox archive; Chrome/Chromium requires 111+. See [platform installation and testing](PLATFORM-TESTING.md) for temporary Firefox installation and the platform test checklist.
+Build per-browser archives with `python3 scripts/package.py`; output goes to `releases/browser/<version>/`. Firefox 140+ uses the Firefox archive; Chrome/Chromium requires 111+. See [platform installation and testing](docs/PLATFORM-TESTING.md) for temporary Firefox installation and the platform test checklist.
 
 ### Follow the Omarchy theme
 
 Register the local theme bridge once using system Python 3.11 or later:
 
 ```bash
-python3 native/install.py --browser chromium
+python3 browser/native/install.py --browser chromium
 # Or, for Firefox:
-python3 native/install.py --browser firefox
+python3 browser/native/install.py --browser firefox
 ```
 
 Reload the extension in `chrome://extensions` after updating it. The popup reads the active Omarchy palette, fontconfig monospace family, and shell font size on opening and every two seconds while open. Light and dark themes are supported. The bridge exits when the popup closes; no daemon, hook, network service, or system-theme edits are needed.
@@ -78,19 +93,19 @@ Permissions: `activeTab` for the selected video, `scripting` to read its caption
 Requires Node.js and Python 3.11 or later. No dependency installation is needed.
 
 ```bash
-node tests/check.mjs
-node tests/failures.mjs
-node tests/toolbar.mjs
-node tests/progress.mjs
-node tests/popup.mjs
-node tests/platform.mjs
-python3 tests/theme_test.py
+node browser/tests/check.mjs
+node browser/tests/failures.mjs
+node browser/tests/toolbar.mjs
+node browser/tests/progress.mjs
+node browser/tests/popup.mjs
+node browser/tests/platform.mjs
+python3 browser/tests/theme_test.py
 ```
 
-See [release notes and planned improvements](RELEASE.md), [store listing and submission reference](STORE-LISTING.md), [privacy](PRIVACY.md), and the [MIT licence](LICENSE).
+See [release notes and planned improvements](docs/RELEASE.md), [store listing and submission reference](STORE-LISTING.md), [privacy](PRIVACY.md), and the [MIT licence](LICENSE).
 
 ## Omarchy distribution model
 
 There is one extension per browser, not a separate Omarchy edition. Installing through the browser gives the same caption functionality on every desktop. Exact Omarchy theme matching requires the optional local read-only helper; a store extension cannot install that native executable or its registration itself.
 
-An Omarchy package is therefore optional convenience: install/register the helper and direct users to the ordinary browser listing. Prefer store-managed extension updates rather than a duplicate unpacked extension. A future Chromium helper package must register the actual Web Store extension ID with `native/install.py --browser chromium --extension-id ID`; Firefox uses the existing stable add-on ID. Do not assume the unpacked Chromium path-derived ID is the store ID. No Omarchy marketplace package is currently shipped.
+An Omarchy package is therefore optional convenience: install/register the helper and direct users to the ordinary browser listing. Prefer store-managed extension updates rather than a duplicate unpacked extension. A future Chromium helper package must register the actual Web Store extension ID with `browser/native/install.py --browser chromium --extension-id ID`; Firefox uses the existing stable add-on ID. Do not assume the unpacked Chromium path-derived ID is the store ID. No Omarchy marketplace package is currently shipped.

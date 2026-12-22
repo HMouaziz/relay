@@ -1,6 +1,6 @@
 # Relay mobile interface
 
-Owner design accepted 2026-12-21. The mockup uses the previous name “Transcript Download”; the agreed cross-platform name is Relay. Preserve the existing document-and-download-arrow logo from `icons/transcript.svg` without redesigning it.
+Owner design accepted 2026-12-21. The mockup uses the previous name “Transcript Download”; the agreed cross-platform name is Relay. Preserve the existing document-and-download-arrow logo from `browser/icons/transcript.svg` without redesigning it.
 
 ## Product and layout
 
@@ -26,7 +26,7 @@ Settings: default format; optional text/CSV timestamps; preferred language (Auto
 
 ## Branding assets
 
-Header uses a copy of existing `icons/icon-128.png`. Launcher/adaptive assets are rasterizations of `icons/transcript.svg` with unchanged geometry, proportions and stroke colour, centred on square canvases with platform-safe padding. Feather icons are used only for interface controls, never as replacement branding. The launcher label/icon also supply Android's share-target identity after an APK rebuild.
+Header uses a copy of existing `browser/icons/icon-128.png`. Launcher/adaptive assets are rasterizations of `browser/icons/transcript.svg` with unchanged geometry, proportions and stroke colour, centred on square canvases with platform-safe padding. Feather icons are used only for interface controls, never as replacement branding. The launcher label/icon also supply Android's share-target identity after an APK rebuild.
 
 ## Acceptance evidence and limits
 

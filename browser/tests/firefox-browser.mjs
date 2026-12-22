@@ -4,7 +4,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawn,execFileSync} from 'node:child_process';
 import {mkdtemp,writeFile,readFile} from 'node:fs/promises';
-const root=fileURLToPath(new URL('..',import.meta.url));
+const root=fileURLToPath(new URL('../..',import.meta.url));
 const profile=await mkdtemp(join(tmpdir(),'transcript-firefox-'));
 execFileSync('python3',['-B',join(root,'scripts/package.py'),'--browser','firefox','--output',profile]);
 execFileSync('python3',['-B','-c',`

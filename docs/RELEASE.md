@@ -62,9 +62,9 @@ Controlled stream tests cover early UTF-8 previews, malformed final data, cancel
 Run the automated checks:
 
 ```sh
-node tests/check.mjs
-node tests/failures.mjs
-python3 tests/theme_test.py
+node browser/tests/check.mjs
+node browser/tests/failures.mjs
+python3 browser/tests/theme_test.py
 ```
 
 The live-browser checks were development smoke tests, not a portable CI suite. Failure cases above mostly use fixtures. They do not prove compatibility across YouTube clients, accounts, or video categories.

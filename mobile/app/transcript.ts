@@ -1,6 +1,6 @@
 import {youtubeLink} from '../feasibility/core.mjs';
 // The browser and mobile app deliberately use the same export implementation.
-import {formatTranscript, filename, timestamp} from '../../format.js';
+import {formatTranscript, filename, timestamp} from '../../browser/format.js';
 export type Segment={text:string;start:number;duration:number};
 export type Track={index:number;language:string;label:string;automatic:boolean};
 export type Transcript={videoId:string;title:string;language:string;selectedIndex:number;captionTracks:Track[];cues:Segment[]};

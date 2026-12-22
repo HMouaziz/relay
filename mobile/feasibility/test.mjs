@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {youtubeLink,initialPlayer,captionAddress,boundedText} from './core.mjs';
-import {formatTranscript,filename} from '../../format.js';
+import {formatTranscript,filename} from '../../browser/format.js';
 const id='M7lc1UVf-VE';
 for(const url of [`https://youtu.be/${id}?si=tracking`,`https://www.youtube.com/watch?v=${id}&list=ignored`,`https://m.youtube.com/shorts/${id}`,`https://youtube.com/live/${id}`])assert.deepEqual(youtubeLink(url),{id,url:`https://www.youtube.com/watch?v=${id}`});
 for(const url of [`http://youtube.com/watch?v=${id}`,`https://youtube.com.evil.test/watch?v=${id}`,`https://youtube.com@evil.test/watch?v=${id}`,`https://www.youtube.com:8443/watch?v=${id}`,'https://youtube.com/playlist?list=example','javascript:alert(1)','not a link'])assert.throws(()=>youtubeLink(url));

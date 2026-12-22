@@ -31,7 +31,7 @@ try{
  execFileSync('python3',['-B','-c',`
 import json,zipfile,sys,subprocess
 from pathlib import Path
-folder=Path(sys.argv[1]);base=json.loads(Path('manifest.json').read_text())
+folder=Path(sys.argv[1]);base=json.loads(Path('browser/manifest.json').read_text())
 for browser in ['chromium','firefox']:
  p=next(folder.glob('*'+browser+'*.zip'));first=p.read_bytes()
  with zipfile.ZipFile(p) as z:
@@ -46,7 +46,7 @@ for browser in ['chromium','firefox']:
   else: assert m==base
  subprocess.run([sys.executable,'-B','scripts/package.py','--browser',browser,'--output',str(folder)],check=True,capture_output=True)
  assert p.read_bytes()==first
-preview=json.loads(subprocess.check_output([sys.executable,'-B','native/install.py','--browser','firefox','--dry-run']))
+preview=json.loads(subprocess.check_output([sys.executable,'-B','browser/native/install.py','--browser','firefox','--dry-run']))
 assert preview['manifest']['allowed_extensions']==['transcript-download@hmouaziz.github.io']
 assert 'allowed_origins' not in preview['manifest']
 assert '.mozilla/native-messaging-hosts/' in preview['destination']

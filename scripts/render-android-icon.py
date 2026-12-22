@@ -7,7 +7,7 @@ import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
-logo = ET.fromstring((ROOT / 'icons/transcript.svg').read_text())
+logo = ET.fromstring((ROOT / 'browser/icons/transcript.svg').read_text())
 # A 544px viewport is 15% smaller than the previous 640px placement.
 # Offset compensates for the artwork's asymmetric bounding box (the arrow).
 logo.set('x', '225')

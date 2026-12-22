@@ -2,7 +2,7 @@
 # Linux native shell timing is not Windows/macOS validation.
 import socket,json,subprocess,tempfile,time,os,zipfile
 from pathlib import Path
-repo=Path(__file__).resolve().parents[1];p=Path(tempfile.mkdtemp(prefix='popup-native-'))
+repo=Path(__file__).resolve().parents[2];p=Path(tempfile.mkdtemp(prefix='popup-native-'))
 subprocess.run(['python3','-B',str(repo/'scripts/package.py'),'--browser','firefox','--output',str(p)],check=True,capture_output=True)
 with zipfile.ZipFile(next(p.glob('*.zip'))) as z:d={n:z.read(n) for n in z.namelist()}
 m=json.loads(d['manifest.json']);m['background']['scripts'].append('test-open.js');d['manifest.json']=json.dumps(m).encode();d['test-open.js']=b"setTimeout(async()=>{const [tab]=await browser.tabs.query({active:true,currentWindow:true});await browser.action.enable(tab.id);await browser.action.setPopup({tabId:tab.id,popup:'popup.html'});await browser.action.openPopup();},1500);"
