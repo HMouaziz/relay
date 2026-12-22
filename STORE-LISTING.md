@@ -45,13 +45,16 @@ Relay by mouaziz.dev. Not affiliated with or endorsed by YouTube or Google.
 | Field | Content |
 | --- | --- |
 | Distribution | On this site |
+| Contributions URL | Blank |
 | Categories | Download Management; Photos, Music & Videos |
 | Source code processing | Yes |
 | Extension package | `releases/browser/1.5.3/relay-firefox-1.5.3.zip` |
 | Source code attachment | `releases/browser/1.5.3/relay-browser-source-1.5.3.zip` |
 | Icon | `browser/icons/icon-128.png` |
 | Screenshot 1 | `docs/store-assets/firefox/01-ready.png` |
+| Screenshot 1 caption | Copy or download YouTube captions for your AI chats, notes and research. |
 | Screenshot 2 | `docs/store-assets/firefox/02-formats.png` |
+| Screenshot 2 caption | Export captions as plain text, JSON, SRT or VTT to suit your workflow. |
 
 ### Notes to reviewer
 
