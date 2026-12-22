@@ -63,6 +63,12 @@ Caption requests go directly to YouTube. Transcripts are processed locally, with
 Free and open source under the MIT licence.
 Relay by mouaziz.dev. Not affiliated with or endorsed by YouTube or Google.
 
+## Prepared graphics
+
+Upload-ready files and their dimensions are listed in [docs/store-assets/README.md](docs/store-assets/README.md). Chrome and Firefox screenshots use their respective owner-supplied Windows captures. The full original captures stay local under `.local/references/store-screenshots/`; only popup crops appear in the published layouts.
+
+The owner’s Chrome dashboard was still on **1.5.2** when these fields were recorded. Upload the 1.5.3 Chromium ZIP to update the version and shared manifest summary. Screenshots were supplied by the owner; their exact installed version was not independently verified. Do not claim that a screenshot proves a specific package version.
+
 ## Shared screenshot and branding brief
 
 Use the same Relay logo and publisher identity in both listings. Keep actual application screenshots specific to the browser being listed. Do not use mobile screenshots to advertise browser features.
@@ -71,7 +77,7 @@ Suggested captures: a completed transcript in light and dark appearance, with a 
 
 Store icon: `browser/icons/icon-128.png`. Source artwork: `browser/icons/transcript.svg`. Generate all browser/mobile variants with `python3 scripts/render-icons.py`.
 
-Chrome requires a 128 × 128 icon and at least one 1280 × 800 or 640 × 400 screenshot, with up to five screenshots. Promotional video and tiles are optional; tile sizes are 440 × 280 and 1400 × 560. Use the Firefox dashboard's current image constraints for its uploads; do not assume Chrome's dimensions are mandatory there.
+Chrome requires a 128 × 128 icon and at least one 1280 × 800 or 640 × 400 screenshot, with up to five screenshots. Promotional video and tiles are optional; tile sizes are 440 × 280 and 1400 × 560. Firefox accepts PNG or JPG, with a maximum/recommended canvas of 2400 × 1800 according to the supplied dashboard. Our Firefox layouts are 1280 × 960 (4:3, within that limit), avoiding unnecessary enlargement of the supplied capture. Chrome screenshot and promo exports are 24-bit RGB PNGs without alpha.
 
 ## Firefox-only fields
 
@@ -93,6 +99,10 @@ Firefox's packaged manifest declares browsingActivity and websiteContent transmi
 - Mature content: **No** — this is a general-purpose caption utility.
 - Official URL: **https://mouaziz.dev**, after verifying ownership. Until then, use the ordinary homepage field and publisher display name.
 - Use the shared detailed description above; name and short description come from the package manifest.
+- Global promo video: leave blank unless a real product demo is available.
+- Item support: enable it and monitor incoming support requests.
+- Visibility: use Public for the intended public launch; Draft is the current submission state, not evidence of publication.
+- If Official URL shows no registered URLs, leave it unset until domain verification. The ordinary Homepage and Support URL fields can still be supplied.
 
 ### Single purpose — paste
 
@@ -126,6 +136,39 @@ For this implementation, disclose **Web history** (tab/video URLs) and **Website
 Tab URLs are examined locally for toolbar availability. Selected video/caption requests go to YouTube; captions remain local until the user copies or downloads them. Relay has no developer-operated collection endpoint, tracking or sale of data. The browser may attach its existing YouTube session to the primary request; Relay does not read/export cookie values or collect passwords. Do not claim there are no data transmissions.
 
 The three certifications about no prohibited sale/transfer, no unrelated use/transfer, and no use for creditworthiness or lending apply to the current implementation. Read the actual dashboard wording before affirming them and revisit these answers when implementation changes.
+
+### Chrome field limits and test instructions
+
+Recorded from the owner’s dashboard:
+
+| Field | Maximum characters |
+| --- | --- |
+| Description | 16,000 |
+| Single purpose | 1,000 |
+| Each permission justification | 1,000 |
+| Homepage / support / privacy policy URL | 2,048 each |
+| Test username / password | 100 each |
+| Additional test instructions | 500 |
+
+Credentials: leave Username and Password empty. Relay does not require its own account. Do not provide personal YouTube credentials.
+
+Paste this into **Additional instructions** (rather than the longer shared reviewer notes):
+
+> Open a public YouTube video with captions. Click Relay, wait for Transcript ready, then test Copy and Download in TXT, JSON, SRT and VTT. Change caption language if another track is available. Downloads follow browser settings; a temporary save tab closes on completion. No Relay account, login or payment is needed. The optional Omarchy theme helper is not required. Missing captions and request failures appear in the popup.
+
+Data categories for this implementation:
+
+- [x] Web history — local tab/video URL handling.
+- [x] Website content — video metadata and captions.
+- [ ] Personally identifiable information.
+- [ ] Health information.
+- [ ] Financial and payment information.
+- [ ] Authentication information — no passwords or cookie values are read/exported; the browser may attach the existing YouTube session to requests as described in the privacy policy.
+- [ ] Personal communications.
+- [ ] Location — no location feature or IP lookup; ordinary direct requests expose network metadata to YouTube.
+- [ ] User activity — no click, scroll, keystroke or interaction logging.
+
+These answers describe current functionality, not speculative future features. Revisit them before adding data handling. The three policy certifications above must be checked only after the publisher has reviewed and can affirm the statements.
 
 ## Shared reviewer notes — paste into either store
 
@@ -186,3 +229,5 @@ Checked 2026-12-22:
 - [Chrome local-data disclosures](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq)
 - [Mozilla source submission](https://extensionworkshop.com/documentation/publish/source-code-submission/)
 - [Mozilla add-on policies](https://extensionworkshop.com/documentation/publish/add-on-policies/)
+
+- [Chrome listing quality guidance](https://developer.chrome.com/docs/webstore/best-listing)
