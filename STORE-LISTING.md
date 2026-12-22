@@ -43,6 +43,98 @@ Caption requests go directly to YouTube. Transcripts are processed locally, with
 
 Free and open source. Relay by mouaziz.dev. Not affiliated with or endorsed by YouTube or Google.
 
+## Chrome Web Store — 1.5.2
+
+Upload: `releases/browser/1.5.2/relay-chromium-1.5.2.zip`. Do not upload the Firefox or source archive as the Chrome extension package.
+
+### Product details
+
+- Name: **Relay** (taken from the uploaded manifest).
+- Publisher: **mouaziz.dev**.
+- Recommended category: **Tools**.
+- Language: **English**.
+- Mature content: **No**; Relay is a general-purpose caption utility.
+- Licence: **MIT**.
+- Homepage: **https://github.com/HMouaziz/relay** until the portfolio has a Relay product page; then use that page on **https://mouaziz.dev**.
+- Publisher website / official URL: **https://mouaziz.dev**; select as an official URL only after domain verification.
+- Support URL: **https://github.com/HMouaziz/relay/issues**.
+- Support email: **relay@mouaziz.dev** (test the inbox before publication).
+- Privacy policy: **https://github.com/HMouaziz/relay/blob/main/PRIVACY.md**.
+
+Short description already supplied by the 1.5.2 manifest:
+
+> Bring YouTube captions to your AI chats, notes and research. Export text, JSON or subtitles.
+
+### Detailed description — paste into Chrome
+
+Copy or download YouTube captions for your AI chats, notes and research.
+
+Relay turns a video's existing captions into useful text or subtitle files. Open a YouTube video, click Relay, choose a caption language and format, then copy the transcript or download it.
+
+- Copy or download plain text (.txt), JSON (.json), SubRip (.srt) or WebVTT (.vtt).
+- Choose from the video's available caption languages, with an initial selection based on your browser preferences.
+- Save using your browser's normal download settings.
+- Use a compact interface that follows the browser's light or dark appearance.
+- Add exact Omarchy theme matching with the optional local helper.
+
+Paste the result into your preferred AI chat, keep it as research material or use it in a subtitle workflow. Relay does not send transcripts to an AI service automatically.
+
+Relay downloads existing captions; it does not transcribe audio or generate summaries. Availability depends on the video, and automatic captions may contain mistakes.
+
+Caption requests go directly to YouTube. Transcripts are processed locally, with no developer-operated backend, analytics or advertising. No Relay account or subscription is required.
+
+Free and open source under the MIT licence.
+Relay by mouaziz.dev. Not affiliated with or endorsed by YouTube or Google.
+
+### Privacy practices — single purpose
+
+> Retrieve existing captions from the YouTube video the user opens and let the user copy or download them as text, JSON or subtitle files.
+
+### Permission justifications — paste into the corresponding fields
+
+| Permission | Justification |
+| --- | --- |
+| activeTab | Grants temporary access to the selected YouTube tab when the user invokes Relay, so it can read the video's caption metadata and retrieve the selected captions without persistent site access. |
+| scripting | Runs packaged extension functions in the invoked YouTube tab to read video and caption metadata and retrieve caption data. No downloaded executable code is injected. |
+| downloads | Saves the user-requested transcript file through Chrome's download manager and monitors that download until completion so its temporary file URL can be safely released. |
+| tabs | Reads tab URLs on navigation, tab switching and startup to enable the Relay action on supported YouTube pages and disable it elsewhere. These checks are local; Relay does not retain a browsing log or send these URLs to the developer. |
+| nativeMessaging | Communicates with an optional, separately installed local Omarchy appearance helper to read colours and font settings. It is not needed for caption retrieval, and no transcript data is sent to the helper. Windows and macOS do not use it. |
+| declarativeContent | Removes persisted toolbar visibility rules left by earlier unpacked versions, preventing those rules from overriding the current explicit enabled/disabled state. Version 1.5.2 uses it for this legacy cleanup only. |
+
+Maintainer note: the `declarativeContent` explanation describes the actual submitted package. Its legacy-only role may attract a minimum-permissions question for a first store release. Do not claim it is needed to extract captions; removing it would require a separately reviewed package change, not a listing edit.
+
+### Remote code
+
+Select **No, I am not using remote code**.
+
+Explanation, if requested:
+
+> All executable JavaScript is included in the extension package. YouTube responses are parsed as video metadata and caption data; they are not evaluated as executable code.
+
+### Data usage
+
+For this implementation, disclose **Web history** (tab/video URLs) and **Website content** (video metadata and captions). This is a mapping of the code's behaviour to the dashboard categories, not a claim that the developer receives this data. Chrome's disclosure rules also cover local processing.
+
+Tab URLs are examined locally for toolbar availability. Selected video/caption requests go to YouTube; captions remain local until the user copies or downloads them. Relay has no developer-operated collection endpoint, tracking or sale of data. The browser may attach its existing YouTube session to the primary request; Relay does not read/export cookie values or collect passwords. Do not describe the extension as making no data transmissions.
+
+The three data-use certifications about no prohibited sale/transfer, no unrelated use/transfer, and no use for creditworthiness or lending apply to the current implementation. Read the dashboard wording before affirming them; update these notes if the implementation changes.
+
+### Reviewer testing notes
+
+> Open a public YouTube video with captions and invoke Relay. Select a language and TXT, JSON, SRT or VTT. Copy writes the completed transcript in the selected format; Download saves through Chrome's normal download settings. A temporary extension tab keeps the download alive and closes after successful completion. Missing captions and request failures are shown in the popup. No Relay login or payment is required.
+>
+> Caption requests go directly to YouTube. The primary request may use the existing YouTube session. An empty primary response can trigger an alternate player request with credentials omitted. No developer-operated service receives the transcript.
+>
+> The Omarchy native helper is optional and is not bundled in the browser ZIP. Caption retrieval, copying and downloading work without it. Other desktop environments use browser-provided system appearance.
+
+### Store graphics
+
+- Existing 128 × 128 icon: `browser/icons/icon-128.png`.
+- Supply at least one actual browser screenshot at 1280 × 800 or 640 × 400; up to five are supported. Use the submitted version and exclude personal browsing information.
+- Promotional video and promotional tiles are optional. Tile sizes, if used: 440 × 280 (small) and 1400 × 560 (marquee).
+
+Chrome references checked 2026-12-22: [listing fields and graphics](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), [categories](https://developer.chrome.com/docs/webstore/best-practices#choose-your-extensions-category-well), [privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy), [local-data disclosures](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq).
+
 ## Firefox categories
 
 - [x] Download Management
