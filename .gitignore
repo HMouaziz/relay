@@ -8,7 +8,7 @@ node_modules/
 *.key
 *.crx
 dist/
-releases/
+/releases/
 .local/
 
 # Local compatibility link for the installed extension.

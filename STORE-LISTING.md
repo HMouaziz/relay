@@ -1,71 +1,48 @@
-# Relay — store listing and submission reference
+# Relay — shared browser-store listing
 
-Last updated: 2026-12-22.
+Maintained source for Firefox Add-ons and Chrome Web Store. Last updated: 2026-12-22.
 
-This is the maintained source for browser-store listing copy and reviewer information. Update it whenever the product name, supported features, permissions, privacy behaviour, support details or release build changes. Keep claims specific to the browser extension; mobile-only features and planned lyrics support are not current extension features.
+Use the common copy below for both stores. Platform-specific fields and reviewer details follow it. Update this file when features, permissions, appearance, privacy, contacts or release artifacts change. Mobile-only CSV, native sharing, planned lyrics support and audio transcription are not browser features.
 
-## Submission status
+## Release and publisher
 
-- Public name: **Relay**.
-- Publisher / developer display name: **mouaziz.dev**.
-- Product attribution: **Relay by mouaziz.dev**.
-- Current release candidate: **1.5.2**, named **Relay** in the manifest and interface. GitHub prerelease, owner accepted for marketplace submission on 21 December 2026. A new macOS test was explicitly skipped. Store review/approval remains pending.
-- Previous hardware-tested package: **1.3.9**, source `250863eedd1dbdd8c7cae7e45c9299a739839b30`. The prior 1.4.0 packages are recorded in docs/releases/BROWSER-RELEASE-1.4.0.md; the current candidate is described in docs/releases/BROWSER-RELEASE-1.5.2.md.
-- Support email: **relay@mouaziz.dev** (owner-confirmed address; shared inbox creation and delivery test pending).
-- Publisher website: **https://mouaziz.dev**.
-- Issue tracker: **https://github.com/HMouaziz/relay/issues**.
-- Privacy policy wording now covers both browsers.
-- Store publication and approval are not complete.
+| Field | Shared value |
+| --- | --- |
+| Product name | Relay |
+| Publisher | mouaziz.dev |
+| Attribution | Relay by mouaziz.dev |
+| Publisher mark | /// mouaziz.dev |
+| Source | https://github.com/HMouaziz/relay |
+| Publisher website | https://mouaziz.dev |
+| Support email | relay@mouaziz.dev |
+| Support URL | https://github.com/HMouaziz/relay/issues |
+| Product homepage | https://github.com/HMouaziz/relay until a Relay page is published on mouaziz.dev |
+| Privacy policy | https://github.com/HMouaziz/relay/blob/main/PRIVACY.md |
+| Licence | MIT — see [LICENSE](LICENSE) |
+| Listing language | English |
+| Price | Free; no Relay account or subscription |
+| Current prepared browser version | 1.5.3 — corrected arrow artwork; retrieval/UI logic unchanged |
 
-## Publisher identity
+Use mouaziz.dev publicly, not a personal-name byline. Verify delivery and replies from the support inbox before publication; setup has not yet been confirmed here. Store acceptance/publication is not established by a GitHub release.
 
-Use **mouaziz.dev** as the public publisher across browser-store listings. The shared publisher mark is **/// mouaziz.dev**; Relay retains its own name and logo. Public attribution should read **Relay by mouaziz.dev**, without a personal-name byline. GitHub remains **@hmouaziz**.
+### Upload files
 
-## Summary
+| Destination | Local file relative to repository root |
+| --- | --- |
+| Chrome Web Store | `releases/browser/1.5.3/relay-chromium-1.5.3.zip` |
+| Firefox Add-ons | `releases/browser/1.5.3/relay-firefox-1.5.3.zip` |
+| Firefox source attachment | `releases/browser/1.5.3/relay-browser-source-1.5.3.zip` |
+| Optional Omarchy helper, distributed on GitHub only | `releases/browser/1.5.3/relay-omarchy-helper-1.5.3.zip` |
+
+Do not upload a source archive or the helper as a browser extension. Existing 1.5.2 release assets remain unchanged. If a store submission is still on 1.5.2, use that version's matching source and [historical reproduction instructions](docs/releases/BROWSER-RELEASE-1.5.2.md); do not attach 1.5.3 source to 1.5.2 binaries. The 1.5.2 source layout builds to `dist/`; 1.5.3 uses the current layout below.
+
+## Shared short description
 
 Copy or download YouTube captions as text or subtitles, ready for your AI chats, notes and research.
 
-## Description
+Firefox: paste this as the summary. Chrome: its short description comes from the uploaded manifest; version 1.5.3 uses this same wording.
 
-Bring context to your AI with Relay.
-
-Relay copies or downloads existing captions from YouTube videos so you can add them to an AI conversation, keep research material or work with subtitles.
-
-- Copy or download plain text, SRT, VTT or JSON.
-- Choose from the video’s available caption languages.
-- Start with a language selected from your browser preferences.
-- Save through your browser’s normal download settings.
-- Follow your browser’s appearance, with optional Omarchy theme integration.
-
-Relay retrieves existing captions; it does not generate transcripts, download video or produce AI summaries. Caption availability depends on the video, and automatic captions may contain mistakes. Files are not automatically sent to an AI service.
-
-Caption requests go directly to YouTube. Transcripts are processed locally, with no developer-operated backend, analytics or advertising.
-
-Free and open source. Relay by mouaziz.dev. Not affiliated with or endorsed by YouTube or Google.
-
-## Chrome Web Store — 1.5.2
-
-Upload: `releases/browser/1.5.2/relay-chromium-1.5.2.zip`. Do not upload the Firefox or source archive as the Chrome extension package.
-
-### Product details
-
-- Name: **Relay** (taken from the uploaded manifest).
-- Publisher: **mouaziz.dev**.
-- Recommended category: **Tools**.
-- Language: **English**.
-- Mature content: **No**; Relay is a general-purpose caption utility.
-- Licence: **MIT**.
-- Homepage: **https://github.com/HMouaziz/relay** until the portfolio has a Relay product page; then use that page on **https://mouaziz.dev**.
-- Publisher website / official URL: **https://mouaziz.dev**; select as an official URL only after domain verification.
-- Support URL: **https://github.com/HMouaziz/relay/issues**.
-- Support email: **relay@mouaziz.dev** (test the inbox before publication).
-- Privacy policy: **https://github.com/HMouaziz/relay/blob/main/PRIVACY.md**.
-
-Short description already supplied by the 1.5.2 manifest:
-
-> Bring YouTube captions to your AI chats, notes and research. Export text, JSON or subtitles.
-
-### Detailed description — paste into Chrome
+## Shared detailed description — paste into either store
 
 Copy or download YouTube captions for your AI chats, notes and research.
 
@@ -74,8 +51,8 @@ Relay turns a video's existing captions into useful text or subtitle files. Open
 - Copy or download plain text (.txt), JSON (.json), SubRip (.srt) or WebVTT (.vtt).
 - Choose from the video's available caption languages, with an initial selection based on your browser preferences.
 - Save using your browser's normal download settings.
-- Use a compact interface that follows the browser's light or dark appearance.
-- Add exact Omarchy theme matching with the optional local helper.
+- Use a compact interface that follows your browser's light or dark appearance.
+- Add exact Omarchy theme matching with the optional local helper available from the GitHub releases.
 
 Paste the result into your preferred AI chat, keep it as research material or use it in a subtitle workflow. Relay does not send transcripts to an AI service automatically.
 
@@ -86,11 +63,42 @@ Caption requests go directly to YouTube. Transcripts are processed locally, with
 Free and open source under the MIT licence.
 Relay by mouaziz.dev. Not affiliated with or endorsed by YouTube or Google.
 
-### Privacy practices — single purpose
+## Shared screenshot and branding brief
 
-> Retrieve existing captions from the YouTube video the user opens and let the user copy or download them as text, JSON or subtitle files.
+Use the same Relay logo and publisher identity in both listings. Keep actual application screenshots specific to the browser being listed. Do not use mobile screenshots to advertise browser features.
 
-### Permission justifications — paste into the corresponding fields
+Suggested captures: a completed transcript in light and dark appearance, with a readable video title, available caption language, format, Copy and Download controls. Use the same public video/language across browsers. Optional Omarchy captures show the same popup under two different palettes. Avoid personal tabs, account details and bookmarks. Keep original captures before adding explanatory framing.
+
+Store icon: `browser/icons/icon-128.png`. Source artwork: `browser/icons/transcript.svg`. Generate all browser/mobile variants with `python3 scripts/render-icons.py`.
+
+Chrome requires a 128 × 128 icon and at least one 1280 × 800 or 640 × 400 screenshot, with up to five screenshots. Promotional video and tiles are optional; tile sizes are 440 × 280 and 1400 × 560. Use the Firefox dashboard's current image constraints for its uploads; do not assume Chrome's dimensions are mandatory there.
+
+## Firefox-only fields
+
+Categories:
+
+- [x] Download Management
+- [x] Photos, Music & Videos
+
+Leave other categories unchecked. Use the shared summary, description, support details, MIT licence and privacy-policy URL above.
+
+**Source-code processing question: Yes.** The Python packager generates the Firefox manifest. JavaScript remains readable and unbundled, but the manifest is processed. Attach the matching source ZIP and the reproduction instructions below.
+
+Firefox's packaged manifest declares browsingActivity and websiteContent transmission to YouTube. No developer-operated collection endpoint exists. Firefox additionally uses the `theme` permission and omits Chromium's `declarativeContent` permission.
+
+## Chrome-only fields
+
+- Recommended category: **Tools**.
+- Language: **English**.
+- Mature content: **No** — this is a general-purpose caption utility.
+- Official URL: **https://mouaziz.dev**, after verifying ownership. Until then, use the ordinary homepage field and publisher display name.
+- Use the shared detailed description above; name and short description come from the package manifest.
+
+### Single purpose — paste
+
+Retrieve existing captions from the YouTube video the user opens and let the user copy or download them as text, JSON or subtitle files.
+
+### Permission justifications — paste each into its corresponding field
 
 | Permission | Justification |
 | --- | --- |
@@ -99,120 +107,82 @@ Relay by mouaziz.dev. Not affiliated with or endorsed by YouTube or Google.
 | downloads | Saves the user-requested transcript file through Chrome's download manager and monitors that download until completion so its temporary file URL can be safely released. |
 | tabs | Reads tab URLs on navigation, tab switching and startup to enable the Relay action on supported YouTube pages and disable it elsewhere. These checks are local; Relay does not retain a browsing log or send these URLs to the developer. |
 | nativeMessaging | Communicates with an optional, separately installed local Omarchy appearance helper to read colours and font settings. It is not needed for caption retrieval, and no transcript data is sent to the helper. Windows and macOS do not use it. |
-| declarativeContent | Removes persisted toolbar visibility rules left by earlier unpacked versions, preventing those rules from overriding the current explicit enabled/disabled state. Version 1.5.2 uses it for this legacy cleanup only. |
+| declarativeContent | Removes persisted toolbar visibility rules left by earlier unpacked versions, preventing those rules from overriding the current explicit enabled/disabled state. Relay uses it for this legacy cleanup only. |
 
-Maintainer note: the `declarativeContent` explanation describes the actual submitted package. Its legacy-only role may attract a minimum-permissions question for a first store release. Do not claim it is needed to extract captions; removing it would require a separately reviewed package change, not a listing edit.
+Maintainer note: the legacy-only `declarativeContent` permission may attract a minimum-permissions question for a first store release. Do not claim it is needed to retrieve captions. Removing it requires a separately checked package change.
 
 ### Remote code
 
 Select **No, I am not using remote code**.
 
-Explanation, if requested:
+Explanation if requested:
 
-> All executable JavaScript is included in the extension package. YouTube responses are parsed as video metadata and caption data; they are not evaluated as executable code.
+All executable JavaScript is included in the extension package. YouTube responses are parsed as video metadata and caption data; they are not evaluated as executable code.
 
 ### Data usage
 
-For this implementation, disclose **Web history** (tab/video URLs) and **Website content** (video metadata and captions). This is a mapping of the code's behaviour to the dashboard categories, not a claim that the developer receives this data. Chrome's disclosure rules also cover local processing.
+For this implementation, disclose **Web history** (tab/video URLs) and **Website content** (video metadata and captions). This maps the implementation to the dashboard categories; it does not mean the developer receives the data. Chrome's disclosure rules also cover local processing.
 
-Tab URLs are examined locally for toolbar availability. Selected video/caption requests go to YouTube; captions remain local until the user copies or downloads them. Relay has no developer-operated collection endpoint, tracking or sale of data. The browser may attach its existing YouTube session to the primary request; Relay does not read/export cookie values or collect passwords. Do not describe the extension as making no data transmissions.
+Tab URLs are examined locally for toolbar availability. Selected video/caption requests go to YouTube; captions remain local until the user copies or downloads them. Relay has no developer-operated collection endpoint, tracking or sale of data. The browser may attach its existing YouTube session to the primary request; Relay does not read/export cookie values or collect passwords. Do not claim there are no data transmissions.
 
-The three data-use certifications about no prohibited sale/transfer, no unrelated use/transfer, and no use for creditworthiness or lending apply to the current implementation. Read the dashboard wording before affirming them; update these notes if the implementation changes.
+The three certifications about no prohibited sale/transfer, no unrelated use/transfer, and no use for creditworthiness or lending apply to the current implementation. Read the actual dashboard wording before affirming them and revisit these answers when implementation changes.
 
-### Reviewer testing notes
+## Shared reviewer notes — paste into either store
 
-> Open a public YouTube video with captions and invoke Relay. Select a language and TXT, JSON, SRT or VTT. Copy writes the completed transcript in the selected format; Download saves through Chrome's normal download settings. A temporary extension tab keeps the download alive and closes after successful completion. Missing captions and request failures are shown in the popup. No Relay login or payment is required.
->
-> Caption requests go directly to YouTube. The primary request may use the existing YouTube session. An empty primary response can trigger an alternate player request with credentials omitted. No developer-operated service receives the transcript.
->
-> The Omarchy native helper is optional and is not bundled in the browser ZIP. Caption retrieval, copying and downloading work without it. Other desktop environments use browser-provided system appearance.
+This extension retrieves existing YouTube captions and copies or downloads TXT, JSON, SRT or VTT. It does not generate captions or summaries.
 
-### Store graphics
+To test, open a public YouTube video with captions, invoke Relay, select a caption language and output format, then Copy or Download. Copy requires completed retrieval and an explicit click. Download uses the browser's normal save settings; a temporary extension tab owns the file until completion and then closes. Missing captions and retrieval failures are shown in the popup. No Relay login or payment is required.
 
-- Existing 128 × 128 icon: `browser/icons/icon-128.png`.
-- Supply at least one actual browser screenshot at 1280 × 800 or 640 × 400; up to five are supported. Use the submitted version and exclude personal browsing information.
-- Promotional video and promotional tiles are optional. Tile sizes, if used: 440 × 280 (small) and 1400 × 560 (marquee).
+Requests go directly to YouTube over HTTPS using its internal player/caption endpoints. The primary request may use the existing YouTube session. An empty primary response can trigger an alternate player request with credentials omitted. No developer-operated service receives the transcript.
 
-Chrome references checked 2026-12-22: [listing fields and graphics](https://developer.chrome.com/docs/webstore/cws-dashboard-listing), [categories](https://developer.chrome.com/docs/webstore/best-practices#choose-your-extensions-category-well), [privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy), [local-data disclosures](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq).
+The Omarchy appearance helper is optional, installed separately and not included in the browser ZIP. Caption retrieval, copying and downloading work without it. Other desktop environments use browser-provided system appearance.
 
-## Firefox categories
+All executable JavaScript is supplied as readable source. There is no minification, bundling, transpilation or remote executable code. The Python packaging script generates the per-browser manifest and copies runtime files unchanged.
 
-- [x] Download Management
-- [x] Photos, Music & Videos
+### Firefox reviewer addendum
 
-Leave the other categories, including “My add-on doesn't fit into any of the categories”, unchecked.
+The Firefox package uses `theme` to read its browser palette and follow changes; it never changes the browser theme. The nativeMessaging permission supports the optional local Omarchy helper. Firefox's data declarations describe the video/caption requests to YouTube, not developer telemetry.
 
-## Support
+### Source reproduction — version 1.5.3
 
-- **Email:** relay@mouaziz.dev — create and test the shared inbox before publication.
-- **Website:** https://mouaziz.dev
-- **Issue tracker:** https://github.com/HMouaziz/relay/issues
+Use `relay-browser-source-1.5.3.zip` from the matching [GitHub release](https://github.com/HMouaziz/relay/releases/tag/v1.5.3), or check out tag `v1.5.3`. Extract it and run from the repository root with Python 3 (no third-party Python packages, Node dependencies or network access required):
 
-## Licence
+```sh
+python3 scripts/package.py --browser firefox
+# For Chromium:
+python3 scripts/package.py --browser chromium
+```
 
-**MIT**. See [LICENSE](LICENSE), included in both browser packages.
+Outputs:
 
-## Privacy policy
+- `releases/browser/1.5.3/relay-firefox-1.5.3.zip`
+- `releases/browser/1.5.3/relay-chromium-1.5.3.zip`
 
-Canonical repository document: [PRIVACY.md](PRIVACY.md).
+Compare with the matching release checksums. The source attachment includes `browser/`, `scripts/package.py`, LICENSE and PRIVACY.md. Mobile dependencies and local `.local/` files are not needed or included. The icon PNGs are supplied in the source archive; packaging does not rerender them or require librsvg.
 
-Current public link:
-https://github.com/HMouaziz/relay/blob/main/PRIVACY.md
+## Omarchy distribution — GitHub companion only
 
-The policy covers direct caption requests to YouTube, possible use of the existing YouTube session, local transcript processing, download lifetime, tab URL checks, browser language preferences and optional local Omarchy appearance integration. Do not describe the extension as transmitting no data: caption requests necessarily transmit data to YouTube, even though there is no developer-operated collection service.
+No separate Omarchy marketplace listing is planned. Users install the ordinary browser extension, then optionally the theme helper from the same GitHub release. See [agent-friendly install, update and removal instructions](docs/OMARCHY-HELPER.md).
 
-Prefer a stable published policy URL once the Relay release is ready. Keep store data disclosures consistent with the policy and Firefox manifest declarations.
+The helper must register the actual installed Chromium extension ID, including the eventual Chrome Web Store ID. Firefox has a stable add-on ID. The helper ZIP is not a browser ZIP or an Omarchy shell plugin.
 
-## Reviewer notes — Firefox 1.5.2 candidate
+## Submission checklist
 
-Update the version, source reference and output filename below whenever preparing a different submission. These notes describe the current browser extension, not the mobile app.
+- [ ] Verify relay@mouaziz.dev can receive messages and send replies.
+- [ ] Upload the intended browser version and its matching screenshots.
+- [ ] Verify listing and privacy answers match that package.
+- [ ] Firefox: attach matching source and reproduction instructions.
+- [ ] Chrome: complete every permission, remote-code and data-use field.
+- [ ] Record each store URL and review status when available.
+- [ ] After the Chrome ID is assigned, use it when testing helper registration for the store installation.
 
-> This extension retrieves existing YouTube captions and copies or downloads TXT, SRT, VTT or JSON. It does not generate captions or summaries.
->
-> To test, open a public YouTube video with captions, click the extension, select a caption language and download format, then download. No extension account is required. Missing captions and retrieval failures are reported in the popup.
->
-> Requests go directly to YouTube over HTTPS using its internal player/caption endpoints. The primary request may use the existing YouTube session. An empty primary response can trigger an alternate player request using an Android client context with credentials omitted. No developer-operated service receives the data.
->
-> Permissions: activeTab and scripting access the invoked video page; tabs supports toolbar availability checks; downloads saves exports; theme reads Firefox’s appearance; nativeMessaging supports an optional, separately installed Omarchy appearance bridge. The bridge is not required for caption downloads.
->
-> Copy writes the selected export format to the clipboard only when clicked after retrieval completes. It never reads the clipboard and adds no permissions.
->
-> A temporary extension tab owns the download while it completes, allowing the popup to close safely.
->
-> All executable JavaScript is supplied as readable source. There is no minification, bundling, transpilation or remote executable code. A Python packaging script generates the Firefox-specific manifest and copies the extension files unchanged.
+## References
 
-### Reproduction instructions to include with source submission
+Checked 2026-12-22:
 
-These instructions apply to the **original 1.5.2 source attachment**, whose layout remains unchanged. Current `main` now keeps extension source in `browser/` and writes packages to `releases/browser/1.5.2/`; do not replace the original submission source archive with an arbitrary newer checkout.
-
-1. Use the recorded release commit for version 1.5.2 (see docs/releases/BROWSER-RELEASE-1.5.2.md). Supply the matching source archive with the submission; a repository link alone is not the source attachment.
-2. Install Python 3. Packaging was verified with Python **3.14.8 on Linux**. No third-party Python packages, Node dependencies or network access are needed for packaging.
-3. From the extracted repository root, run:
-
-   ```sh
-   python3 scripts/package.py --browser firefox
-   ```
-
-4. The result is `dist/relay-firefox-1.5.2.zip`.
-
-The 1.5.2 packages were reproduced byte-for-byte from the matching release source archive before GitHub upload. Repeat the comparison against the actual upload after any release change. The script uses a fixed file list, timestamps and permissions; compare extracted file names and contents as well when build environments differ.
-
-The source attachment must include `scripts/package.py`, the root manifest, every file referenced by its packaging file list and the PNG icons. A source archive of the pinned browser commit includes these. The mobile worktree and its dependencies are not needed to build browser packages.
-
-## Release maintenance checklist
-
-- [x] Apply Relay branding to the extension itself and prepare the intended release version.
-- [ ] Create/test relay@mouaziz.dev shared inbox. Address and publisher website confirmed; inbox delivery/reply test still pending.
-- [ ] Review privacy text and store data disclosures against the actual package.
-- [x] Update reviewer version, pinned source revision and archive filename.
-- [x] Rebuild from the supplied source and compare with the published GitHub release archives.
-- [ ] Attach matching source and reproduction instructions.
-- [ ] Check listing screenshots and claims describe the submitted browser build.
-- [ ] After publishing, record the store URLs and replace temporary branch links where appropriate.
-
-## Policy references
-
-Checked 2026-12-21; recheck before submission because requirements can change.
-
-- [Mozilla source-code submission](https://extensionworkshop.com/documentation/publish/source-code-submission/)
+- [Chrome listing fields and images](https://developer.chrome.com/docs/webstore/cws-dashboard-listing)
+- [Chrome categories](https://developer.chrome.com/docs/webstore/best-practices#choose-your-extensions-category-well)
+- [Chrome privacy fields](https://developer.chrome.com/docs/webstore/cws-dashboard-privacy)
+- [Chrome local-data disclosures](https://developer.chrome.com/docs/webstore/program-policies/user-data-faq)
+- [Mozilla source submission](https://extensionworkshop.com/documentation/publish/source-code-submission/)
 - [Mozilla add-on policies](https://extensionworkshop.com/documentation/publish/add-on-policies/)

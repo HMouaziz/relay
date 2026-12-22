@@ -59,3 +59,7 @@ Owner accepted the app functionality on 21 December 2026 and requested more spac
 The owner reported Play Protect's “hasn't seen an app for this developer before” warning. This is an unfamiliar-developer warning, not evidence of an unsigned APK. Retain the existing EAS-managed signing key for updates. Google Play Protect also scans apps distributed outside Google Play: https://support.google.com/googleplay/answer/2812853 . Developer registration and store review are separate and cannot guarantee removal of every sideload warning.
 
 0.2.3 APK build (versionCode 5, source `149afc0`): https://expo.dev/accounts/hmouaziz/projects/relay/builds/2510fb3b-4673-4364-a756-ccf302afbe79 . Build finished successfully. Local APK: `releases/android/0.2.3/relay-android-0.2.3-5.apk`. SHA-256: `88da13f097329b2f93f65cf26cfcfc4412e3939e1d8f95ecbdcc0e92fece4677`. ZIP integrity, embedded bundle and native save method verified. This APK has not yet been published as a GitHub release; the earlier APK does not contain the icon change. Typecheck/lint and workbench fixture checks pass. The circular-mask before/after preview was visually inspected.
+
+## Shared arrow refinement after 0.2.3
+
+The browser 1.5.3 artwork correction is also regenerated in mobile source. The already-built Android 0.2.3 APK remains unchanged; a future native build is required for its launcher icon to include the pointed arrow. Adaptive foreground padding is preserved.

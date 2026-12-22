@@ -21,7 +21,9 @@ Both browser and mobile source are in this repository. Installable artifacts are
 
 On Hestia the canonical checkout is `/home/hm/Projects/relay`. Local-only workbench evidence, the original prototype and design references are retained under `.local/`, excluded from Git and mobile build uploads. See [repository maintenance](docs/REPOSITORY.md).
 
-## Browser 1.5.2 prerelease
+## Browser 1.5.3 prerelease
+
+Version 1.5.3 corrects the logo arrow tip, aligns the shared store summary and adds a separately downloadable Omarchy theme helper. Caption functionality is unchanged. See the [shared Chrome/Firefox listing](STORE-LISTING.md).
 
 Browser 1.5 adds Copy in the selected TXT, JSON, SRT or VTT format and a rearranged popup with side-by-side actions and separate status/segment count. Copy uses the complete cached transcript and an explicit click; no clipboard-read or additional extension permission is requested. The existing download flow and theme matching are preserved. Version 1.5.2 enlarges and vertically centres the video title between the header divider and language label with compact spacing, and keeps completed caption progress fully filled in the logo green.
 
@@ -31,8 +33,8 @@ Get the installable packages from [GitHub Releases](https://github.com/HMouaziz/
 
 | Platform | Package | Installation |
 | --- | --- | --- |
-| Chrome / Chromium | `relay-chromium-1.5.2.zip` | Extract, open `chrome://extensions`, enable Developer mode, then Load unpacked. |
-| Firefox | `relay-firefox-1.5.2.zip` | Extract, open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on, then select `manifest.json`. Reload after restarting Firefox. |
+| Chrome / Chromium | `relay-chromium-1.5.3.zip` | Extract, open `chrome://extensions`, enable Developer mode, then Load unpacked. |
+| Firefox | `relay-firefox-1.5.3.zip` | Extract, open `about:debugging#/runtime/this-firefox`, choose Load Temporary Add-on, then select `manifest.json`. Reload after restarting Firefox. |
 | Android | `relay-android-0.2.2-4.apk` | Download on your phone and open to install. Allow installation from that browser/file manager if Android asks. |
 | iOS | Source only | Testing through Expo Go; a distributable iOS build is not available yet. |
 
@@ -66,7 +68,9 @@ Build per-browser archives with `python3 scripts/package.py`; output goes to `re
 
 ### Follow the Omarchy theme
 
-Register the local theme bridge once using system Python 3.11 or later:
+Download the [optional helper ZIP](https://github.com/HMouaziz/relay/releases/download/v1.5.3/relay-omarchy-helper-1.5.3.zip) and follow the [install/update/remove guide for people and AI agents](docs/OMARCHY-HELPER.md). No separate Omarchy plugin is required.
+
+For a source checkout, register the local theme bridge once using system Python 3.11 or later:
 
 ```bash
 python3 browser/native/install.py --browser chromium
@@ -100,6 +104,7 @@ node browser/tests/progress.mjs
 node browser/tests/popup.mjs
 node browser/tests/platform.mjs
 python3 browser/tests/theme_test.py
+python3 browser/tests/helper-package.py
 ```
 
 See [release notes and planned improvements](docs/RELEASE.md), [store listing and submission reference](STORE-LISTING.md), [privacy](PRIVACY.md), and the [MIT licence](LICENSE).
@@ -108,4 +113,4 @@ See [release notes and planned improvements](docs/RELEASE.md), [store listing an
 
 There is one extension per browser, not a separate Omarchy edition. Installing through the browser gives the same caption functionality on every desktop. Exact Omarchy theme matching requires the optional local read-only helper; a store extension cannot install that native executable or its registration itself.
 
-An Omarchy package is therefore optional convenience: install/register the helper and direct users to the ordinary browser listing. Prefer store-managed extension updates rather than a duplicate unpacked extension. A future Chromium helper package must register the actual Web Store extension ID with `browser/native/install.py --browser chromium --extension-id ID`; Firefox uses the existing stable add-on ID. Do not assume the unpacked Chromium path-derived ID is the store ID. No Omarchy marketplace package is currently shipped.
+The helper is distributed as a GitHub release asset, not an Omarchy marketplace plugin. Prefer the regular browser-store extension and its normal updates. Chromium helper registration must use the actual installed extension ID; Firefox uses its existing stable add-on ID. See [OMARCHY-HELPER.md](docs/OMARCHY-HELPER.md) for agent-friendly setup and removal.
